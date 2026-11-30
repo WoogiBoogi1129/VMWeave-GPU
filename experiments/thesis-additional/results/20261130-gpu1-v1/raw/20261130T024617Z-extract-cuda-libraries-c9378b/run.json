@@ -1,0 +1,27 @@
+{
+  "run_id": "20261130T024617Z-extract-cuda-libraries-c9378b",
+  "stage": "preparation",
+  "command": [
+    "podman",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/build:/out",
+    "--entrypoint",
+    "/bin/sh",
+    "localhost/vmweave-rnn-builder:validated",
+    "-ec",
+    "mkdir -p /out/cuda-libs; cp -L /usr/local/cuda/lib64/libcudart.so.12 /usr/local/cuda/lib64/libcublas.so.12 /usr/local/cuda/lib64/libcublasLt.so.12 /out/cuda-libs/; gcc -O2 -I/usr/local/cuda/include /src/guest_gpu_smoke.c -L/out/install/lib -Wl,-rpath,\\$ORIGIN -lvmweave_guest -o /out/install/lib/guest-gpu-smoke"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T02:46:17.166359+00:00",
+  "end_utc": "2026-11-30T02:46:19.037520+00:00",
+  "duration_ns": 1871187002,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-772181af-05a4-0c24-de59-8487bd37c142",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

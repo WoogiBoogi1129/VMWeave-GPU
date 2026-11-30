@@ -1,0 +1,24 @@
+{
+  "run_id": "20261130T030122Z-p0-worker-libraries-9d5183",
+  "stage": "preparation",
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "thesis-1130-p-a-d9eb163bdd66-ba392271-worker",
+    "--",
+    "sh",
+    "-c",
+    "printenv | sort | sed -n \"/^CUDA_/p;/^GPU_/p;/^VMWEAVE_/p;/^LD_PRELOAD=/p;/^NVIDIA_VISIBLE_DEVICES=/p\"; for p in /proc/[0-9]*/maps; do if grep -q libvgpu \"$p\" 2>/dev/null; then echo \"$p\"; grep -E \"libvgpu|libcuda|libcublas|libcudnn\" \"$p\" | head -15; fi; done"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:01:22.074265+00:00",
+  "end_utc": "2026-11-30T03:01:22.340054+00:00",
+  "duration_ns": 265852823,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

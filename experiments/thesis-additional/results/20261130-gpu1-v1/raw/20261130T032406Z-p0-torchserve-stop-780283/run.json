@@ -1,0 +1,28 @@
+{
+  "run_id": "20261130T032406Z-p0-torchserve-stop-780283",
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.6",
+    "sudo sh -c 'kill -TERM -- -$(cat /opt/thesis-campaign/service-qualification-v2/server.pid)'"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:24:06.253320+00:00",
+  "end_utc": "2026-11-30T03:24:06.719971+00:00",
+  "duration_ns": 466651704,
+  "returncode": 2,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

@@ -1,0 +1,29 @@
+{
+  "blocks": 3,
+  "F_revision": {
+    "adopted": true,
+    "utc": "2026-11-30T04:58:46.159912+00:00",
+    "configuration": "compatibility package plus three local correctness repairs",
+    "binaries": {
+      "cricket-rpc-server": {
+        "sha256": "b1d2e95a587bb45029308501f8191348b5f57e6724a139925b2a1a9680bfcdf6",
+        "source": "build/flyt-module-handle-candidate/cpu/cricket-rpc-server"
+      },
+      "cricket-client.so": {
+        "sha256": "d8abc2e32819868dabe4af0c290c64626b9f4f721c109d1aa2d31f18912b597a",
+        "source": "build/flyt-module-file-candidate/cpu/cricket-client.so"
+      }
+    },
+    "patches": [
+      "artifacts/flyt-cudnn-init-candidate.patch",
+      "artifacts/flyt-module-handle-candidate.patch",
+      "artifacts/flyt-module-file-return-candidate.patch"
+    ],
+    "qualification": "analysis/f-final-candidate-candidate-results.json",
+    "vgg11_max_absolute_error": 5.602836608886719e-06,
+    "required_before_main": "three fresh revised F E1/TorchServe pilots",
+    "prior_pilot_F_excluded_from_selected_revision": true,
+    "original_repository_unchanged": true
+  },
+  "main_started": false
+}

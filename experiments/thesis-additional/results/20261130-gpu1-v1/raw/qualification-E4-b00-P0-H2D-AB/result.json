@@ -1,0 +1,65 @@
+{
+  "experiment": "E4",
+  "stage": "qualification",
+  "protocol_sha256": "1c383cfdf7b232c7b59f98246540780b2a482ac8a691f2588726a0c0930ff9ba",
+  "probe_sha256": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073",
+  "block": 0,
+  "group": "P0",
+  "kind": "H2D",
+  "configuration": "AB",
+  "valid": true,
+  "active_windows": {
+    "A": {
+      "host_received_start_ns": 1498116821894722,
+      "host_received_end_ns": 1498121882471419,
+      "start_command_sent_ns": 1498116819621287
+    },
+    "B": {
+      "host_received_start_ns": 1498116821801763,
+      "host_received_end_ns": 1498121943772562,
+      "start_command_sent_ns": 1498116819634783
+    }
+  },
+  "gpu_windows": {
+    "A": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796044782257550784,
+      "end_ns": 1796044787308411520,
+      "host_received_ns": 1498122169658561
+    },
+    "B": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796044782254018336,
+      "end_ns": 1796044787369710144,
+      "host_received_ns": 1498122265408327
+    }
+  },
+  "gpu_clock_overlap_s": 5.050860736,
+  "gpu_window_scope": "Same-device globaltimer timestamps bracket synchronized work loops; gaps and scheduling pauses included, not proof of simultaneous hardware kernel residency.",
+  "host_observed_overlap_s": 5.060576697,
+  "overlap_scope": "Overlapping continuous synchronized GPU work intervals, delimited by host-received START/MEASURE_END; includes uncalibrated network reporting delay, not proof of simultaneous hardware kernel residency. GPU process presence/utilization timeline and per-PID pmon samples provided; hardware overlap remains unproven if per-PID metrics are unavailable.",
+  "results": {
+    "A": {
+      "event": "RESULT",
+      "kind": "H2D",
+      "iterations": 23,
+      "elapsed_ns": 5048029172,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1498122189821843
+    },
+    "B": {
+      "event": "RESULT",
+      "kind": "H2D",
+      "iterations": 23,
+      "elapsed_ns": 5114474474,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1498122284781469
+    }
+  }
+}

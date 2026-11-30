@@ -1,0 +1,29 @@
+{
+  "run_id": "20261130T035926Z-build-interference-probe-81aab6",
+  "status": "finished",
+  "start_monotonic_ns": 1464503526769399,
+  "stage": "preparation",
+  "command": [
+    "podman",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1:/campaign",
+    "--entrypoint",
+    "sh",
+    "localhost/vmweave-rnn-builder:validated",
+    "-ec",
+    "nvcc -O3 -arch=sm_120 --cudart=shared /campaign/build/interference_probe.cu -lcublas -o /campaign/build/guest/interference-probe"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:59:26.697830+00:00",
+  "end_utc": "2026-11-30T03:59:29.270433+00:00",
+  "duration_ns": 2572616298,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

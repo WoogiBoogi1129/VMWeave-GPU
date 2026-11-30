@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T104919Z-flyt-client-start-4ba066",
+  "status": "finished",
+  "start_monotonic_ns": 1489096488232744,
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.195",
+    "sudo sh -c \"nohup env RUST_LOG=debug /tmp/flyt-test/flyt-client-manager > /tmp/flyt-test/manager.log 2>&1 < /dev/null &\""
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T10:49:19.659279+00:00",
+  "end_utc": "2026-11-30T10:49:20.176791+00:00",
+  "duration_ns": 517518417,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

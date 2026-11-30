@@ -1,0 +1,32 @@
+[
+  {
+    "item": "node/GPU",
+    "value": "gpu-4 / GPU 3 / RTX PRO 6000 Blackwell Server / GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "evidence": "environment.json"
+  },
+  {
+    "item": "source",
+    "value": "5279132f254041bc287889fc1245198d8dc451de, actual v0.5.13 digest recorded",
+    "evidence": "artifacts.json"
+  },
+  {
+    "item": "VM",
+    "value": "8 vCPU, 16GiB, KubeVirt/QEMU, same physical GPU host",
+    "evidence": "raw/*generation*/identity.json and resources.json"
+  },
+  {
+    "item": "GPU quota",
+    "value": "single P/F 8192MiB; E3 1024/4096MiB logical limits; F/P control policies differ",
+    "evidence": "protocol.json"
+  },
+  {
+    "item": "precision/runtime",
+    "value": "FP32; CUDA12.8 / cuBLAS12.8 / cuDNN9.8 / custom torch2.11.0+flyt.cu128; exact files/digests retained",
+    "evidence": "artifacts.json and live-runtime-mappings"
+  },
+  {
+    "item": "Native affinity",
+    "value": "CPU32-39; VM vCPU placement not pinned",
+    "evidence": "protocol.json"
+  }
+]

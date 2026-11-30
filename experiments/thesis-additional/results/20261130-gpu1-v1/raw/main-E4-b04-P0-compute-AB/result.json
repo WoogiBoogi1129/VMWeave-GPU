@@ -1,0 +1,65 @@
+{
+  "experiment": "E4",
+  "stage": "main",
+  "protocol_sha256": "a804456fddc679db4eba9db5fab33dfd0647b3378349970e4cdd12e6a6f9640e",
+  "probe_sha256": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073",
+  "block": 4,
+  "group": "P0",
+  "kind": "compute",
+  "configuration": "AB",
+  "valid": true,
+  "active_windows": {
+    "A": {
+      "host_received_start_ns": 1501362509956300,
+      "host_received_end_ns": 1501372517731512,
+      "start_command_sent_ns": 1501362507221276
+    },
+    "B": {
+      "host_received_start_ns": 1501362508120160,
+      "host_received_end_ns": 1501372519558125,
+      "start_command_sent_ns": 1501362507233950
+    }
+  },
+  "gpu_windows": {
+    "A": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796048027941689600,
+      "end_ns": 1796048037943285216,
+      "host_received_ns": 1501372815298590
+    },
+    "B": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796048027940918432,
+      "end_ns": 1796048037943923264,
+      "host_received_ns": 1501372868430953
+    }
+  },
+  "gpu_clock_overlap_s": 10.001595616,
+  "gpu_window_scope": "Same-device globaltimer timestamps bracket synchronized work loops; gaps and scheduling pauses included, not proof of simultaneous hardware kernel residency.",
+  "host_observed_overlap_s": 10.007775212,
+  "overlap_scope": "Overlapping continuous synchronized GPU work intervals, delimited by host-received START/MEASURE_END; includes uncalibrated network reporting delay, not proof of simultaneous hardware kernel residency. GPU process presence/utilization timeline and per-PID pmon samples provided; hardware overlap remains unproven if per-PID metrics are unavailable.",
+  "results": {
+    "A": {
+      "event": "RESULT",
+      "kind": "compute",
+      "iterations": 2792,
+      "elapsed_ns": 10002953905,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1501372912914766
+    },
+    "B": {
+      "event": "RESULT",
+      "kind": "compute",
+      "iterations": 2774,
+      "elapsed_ns": 10001797448,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1501372966601973
+    }
+  }
+}

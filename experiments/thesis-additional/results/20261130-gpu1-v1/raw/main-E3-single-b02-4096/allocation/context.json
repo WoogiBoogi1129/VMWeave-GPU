@@ -1,0 +1,68 @@
+{
+  "identity": {
+    "ip": "10.85.0.185",
+    "vm": "thesis-1130-q-b",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "d00a55e1-bf27-4607-b7cb-9c03f138a63f",
+    "vm_uid": "0109912f-2736-4ebf-b406-0340e804798e",
+    "channel_uid": "cdb1d497-3136-4723-adf4-ca594f98570e",
+    "channel_status": {
+      "allocation": "06e698169b9066a2b1ddc84087c4b5ea",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "edb457c4fda2640090c51fc27a73aec4",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 4096,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "thesis-1130-q-b-cdb1d4973136-06e69816",
+      "sessions": [
+        "bb817692d1bc42772dfcc084b31f1f18"
+      ],
+      "vmiUID": "d00a55e1-bf27-4607-b7cb-9c03f138a63f",
+      "workerPodUID": "5befbeb9-2c31-4b55-949d-b0fa652e0698"
+    },
+    "worker_uid": "5befbeb9-2c31-4b55-949d-b0fa652e0698",
+    "worker": "thesis-1130-q-b-cdb1d4973136-06e69816-worker",
+    "ssh": [
+      "ssh",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+      "ubuntu@10.85.0.185"
+    ],
+    "scp": [
+      "scp",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts"
+    ],
+    "ready_ns": 1491235755131332,
+    "start_ns": 1491195426397433
+  },
+  "command": "sudo timeout -k 5 600 env VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 LD_LIBRARY_PATH=/opt/vmweave/lib /tmp/thesis-guest/vram-probe",
+  "observer_clock": "host monotonic_ns",
+  "started_ns": 1491262076455095
+}

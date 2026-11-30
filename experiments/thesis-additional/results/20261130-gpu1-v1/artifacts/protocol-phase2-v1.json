@@ -1,0 +1,485 @@
+{
+  "version": "phase2-v1",
+  "frozen": true,
+  "baseline_commit": "5279132f254041bc287889fc1245198d8dc451de",
+  "target_gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "groups": [
+    "N",
+    "F-SHM",
+    "P0",
+    "P1 typed only"
+  ],
+  "repetitions_initial": {
+    "pilot_blocks": 3,
+    "E1": 10,
+    "E5b": 10,
+    "E3_single_each_quota": 5,
+    "E3_pair_each_direction": 5,
+    "E4": 5,
+    "E5a_normal": 5,
+    "E5a_active": 5,
+    "E2": 10
+  },
+  "pending_before_freeze": [],
+  "qualification_excluded_from_formal_statistics": true,
+  "history": [
+    {
+      "at": "2026-11-30T03:13:35.136832+00:00",
+      "change": "Draft recovery record; no formal samples taken. GPU changed from 1 to 3 by user authorization; Native GPU3 revalidated."
+    },
+    {
+      "at": "2026-11-30T03:51:10.247530+00:00",
+      "change": "Preparation revisions: stable per-VM MAC; F-SHM adopts unchanged documented compatibility patch from repository evidence/20261026-flyt-compatibility; source/byte hashes in artifacts/flyt-compat-20261026. N/P/F qualification still excluded from main. Observer full sweep mean 394.97ms, choose 5s period for pilot performance; 1s lifecycle events."
+    },
+    {
+      "at": "2026-11-30T04:24:00Z",
+      "change": "pilot2 restarted with generation file staging and privileged socket readiness; original failed pilots retained. F cuDNN handle-init one-line candidate built separately, not adopted; qualification pending after pilot GPU queue. Main not started."
+    },
+    {
+      "at": "2026-11-30T05:18:15.904323+00:00",
+      "change": "Freeze phase1/E3 after pilot2 N/P, three revised pilot4 F blocks, active stop/followup qualification and NW warmup review. F local repairs selected; E4 remains separately pending."
+    },
+    {
+      "at": "2026-11-30T13:45:52.837684+00:00",
+      "change": "E4 separately frozen after actual qualified pair runs; phase1 protocol and archived harness unchanged."
+    }
+  ],
+  "preparation_model_scope_candidate": {
+    "N": [
+      "vgg11",
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    "P0_supported": [
+      "vgg11"
+    ],
+    "P0_failed": [
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    "service_candidate": [
+      "N vgg11",
+      "P0 vgg11"
+    ],
+    "F_service": "pending actual model qualifications; no assumption of support"
+  },
+  "frozen_utc": "2026-11-30T05:18:15.904323+00:00",
+  "phase1": {
+    "blocks": 10,
+    "pilot_stage": "pilot2",
+    "pilot_blocks_excluded": 3,
+    "failed_pilot_attempts_retained": [
+      "pilot original readiness failure",
+      "pilot resume missing /tmp executables and controlled interruption"
+    ],
+    "group_orders": [
+      [
+        "N",
+        "F-SHM",
+        "P0"
+      ],
+      [
+        "F-SHM",
+        "P0",
+        "N"
+      ],
+      [
+        "P0",
+        "N",
+        "F-SHM"
+      ]
+    ],
+    "order_rule": "cycle orders by block modulo 3; workload order NW,LU,SRAD,SC",
+    "E1": {
+      "groups": [
+        "N",
+        "F-SHM",
+        "P0"
+      ],
+      "planned_cells": 120,
+      "independent_unit": "matched block with new VMI and Worker or F backend; Native fresh process per workload",
+      "warmups_by_workload": {
+        "nw": 5,
+        "lu": 2,
+        "srad": 2,
+        "sc": 2
+      },
+      "measured_iterations": 1,
+      "timer": "Workload exp_begin/exp_end ranges in artifacts/rodinia/src; CLOCK_MONOTONIC, GPU synchronization at boundaries; excludes initial context creation, output dump and CPU validation. SC excludes input generation/read segments. Includes application allocations/copies/kernels within defined range; not kernel-only.",
+      "inputs": {
+        "nw": [
+          "2048",
+          "10"
+        ],
+        "lu": [
+          "-s",
+          "2064"
+        ],
+        "srad": [
+          "2048",
+          "2048",
+          "0",
+          "127",
+          "0",
+          "127",
+          "0.5",
+          "2"
+        ],
+        "sc": [
+          "10",
+          "20",
+          "256",
+          "65536",
+          "65536",
+          "1000",
+          "none",
+          "output.txt",
+          "1"
+        ]
+      },
+      "warmup_review": "artifacts/warmup-decision.json and seven-execution qualifications; NW5, other workloads2; fixed iteration selection, all outputs validated, no claim of asymptotic steady state or deletion of slow results",
+      "timeout_s": 600
+    },
+    "E5b": {
+      "planned_cells": 80,
+      "K": [
+        1,
+        10,
+        100,
+        1000
+      ],
+      "groups": [
+        "P0",
+        "P1"
+      ],
+      "warmup_s": 2,
+      "warmup_min_operations": 10,
+      "measurement_s": 10,
+      "reason_for_shorter_than_initial_10_30s": "Three pilot blocks check accuracy/counters and per-operation counts; many repeated operations per cell. Ten-second window retains independent blocks while avoiding disproportionate diagnostic cost. Independent sample size remains 10, never operation count.",
+      "path": "typed cuLaunchKernel, default stream, registered ABI; PACKED path not used",
+      "opcodes": {
+        "KERNEL_LAUNCH": "0x2033",
+        "KERNEL_BATCH_CAPS": "0x2034",
+        "KERNEL_BATCH": "0x2035"
+      },
+      "batch_limits": {
+        "max_records": 128,
+        "flush_target_us": 200,
+        "deadline_is_not_realtime_guarantee": true
+      },
+      "correctness": "32-bit order-sensitive rolling hash plus last sequence; full state copied and checked after final synchronization",
+      "counter_rule": "P1 packets present, submitted == total launches including setup/warmup/measurement, terminal_error=0; P0 no batch counters",
+      "timer": "CLOCK_MONOTONIC per K launches and final cudaDeviceSynchronize; raw .u64 nanoseconds; elapsed and process CPU time also recorded",
+      "other_options": "same guest/worker/broker and inherited configuration in both; only VMWEAVE_KERNEL_BATCH toggles; actual broker environment captured"
+    },
+    "E2": {
+      "M": 1,
+      "models": [
+        "vgg11 IMAGENET1K_V1 non-BN"
+      ],
+      "B": 1,
+      "batch_size": 1,
+      "L": 2,
+      "groups": [
+        "N",
+        "F-SHM",
+        "P0"
+      ],
+      "planned_available_cells": 60,
+      "blocked_F_cells": 0,
+      "loads_rps_and_requests": [
+        [
+          0.5,
+          40
+        ],
+        [
+          2.0,
+          120
+        ]
+      ],
+      "load_reason": "Common low load and high load near P0 capacity identified in pilot; F pilot0 accepts2rps without errors, so no F saturation claim; never assume same saturation rate across groups; does not imply Native saturation at the same rate. Open-loop with queueing and transport errors retained.",
+      "workers": 1,
+      "gpu_discovery_limitation": "Native TorchServe reports1GPU; VM reports0 because nvidia-smi unavailable. Custom unchanged handler explicitly requires CUDA, selects cuda:0, and validates parameter/output device; one actual GPU worker, not generic TorchServe GPU autodiscovery support.",
+      "readiness": "management API exactly1 worker READY before >=10 warmups; startup excluded",
+      "dynamic_batching": false,
+      "warmup": "at least 10 complete requests and 2 seconds; all excluded",
+      "request_timeout_s": 60,
+      "request_generator": "same GPU host, Python urllib, monotonic timestamps, maximum 32 request threads; Native loopback vs VM Pod IP is an unavoidable network difference",
+      "precision": "FP32, B1, eval/inference mode, TF32 off, cuDNN v8 disabled, DISABLE_ADDMM_CUDA_LT=1",
+      "service": "TorchServe 0.12.0, Java17, Python3.10; custom torch2.11.0+flyt.cu128; config/handler/archive hashes in artifacts.json",
+      "throughput_window": "correct successes divided by elapsed first actual request start to last response/error completion; finite-burst completion-span rate, not fixed-window steady-state capacity; n40 or120 and full timestamps retained",
+      "actual_model_api": "BatchSize1, maxBatchDelay100ms reported despite requested max_batch_delay0; with batch1 no request aggregation; VM deviceType cpu/GPU false is Java discovery metadata, custom handler explicitly moves model and input to CUDA and asserts output device",
+      "quantiles": "within-block successful request p95/p99, numpy linear; per-block estimates aggregated with mean and sample SD; request counts are not independent N",
+      "correctness": "all 1000 logits vs new CPU reference, atol=rtol=1e-4; cuda:0 required, no CPU fallback"
+    },
+    "E5a": {
+      "normal_blocks": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "active_blocks": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "active_rule": "validated repeated PTX kernel progress before VM halt; expected SSH interruption retained",
+      "followup": "new VMI/Worker at next P block plus final extra fresh generation after block9; full copy/kernel smoke",
+      "clock": "one host monotonic_ns observer",
+      "poll_sleep_s": 1,
+      "uncertainty": "actual poll start/end and prior timestamp intervals, collection cost included; no cross-node clock subtraction",
+      "completion": "VMI/owned Pods/Attachments absent, channel Stopped, SHM directory empty; separately verify recorded GPU PIDs absent and next-generation smoke. Device-wide zero is not a general criterion."
+    },
+    "pilot_revision_note": "pilot2 N/P retained for planning; F runtime revised before main, three fresh pilot4 F generations qualify new binaries/service; no pilot data in main statistics",
+    "F_revision": {
+      "adopted": true,
+      "utc": "2026-11-30T04:58:46.159912+00:00",
+      "configuration": "compatibility package plus three local correctness repairs",
+      "binaries": {
+        "cricket-rpc-server": {
+          "sha256": "b1d2e95a587bb45029308501f8191348b5f57e6724a139925b2a1a9680bfcdf6",
+          "source": "build/flyt-module-handle-candidate/cpu/cricket-rpc-server"
+        },
+        "cricket-client.so": {
+          "sha256": "d8abc2e32819868dabe4af0c290c64626b9f4f721c109d1aa2d31f18912b597a",
+          "source": "build/flyt-module-file-candidate/cpu/cricket-client.so"
+        }
+      },
+      "patches": [
+        "artifacts/flyt-cudnn-init-candidate.patch",
+        "artifacts/flyt-module-handle-candidate.patch",
+        "artifacts/flyt-module-file-return-candidate.patch"
+      ],
+      "qualification": "analysis/f-final-candidate-candidate-results.json",
+      "vgg11_max_absolute_error": 5.602836608886719e-06,
+      "required_before_main": "three fresh revised F E1/TorchServe pilots",
+      "prior_pilot_F_excluded_from_selected_revision": true,
+      "original_repository_unchanged": true,
+      "requalification_complete": "analysis/pilot-final-review.json"
+    }
+  },
+  "E3": {
+    "frozen": true,
+    "single_repeats_per_quota": 5,
+    "pair_repeats_per_direction": 5,
+    "quota_mib": [
+      1024,
+      4096
+    ],
+    "cores": 50,
+    "independent_unit": "fresh VMI/Worker for every single cell and fresh pair for every direction/block",
+    "directions": "1024 pressures while 4096 verifies; 4096 pressures while 1024 verifies; alternate order by block",
+    "boundary": "over-quota large request, near-boundary large request, 1MiB repeated requests to OOM, fill residual, 1-byte over, partial free/reuse, full clear and reuse",
+    "B_working_buffer_mib": 64,
+    "B_check_sleep_s": 0.2,
+    "physical_PID_attribution": "NVML process PID cgroup matched to recorded Worker Pod UID; unavailable attribution recorded without guessing",
+    "HAMi_exporter_timing": "Asynchronous exported values sampled separately from Guest query; collection start/end retained, no assumed simultaneity",
+    "OOM_expected_rc": 2,
+    "limitations": "HAMi logical accounting; guest reported free/total, HAMi allocated/buffer/context, NVML PID and device memory are distinct; no hardware partition guarantee, live quota changes or adversarial access"
+  },
+  "E4": {
+    "frozen": true,
+    "frozen_utc": "2026-11-30T13:45:52.837684+00:00",
+    "groups": [
+      "P0"
+    ],
+    "excluded_groups": [
+      "F-SHM"
+    ],
+    "blocks": 5,
+    "planned_cells": 45,
+    "qualification": {
+      "P0": [
+        "raw/qualification-E4-b00-P0-D2H-A/result.json",
+        "raw/qualification-E4-b00-P0-D2H-AB/result.json",
+        "raw/qualification-E4-b00-P0-D2H-B/result.json",
+        "raw/qualification-E4-b00-P0-H2D-A/result.json",
+        "raw/qualification-E4-b00-P0-H2D-AB/result.json",
+        "raw/qualification-E4-b00-P0-H2D-B/result.json",
+        "raw/qualification-E4-b00-P0-compute-A/result.json",
+        "raw/qualification-E4-b00-P0-compute-AB/result.json",
+        "raw/qualification-E4-b00-P0-compute-B/result.json"
+      ]
+    },
+    "loads": [
+      "compute",
+      "H2D",
+      "D2H"
+    ],
+    "configurations": [
+      "A",
+      "B",
+      "AB"
+    ],
+    "solo_definition": "Both VMs/backends exist; only selected A or B probe active in solo trial, then both probes active in AB. A fresh process per trial; same pair retained within block.",
+    "workload_order": "compute,H2D,D2H; A/B solo order and group order reversed in odd blocks; AB last",
+    "compute": "4096x4096 FP32 dense SGEMM with exact analytical CPU reference, full output check, CUBLAS_DEFAULT_MATH",
+    "transfer": "64MiB pageable host buffer; H2D and D2H separately, full byte comparison; synchronized every operation",
+    "warmup": "at least10 operations and2 seconds per process; excluded",
+    "measurement_s": 10,
+    "timer": "CLOCK_MONOTONIC continuous synchronized operation loop; at least10s, full last operation included; excludes boundary timestamp kernels, output copy/check",
+    "GPU_overlap": "same-device %globaltimer boundary kernels, host received intervals, NVML1s and pmon1s; overlapping work brackets include RPC/scheduling gaps and do not establish simultaneous hardware residency",
+    "independent_unit": "fresh pair of VMI/Workers or F backend Pods per block, same pair serves three loads and A/B/AB",
+    "quota_mib_each": 8192,
+    "P_compute_setting": 50,
+    "F_requested_SM_each": 94,
+    "policies_not_equivalent": true,
+    "no_memory_pressure_condition": true,
+    "failure_policy": {
+      "accuracy_failure": "retain raw, exclude that cell from performance ratios, report separately",
+      "timeout": "retain 124 or interrupted status, no success-only overwrites",
+      "retry": "new unique run/cell linked to prior failure; no main retries selected for speed",
+      "slow_success": "retain always",
+      "pilot_and_qualification": "never pooled with main",
+      "missing_cells": "report reason, never substitute historical/TCP/paper results",
+      "implementation_change": "new protocol version and affected conditions rerun; do not pool versions"
+    },
+    "probe_sha256": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073",
+    "harness_snapshot": "artifacts/harness-phase2-v1"
+  },
+  "accuracy": {
+    "NW": "full 2049x2049 int32 exact new CPU reference",
+    "LU": "full FP64 L@U max absolute residual <1e-4 against generated Toeplitz input",
+    "SRAD": "all 2048x2048 FP32, rtol1e-5 atol1e-6 against fresh CPU reference",
+    "SC": "full new CPU pgain with std::fma output byte equality",
+    "all_E1_outputs_validated": "six NW outputs; three outputs for each other workload"
+  },
+  "resources": {
+    "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "exclusive_user_authorized": true,
+    "native_affinity": "32-39",
+    "VM": "8 vCPU, 16GiB; no explicit QEMU CPU pinning",
+    "P_single": "8192MiB HAMi logical quota, cores100, default policy",
+    "F_single": "8192MiB FLYT/MPS memory limit, 188 requested SM, no HAMi; SHM data plus TCP RPC control",
+    "policy_numbers_not_equivalent": true,
+    "global_cluster_settings_changed": false
+  },
+  "observer": {
+    "performance_period_s": 5,
+    "preflight_full_sweep_mean_ms": 394.97,
+    "preflight_full_sweep_max_ms": 694.86,
+    "actual_cost_every_sample": true,
+    "interpretation": "collection wall time, not causal GPU slowdown estimate; causal instrumentation perturbation not isolated",
+    "background": "dedicated GPU3 checked before each exclusive group; host CPU/RAM and other GPUs remain shared"
+  },
+  "failure_policy": {
+    "accuracy_failure": "retain raw, exclude that cell from performance ratios, report separately",
+    "timeout": "retain 124 or interrupted status, no success-only overwrites",
+    "retry": "new unique run/cell linked to prior failure; no main retries selected for speed",
+    "slow_success": "retain always",
+    "pilot_and_qualification": "never pooled with main",
+    "missing_cells": "report reason, never substitute historical/TCP/paper results",
+    "implementation_change": "new protocol version and affected conditions rerun; do not pool versions"
+  },
+  "harness_snapshot": "artifacts/harness-phase1-v1",
+  "artifact_manifest_snapshot": "artifacts/artifacts-at-phase1-freeze.json",
+  "artifact_manifest_sha256": "7742ec4f976d9814bcaedc6de18e9543e814391d0df86c960f19989857fb19ac",
+  "script_sha256": {
+    "adopt_flyt_repair.py": "8378b94ad54e813de825df8a3cd6a4395f3b5ecf796fd79b9d0a7531cf22c448",
+    "adopt_flyt_compat.py": "9db5ed0e749c660b49f6e90240535e8014cd625498b38b1092972a58d89e2ad8",
+    "switch_to_gpu3.py": "f38899c253b003c1f45a357dd2578579888a6e07eda64568372f10d5a34bf2f2",
+    "p_service_qual_v2.py": "5788f98ff4e8cf82e83b24192560bcd9452a853047d99d7a1cff4e77bf0f65cd",
+    "model_qualification.py": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a",
+    "service_load.py": "e0a8cddf8a3461c89f6ab9f5e29d6065cb255bdc30cc4dfd349c494d20aacedc",
+    "qualify_flyt_cudnn_candidate.py": "725f77fd5e25397531e4f4dd7798322d2f93927adbee3ac1e38742955318c8d1",
+    "f_final_qual.py": "2293169cd639d82641b440a3aa57ee12557b2378294b483d7e7adf7db98e2980",
+    "native_sgemm.py": "8b42f39a51507dcd75066e1e16a7ec57845eb977f2dfaa7b7b58eda0cdbebdf6",
+    "analyze_e4.py": "6e45bf01af92dcda90833bfecd6919476bdb95b63cf37a647880632f0c15d930",
+    "prepare_handoff.py": "830e3961731c114025575029d077271fab4f316fa0df9be3467973a977ef695d",
+    "stage_model_extras.py": "cc8c55de67264b7dfc563b97c1d0670a678614028696aa7e9605e5f4b21d95df",
+    "audit_main.py": "7e07669e10a3f128591016b4a17db5460f45346bb108b83f2632dd019f2fc195",
+    "f_compat_qual.py": "2ca73e66d343a11aac6cd0dea43411cbf9a553c6a504bed9e62ac7d54964ae24",
+    "fix_flyt_rpc.py": "e11f0b9268bb2659271e14002fc6caf1ee85dc0d864f374f41689b7a5bf00e9b",
+    "guest_sgemm.py": "c6f5cad9e926eb443f4d5aaf428048b75351c0e73eb894d709f598a3355d7ed1",
+    "stage_generation.py": "3f24cba20ca355501fedcc6a6bd6aeba66f15a20ff35dff33bc5348ac4401687",
+    "prepare_flyt_stack.py": "b879ef4cff6a3878e136fcee36113c8fd75748b3e41a12e1fd395f9f046d3f2c",
+    "native_service_qual.py": "7f1a7f310814d558c693cf397f00dd66699db02d49dedb2140d88e26779ec4f2",
+    "f_rodinia.py": "f912b95d8358cea930cbdcba57ba38d9675b1953786987d51b12b5953666453f",
+    "e3_campaign.py": "96649e818de5a212dafbab5b76a840fdda8c5742ed2ebac7d8ef22c5505dfaec",
+    "prepare_pilot_queue.py": "79ae6ad09a5e2c600cd2234cd986742b359196b8e2f049628032370704ea2865",
+    "validate_service.py": "7e27e58b6f4ebef423d109bf91d30d1853cdfe1135fe149f7f783ce7943dd3e7",
+    "flyt_quota_probe.py": "e50c3ef1f42ff0eeb28139a73436ad895bc2fee3137004b9faf2a2dcb6776a73",
+    "start_flyt.py": "984e006e60041486cea1265220fd11ec88049687666f45de2a843dd5271d576c",
+    "make_figures.py": "0dd75f95428eaf59271ccb8de2ed8fa735241b21a954d7406697bae32e6525dc",
+    "freeze_phase1.py": "d026eb0443201e732036835c5f68c119193e926dae52ad6b6192d214dc2051b0",
+    "failure_inventory.py": "0b6444263629a2720e5597145bbf8ec858d72149e656639150a3fc470d122303",
+    "stage_model_runtime.py": "a6aa99295e5bbfb0f900203e9a5f3f1a0315535ac2f95781d6bb5c6c9bbc8e0d",
+    "prepare_quota_vms.py": "a3ba718eac816f6744eae238e96e29663d7aa72d3e848afe33f113d628a9dc48",
+    "prepare_flyt_pair_stack.py": "d45fc6c9bf18789604349514d66788d95fbc9bbf22ec87a56652e06a6078d187",
+    "f_extra_qual.py": "0666866754a4536ea3df7f1a64bd7857bec303af6cadec204ebc517bac54844d",
+    "p_rodinia.py": "90cea60c1864127d7c6478c41fd4cfeab964fee83618e2c3a7dc29086419eb43",
+    "f_extra_qual_v2.py": "5fc0aa23ab5972f63639e03b2611f2e1eee7e64075efbde27d6f279cc6c9a099",
+    "interference_runner.py": "06fae6adef23bdc95f1f146cf248d69448251dfe93504589d5af250ba6052cc8",
+    "qualify_active_stop.py": "ae468e423a95f12bdfd7ce882df236c18d814b8d57792231e797520e11394d69",
+    "qualify_flyt_final_candidate.py": "fac71d4a807b978387026babbd6d7d8591d342f4e618e27ce2e55857eb201376",
+    "make_bundle.py": "7db3d83638b057148a81d1f8fde554e9cee1cf80e8f82060ea65880046ced662",
+    "qualify_flyt_file_module.py": "77ad292502fbe14d1b4b99f10d2139a3fade56d8914c0f475138f56c6af51211",
+    "run_models.py": "0198679d59b77cee2005dbde3e41851d2638ab6f2abbd17c00570a09caad12fe",
+    "install_quota_guest.py": "4784e10915a54654d542f22eb307da7a8c5e6a1c7a1614c01948bf4262882bfb",
+    "pin_guest_mac.py": "27b74fe96f35e5741a28fc8f9454c3a7fe57d7b7fa2ce61032492d0955c0e8fd",
+    "record.py": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+    "reconfigure_quota_vm.py": "2a9939ed53fc48b78708cbe2b407e563114ab8ce8500d33ea36cc4a2e30eca3e",
+    "quota_session.py": "ef40ae4ba6d8c3681a61c9f615812c00cc25de0939155b672ec4bc20eac23fe7",
+    "p_batch_qual.py": "b365d6a8c4bc76c313b1956d19fda11071c0c55351046ef950ec875ea5f778b0",
+    "model_inventory.py": "804478f73ec846f7cd633f550bd41f42c730d3163436e15aee2c762e932b74c7",
+    "p_models_isolated.py": "4bf608ffe225f02bda7e5bd322f911cb7c5f4291f30f585c3123a9228d3eea8b",
+    "prepare_flyt_backend_v4.py": "fe37a6309c8c363b6b175e408df5b6af87352e2ce073fc33138c681af2333972",
+    "measure_service.py": "4b687f8ef036e4d11f98a078a73d7a2db65edf84770d66ada27d519a08116eb8",
+    "flyt_cudnn_smoke.py": "d929b7694d87543d0291b55839cafb4732e6030c65268e849658377a2a2b81b2",
+    "prepare_vm.py": "a08a4b783f825a5f6212cda38295dec1bed65a1128cc23fa544b41048442a986",
+    "stage_f_service.py": "277d9b99d36cd71ca5ea6f2dc68b0a461831012a28b2655b273a99facee0e354",
+    "stage_service.py": "6aaebad936ac7f3cc8843840268c069a04ea0140653574bf971d403af6260a4a",
+    "prepare_flyt_pair_vm.py": "6ad31d462ae6d33590881827a5b9f3ae13c55481091fea6f2add04d188367e74",
+    "connect_vm.py": "7527a2573ff349f4dca3c717c7dde1af3b19dd368d62faec1d21e80be019a932",
+    "extended_nw.py": "29673949b6cbf482369a586dfc9a5e7b9a2d3591095b7f9c05d070922089fbee",
+    "service_handler.py": "a7dc0d92c3699d30f84af9e377a42e64b71f1487c4b3a95e823bde65bbd112ed",
+    "pilot_campaign.py": "10c5ecdce92693a44018ad24e5eb16d63656e0a8e56747fb1b4cf748130407af",
+    "start_flyt_pair.py": "d5ef1e461fb5638ec889e9197793209dc04ce61df87e0cf5d5cf09db8331d3ab",
+    "stage_f_models.py": "2b0b76afb401c11c0434b315fb77d3f538d134be659567364f0da4a54110a97e",
+    "collect_provenance.py": "6083bc316f72f1cb27d90180c06a5dff87ba57dbd997ea4256c45fa7c2f32636",
+    "native_service_qual_v2.py": "e2180bae5aaf37cc72950f7e772a9fd14f96bda88426e107021da7c4056e2965",
+    "prepare_flyt_backend.py": "a0271c727cf79ed36fe65324c53d4cf02a3406adc24a226a6e28d2930d322d44",
+    "freeze_e4.py": "5708b00a6bd06d0f57d1c2bf397ea0b96615115f327fde260a9d467e0c2b7c20",
+    "qualify_flyt_combined_candidate.py": "dd33185907be8d9df9d73a022fa000336ac60f1c5b8b4136db7bdbb43017076c",
+    "validate_rodinia.py": "2a11d0a5dac5684f069728da7db9296ac3d3591ff467e2f65f4f1eb9425eb68b",
+    "flyt_lifecycle.py": "224b80f32b85e2126a42027215b5ef7a10bff2a8201eac992fd60a1e7a357b1c",
+    "cell_inventory.py": "1bc135acdec4acd8df9d2b2f5fdf744450128b5f2b003602a8c52bd235de1fad",
+    "prepare_flyt_pair_backend.py": "577bd4c30a3a1bfc481f42524f7dad4294c72e2c21235117ba8b63405cf887a8",
+    "native_rodinia.py": "7f57c3f1fbf82b831d469be570702f89144a4b748357de0e13c73385184dde0d",
+    "analyze_e3_e5a.py": "fc933d4394fb4e417d93eb8bc75fd6ecd3a0e4518fa49fb48226298a66a4af73",
+    "vm_lifecycle.py": "c4b8a83c002d1cf83a9ff097ac4b5097350e0635575edd58df5a35dbb620a1eb",
+    "capture_generation.py": "c6b6387597db00e49d2d7e023c9d409f76d1b8015c805ba9ea1aacc96bf90a90",
+    "repair_disk.py": "caaf7903219f118af6fe81620d25305a43e9e7842f72d9e617521c9a6e65a203",
+    "analyze_campaign.py": "ccd970135f3bd4100f20f883aa49bc4d68176cd98f1a33ad0d64d625ce2b326a",
+    "p_service_qual.py": "3c758ceb350649297c8a445872cb6ffc8df9c846faa71c9b3f78e0bdfcf48841",
+    "cleanup_owned.py": "b1ebe8bd1c7eecb3f39edf292686a5fa6874a730b72249b38791db74f8ea054d",
+    "active_lifecycle.py": "711f18f68c14fdd76ba486f9538be7353be0eaa2dbc72ff59d74af3ef24b35bd",
+    "prepare_flyt_vm.py": "1e9af373ad59da646c7512a1b01fd960e13a926ac2af1a62d68528e668afb06b",
+    "run_phase1_then_e3.py": "0df1278d9b244031f580237c56ecc181108d99eedb793ed7eb62d580f0df6605",
+    "measure_batch.py": "265d6b724bb20fb2c1a75d524b018dfd9e976a19d5ae9978e64ddb3c9a24a4dc",
+    "native_smoke.py": "adfa9a68ef4e0b3cf33e15407eb495f0c110148d9982fd0af0456ddd4d7abb40",
+    "native_service_qual_v3.py": "d8dd9e74a2ff422bb1a8fc0740e93d9e35ed3e9e53f60c6ac05250c6da80103f",
+    "p_models.py": "6ef6db01d5139bc05fbf2afd072af2ed34d608b6b4a58fffb85496dea68e4b72",
+    "compress_outputs.py": "60d5ffe8ecf47649797c9d3112644a2b439749836223a44be2e03cc40b0b1452",
+    "flyt_pair_lifecycle.py": "b8cc0bce2c68037d3bc6c8f11731b01564717f6bcd6fd26b58db046933406632",
+    "f_rodinia_rpcfix.py": "963e8844a6444593a75d5262ce5de40411562236084510b4bd9a17c926207f20",
+    "refresh_artifacts.py": "cb79534b38be6460d6661c850219f3e15a30d967fd5e56946040e57d854a4c94",
+    "observe.py": "48c1f718200af4c642669bd1844ca2796c9f85ffe500b46a65e759d610c3a4fb",
+    "validate_outputs.py": "fd92546b89afe3412463f4066820a881d2b8f148e042df4a5e0799846d47c72c",
+    "stop_flyt_compute.py": "f127619127696d194790e896cbe307f179df20e2e78dc723cfb021a4542716b5",
+    "main_campaign.py": "09841c3df34c6e5c349df5bd07e4640d91adc2f5577e9702baedd4ee2faa06d4",
+    "quota_pair.py": "d82fece2808d690a899c83f94bf7e25082025974dc84d5911831c4f420b011c3",
+    "recreate_vm_gpu3.py": "52f1e8d115f8dcca5dfdd53caebfaa4f7ccd6f91f9630fabb7ec04ebed595cad",
+    "pilot_f_revised.py": "91e78b4e43a473a4963f182c0614aafccec8b1b9121378dff72e6890d5735e02",
+    "qualification_queue.py": "3fe45776dcd3ac1bb8b8be38a7babdf0eb48f8ab70dae9f663d7541ed1ca7a53",
+    "measure_e1.py": "d4912f6f1ada0664486f63bc65610312ea8ca59dc3768394427344b20822ab8e",
+    "prepare_sc_reference.py": "213b47c9ce8e2e8f31cd31391d6056956a7718501c6173ac933a77d70a88e3b8",
+    "e4_campaign.py": "b81f248f463c5aa4d3d20305079b688ddd47f1ac56c7eba2c8b71362ea5f8b3b"
+  }
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/flyt-test/guest_sgemm.py", line 12, in <module>
+    v=C.c_int();ck(bl.cublasGetVersion_v2(h,C.byref(v)));ck(bl.cublasDestroy_v2(h))
+  File "/tmp/flyt-test/guest_sgemm.py", line 4, in ck
+    if r:raise RuntimeError('CUDA/cuBLAS status '+str(r))
+RuntimeError: CUDA/cuBLAS status 1791452848

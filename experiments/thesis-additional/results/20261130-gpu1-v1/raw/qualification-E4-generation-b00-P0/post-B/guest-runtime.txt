@@ -1,0 +1,6 @@
+VMWEAVE_BULK_COPY=0
+796bdd694f4af59b3b6bfe5d9d9dc8765781e08853d7038d5f193053cefefac1  /opt/vmweave/lib/libvmweave_guest.so
+    707       1 /usr/bin/python3 /opt/vmweave/control/guest_bootstrap.py
+    754     707 /usr/bin/python3 /opt/vmweave/control/guest_broker.py --socket /run/vmweave/gpu.sock --status /run/vmweave-device-plugin/status.json
+   2142    2141 sudo sh -c cat /etc/vmweave/guest-broker.env; sha256sum /opt/vmweave/lib/libvmweave_guest.so; ps -eo pid,ppid,args | sed -n "/[v]mweave/p"
+   2143    2142 sh -c cat /etc/vmweave/guest-broker.env; sha256sum /opt/vmweave/lib/libvmweave_guest.so; ps -eo pid,ppid,args | sed -n "/[v]mweave/p"

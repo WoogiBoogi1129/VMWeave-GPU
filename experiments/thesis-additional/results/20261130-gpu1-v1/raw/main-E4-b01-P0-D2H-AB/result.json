@@ -1,0 +1,65 @@
+{
+  "experiment": "E4",
+  "stage": "main",
+  "protocol_sha256": "a804456fddc679db4eba9db5fab33dfd0647b3378349970e4cdd12e6a6f9640e",
+  "probe_sha256": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073",
+  "block": 1,
+  "group": "P0",
+  "kind": "D2H",
+  "configuration": "AB",
+  "valid": true,
+  "active_windows": {
+    "A": {
+      "host_received_start_ns": 1500351864899167,
+      "host_received_end_ns": 1500361994631525,
+      "start_command_sent_ns": 1500351862782500
+    },
+    "B": {
+      "host_received_start_ns": 1500351865203355,
+      "host_received_end_ns": 1500361949634754,
+      "start_command_sent_ns": 1500351862810090
+    }
+  },
+  "gpu_windows": {
+    "A": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796047017301116736,
+      "end_ns": 1796047027420470144,
+      "host_received_ns": 1500362144276552
+    },
+    "B": {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796047017298642080,
+      "end_ns": 1796047027376062112,
+      "host_received_ns": 1500362142715986
+    }
+  },
+  "gpu_clock_overlap_s": 10.074945376,
+  "gpu_window_scope": "Same-device globaltimer timestamps bracket synchronized work loops; gaps and scheduling pauses included, not proof of simultaneous hardware kernel residency.",
+  "host_observed_overlap_s": 10.084431399,
+  "overlap_scope": "Overlapping continuous synchronized GPU work intervals, delimited by host-received START/MEASURE_END; includes uncalibrated network reporting delay, not proof of simultaneous hardware kernel residency. GPU process presence/utilization timeline and per-PID pmon samples provided; hardware overlap remains unproven if per-PID metrics are unavailable.",
+  "results": {
+    "A": {
+      "event": "RESULT",
+      "kind": "D2H",
+      "iterations": 64,
+      "elapsed_ns": 10117137608,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1500362160601022
+    },
+    "B": {
+      "event": "RESULT",
+      "kind": "D2H",
+      "iterations": 64,
+      "elapsed_ns": 10075808306,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1500362159074495
+    }
+  }
+}

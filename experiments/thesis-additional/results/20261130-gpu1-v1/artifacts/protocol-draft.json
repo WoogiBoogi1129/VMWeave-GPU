@@ -1,0 +1,65 @@
+{
+  "version": "draft-1",
+  "frozen": false,
+  "baseline_commit": "5279132f254041bc287889fc1245198d8dc451de",
+  "target_gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "groups": [
+    "N",
+    "F-SHM with documented compatibility patch",
+    "P0",
+    "P1 typed only"
+  ],
+  "repetitions_initial": {
+    "pilot_blocks": 3,
+    "E1": 10,
+    "E5b": 10,
+    "E3_single_each_quota": 5,
+    "E3_pair_each_direction": 5,
+    "E4": 5,
+    "E5a_normal": 5,
+    "E5a_active": 5,
+    "E2": 10
+  },
+  "pending_before_freeze": [
+    "FLYT SHM correctness/transport",
+    "P0 model compatibility and service qualification",
+    "memory boundary and lifecycle qualification",
+    "three independent pilot blocks and measured instrumentation cost"
+  ],
+  "qualification_excluded_from_formal_statistics": true,
+  "history": [
+    {
+      "at": "2026-11-30T03:13:35.136832+00:00",
+      "change": "Draft recovery record; no formal samples taken. GPU changed from 1 to 3 by user authorization; Native GPU3 revalidated."
+    },
+    {
+      "at": "2026-11-30T03:51:10.247530+00:00",
+      "change": "Preparation revisions: stable per-VM MAC; F-SHM adopts unchanged documented compatibility patch from repository evidence/20261026-flyt-compatibility; source/byte hashes in artifacts/flyt-compat-20261026. N/P/F qualification still excluded from main. Observer full sweep mean 394.97ms, choose 5s period for pilot performance; 1s lifecycle events."
+    },
+    {
+      "at": "2026-11-30T04:24:00Z",
+      "change": "pilot2 restarted with generation file staging and privileged socket readiness; original failed pilots retained. F cuDNN handle-init one-line candidate built separately, not adopted; qualification pending after pilot GPU queue. Main not started."
+    }
+  ],
+  "model_scope_candidate": {
+    "N": [
+      "vgg11",
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    "P0_supported": [
+      "vgg11"
+    ],
+    "P0_failed": [
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    "service_candidate": [
+      "N vgg11",
+      "P0 vgg11"
+    ],
+    "F_service": "pending actual model qualifications; no assumption of support"
+  }
+}

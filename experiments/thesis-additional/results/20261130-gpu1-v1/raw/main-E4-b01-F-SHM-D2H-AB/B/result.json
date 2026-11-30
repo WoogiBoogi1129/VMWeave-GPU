@@ -1,0 +1,113 @@
+{
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.10",
+    "sudo timeout -k 5 240 env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test /tmp/flyt-test/interference-probe D2H 2 10"
+  ],
+  "identity": {
+    "namespace": "vmweave-test-a",
+    "vm": "thesis-1130-f-b",
+    "aid": "05ba31c157b34174a712e73be4b3b066",
+    "generation": "fe0a7c9a352f49048f2e0dc448ede006",
+    "root": "/tmp/vmweave-thesis-20261130/flyt-pair-b-root",
+    "shm": "/tmp/vmweave-thesis-20261130/flyt-pair-b-runtime/shm",
+    "vm_uid": "e6dd4a82-a601-4243-9393-e72b714aecc5",
+    "ip": "10.85.0.10",
+    "server_ip": "10.85.0.162",
+    "vmi_uid": "7ae0ea56-9adc-4205-b675-f56c42d6fb04",
+    "backend_uid": "61ee2504-2a1a-4d21-8b4b-bbce8d55c70c",
+    "ssh": [
+      "ssh",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+      "ubuntu@10.85.0.10"
+    ],
+    "scp": [
+      "scp",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts"
+    ],
+    "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "quota_mib": 8192,
+    "compute_units": 94,
+    "hami": false
+  },
+  "events": [
+    {
+      "event": "READY",
+      "kind": "D2H",
+      "warmup_iterations": 67,
+      "host_received_ns": 1502241779066263
+    },
+    {
+      "event": "START",
+      "kind": "D2H",
+      "host_received_ns": 1502241781420516
+    },
+    {
+      "event": "MEASURE_END",
+      "kind": "D2H",
+      "iterations": 356,
+      "elapsed_ns": 10006571736,
+      "host_received_ns": 1502251794728980
+    },
+    {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796048907208836864,
+      "end_ns": 1796048917217665824,
+      "host_received_ns": 1502251822892623
+    },
+    {
+      "event": "RESULT",
+      "kind": "D2H",
+      "iterations": 356,
+      "elapsed_ns": 10006571736,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1502251838948547
+    }
+  ],
+  "host_start_send_ns": 1502241779418896,
+  "host_start_sent_ns": 1502241779430510,
+  "returncode": 0,
+  "result": {
+    "event": "RESULT",
+    "kind": "D2H",
+    "iterations": 356,
+    "elapsed_ns": 10006571736,
+    "bytes_per_transfer": 67108864,
+    "gemm_n": 4096,
+    "max_absolute_error": 0,
+    "correct": true,
+    "host_received_ns": 1502251838948547
+  },
+  "valid": true
+}

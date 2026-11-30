@@ -1,0 +1,3076 @@
+{
+  "source_baseline": "5279132f254041bc287889fc1245198d8dc451de",
+  "runtime_release": {
+    "tag": "v0.5.13",
+    "sourceRevision": "d98e210efde8922364808a47fb2730a9524fd18b",
+    "publishedDateKST": "2026-11-24",
+    "releaseURL": "https://github.com/WoogiBoogi1129/VMWeave-GPU/releases/tag/v0.5.13",
+    "activeProfile": "vmweave-test-b/dp-dev-20261105-v0513",
+    "activeRequest": "vmweave-test-b/dp-dev-20261105-v0513",
+    "previousProfileAndRequestRetainedForRollback": true,
+    "scope": "Explicit HAMi default policy for new Workers. Central Operator and idle GPU2 Worker deployed; existing Guest, Device Plugin, helper/hook and GPU reservations retained. Runtime SM cap adjustment deferred and excluded.",
+    "chart": {
+      "reference": "oci://ghcr.io/woogiboogi1129/charts/vmweave-operator",
+      "version": "0.5.13",
+      "digest": "sha256:0f3293c3791f58300b14206aad74ddc9cffa461d7341871a79f5826d2e162b52",
+      "packageSHA256": "7a47a78058dbd286214ac6bc82e8d8afabd1f1f1231cff3809c4bdf7d32ebf3d"
+    },
+    "images": {
+      "operator": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:e591c5a781933bf9cc871cfcc9ed3b0cdb85174e0e12732cc922c447a584cada",
+      "helper": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+      "worker": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+      "hook": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+      "guest-artifacts": "ghcr.io/woogiboogi1129/vmweave-guest-artifacts@sha256:ab48940f0115c65a666c8bfe33b2abd4bd6d378df1c082a6f882d37e75b09fc4",
+      "hami": "ghcr.io/woogiboogi1129/vmweave-hami@sha256:f83c6813fe84f8e418599cafb8eaeb158e82e95913ff26b58d4854fc66b02397",
+      "hami-dra": "ghcr.io/woogiboogi1129/vmweave-hami-dra@sha256:22746c86f7bb3f1cf5c02f023b36105c7eec869469251290a6640e6dedc8ac2a"
+    },
+    "helmReleases": [
+      {
+        "name": "vmweave",
+        "namespace": "vmweave-system",
+        "revision": 23,
+        "status": "deployed",
+        "chartVersion": "0.5.13"
+      },
+      {
+        "name": "vmweave-device-plugin",
+        "namespace": "vmweave-device-plugin",
+        "revision": 5,
+        "status": "deployed",
+        "chartVersion": "0.1.4"
+      }
+    ],
+    "deployments": [
+      {
+        "namespace": "vmweave-system",
+        "deployment": "vmweave-controller",
+        "image": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:e591c5a781933bf9cc871cfcc9ed3b0cdb85174e0e12732cc922c447a584cada",
+        "podUID": "8f8bcfd8-ed87-44dd-9320-9c714e531883",
+        "imageID": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:e591c5a781933bf9cc871cfcc9ed3b0cdb85174e0e12732cc922c447a584cada",
+        "ready": true
+      },
+      {
+        "namespace": "vmweave-system",
+        "deployment": "vmweave-webhook",
+        "image": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:e591c5a781933bf9cc871cfcc9ed3b0cdb85174e0e12732cc922c447a584cada",
+        "podUID": "fbb1c5b3-d953-4a67-9d32-5f0edb384ce0",
+        "imageID": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:e591c5a781933bf9cc871cfcc9ed3b0cdb85174e0e12732cc922c447a584cada",
+        "ready": true
+      }
+    ],
+    "devicePluginRecord": "deploy/releases/device-plugin-v0.1.4.json",
+    "devicePluginRebuilt": false,
+    "validation": "deploy/releases/evidence/v0.5.13/validation.json",
+    "evidence": "deploy/releases/evidence/v0.5.13/README.md",
+    "guestLibrarySHA256": "796bdd694f4af59b3b6bfe5d9d9dc8765781e08853d7038d5f193053cefefac1",
+    "gpuCoreUtilizationPolicy": "default",
+    "runtimeSMAdjustmentDeployed": false,
+    "retainedImages": {
+      "helper": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:991a28b2d0d5f9b4834d49c7b76a1a12ba1a5bfced853a3ebed2fb7ac023d0e7",
+      "hook": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:0b5d884b82d407a271f25884281e4679179477ba40f34c0fff8bee85c7a53168"
+    },
+    "runtimeOptions": {
+      "broker": [
+        "VMWEAVE_BULK_COPY=1",
+        "VMWEAVE_BROKER_REUSE=1",
+        "VMWEAVE_BROKER_GATHER=1",
+        "VMWEAVE_BROKER_OWNER=1"
+      ],
+      "applicationOptIn": [
+        "VMWEAVE_BULK_COPY=1",
+        "VMWEAVE_BULK_DIRECT=1",
+        "VMWEAVE_KERNEL_BATCH=1"
+      ],
+      "kernelBatchDefaultEnabled": false
+    },
+    "preExistingUnresolvedChannels": [
+      {
+        "namespace": "vmweave-nested-k8s",
+        "name": "vw-k8s-worker-01",
+        "phase": "Draining",
+        "specUnchanged": true
+      },
+      {
+        "namespace": "vmweave-test-a",
+        "name": "vmweave-k8s-01",
+        "phase": "Draining",
+        "specUnchanged": true
+      },
+      {
+        "namespace": "vmweave-test-a",
+        "name": "vram-pair-v2-r1-ab-a",
+        "phase": "Draining",
+        "specUnchanged": true
+      }
+    ],
+    "externalComponentsNotUpgraded": [
+      "Kubernetes",
+      "KubeVirt",
+      "HAMi device plugin",
+      "HAMi DRA driver",
+      "GPU Operator"
+    ],
+    "limits": [
+      "Policy configuration and GPU correctness verified; burst utilization and contention behavior were not benchmarked.",
+      "HAMi default depends on its monitor contention signal; no guarantee of idle-SM bursting or DRA monitor integration.",
+      "Existing Workers require controlled recreation to adopt a changed process environment; the active idle Worker was recreated here.",
+      "No dynamic liveCompute/runtimeCompute API, control thread or live-compute HAMi patch is deployed.",
+      "Guest runtime and Device Plugin v0.1.4 were retained; this release changes policy configuration, not their ABI.",
+      "Three pre-existing Draining channels remain unchanged; unrelated running Pods were preserved.",
+      "Clean-cluster installation and new application performance benchmarks were not run."
+    ]
+  },
+  "files": {
+    "scripts/adopt_flyt_repair.py": {
+      "sha256": "8378b94ad54e813de825df8a3cd6a4395f3b5ecf796fd79b9d0a7531cf22c448",
+      "bytes": 1733
+    },
+    "scripts/adopt_flyt_compat.py": {
+      "sha256": "9db5ed0e749c660b49f6e90240535e8014cd625498b38b1092972a58d89e2ad8",
+      "bytes": 1532
+    },
+    "scripts/switch_to_gpu3.py": {
+      "sha256": "f38899c253b003c1f45a357dd2578579888a6e07eda64568372f10d5a34bf2f2",
+      "bytes": 1475
+    },
+    "scripts/live_status.py": {
+      "sha256": "aeb3eeeeef605661f17eb6ddb609605a7234f3dcc929e0c18501c0280e818602",
+      "bytes": 2037
+    },
+    "scripts/p_service_qual_v2.py": {
+      "sha256": "5788f98ff4e8cf82e83b24192560bcd9452a853047d99d7a1cff4e77bf0f65cd",
+      "bytes": 2785
+    },
+    "scripts/model_qualification.py": {
+      "sha256": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a",
+      "bytes": 4040
+    },
+    "scripts/analyze_after_measurements.py": {
+      "sha256": "6b21af3b6423dfb26e88e0aa48e33d0aef6cf7dedb0cd2419b5dfd6b044b3f09",
+      "bytes": 2356
+    },
+    "scripts/service_load.py": {
+      "sha256": "e0a8cddf8a3461c89f6ab9f5e29d6065cb255bdc30cc4dfd349c494d20aacedc",
+      "bytes": 1773
+    },
+    "scripts/qualify_flyt_cudnn_candidate.py": {
+      "sha256": "725f77fd5e25397531e4f4dd7798322d2f93927adbee3ac1e38742955318c8d1",
+      "bytes": 3018
+    },
+    "scripts/f_final_qual.py": {
+      "sha256": "2293169cd639d82641b440a3aa57ee12557b2378294b483d7e7adf7db98e2980",
+      "bytes": 1631
+    },
+    "scripts/native_sgemm.py": {
+      "sha256": "8b42f39a51507dcd75066e1e16a7ec57845eb977f2dfaa7b7b58eda0cdbebdf6",
+      "bytes": 1459
+    },
+    "scripts/analyze_e4.py": {
+      "sha256": "167a4ee3171523ab5723d2e9e6c966e148fe31f256c9c1382d40ae2126feaa81",
+      "bytes": 2540
+    },
+    "scripts/stash_idle_quota_disks.py": {
+      "sha256": "e8b4d79f1a35224fc3417cc3b12ecafbb12a791a0c90b0a8e20d8cb4990f22bf",
+      "bytes": 3232
+    },
+    "scripts/prepare_handoff.py": {
+      "sha256": "7a73c6fad46bb444ef4cb64b394f06514340517de273da6d830e19f15b32b954",
+      "bytes": 11630
+    },
+    "scripts/stage_model_extras.py": {
+      "sha256": "cc8c55de67264b7dfc563b97c1d0670a678614028696aa7e9605e5f4b21d95df",
+      "bytes": 769
+    },
+    "scripts/audit_main.py": {
+      "sha256": "41b602099e557aeebafdf962a13216bc0b602c6ec6358a0558b4a8d937260f92",
+      "bytes": 3670
+    },
+    "scripts/f_compat_qual.py": {
+      "sha256": "2ca73e66d343a11aac6cd0dea43411cbf9a553c6a504bed9e62ac7d54964ae24",
+      "bytes": 2021
+    },
+    "scripts/fix_flyt_rpc.py": {
+      "sha256": "e11f0b9268bb2659271e14002fc6caf1ee85dc0d864f374f41689b7a5bf00e9b",
+      "bytes": 1470
+    },
+    "scripts/guest_sgemm.py": {
+      "sha256": "c6f5cad9e926eb443f4d5aaf428048b75351c0e73eb894d709f598a3355d7ed1",
+      "bytes": 1296
+    },
+    "scripts/stage_generation.py": {
+      "sha256": "3f24cba20ca355501fedcc6a6bd6aeba66f15a20ff35dff33bc5348ac4401687",
+      "bytes": 2303
+    },
+    "scripts/prepare_flyt_stack.py": {
+      "sha256": "b879ef4cff6a3878e136fcee36113c8fd75748b3e41a12e1fd395f9f046d3f2c",
+      "bytes": 4466
+    },
+    "scripts/native_service_qual.py": {
+      "sha256": "7f1a7f310814d558c693cf397f00dd66699db02d49dedb2140d88e26779ec4f2",
+      "bytes": 2385
+    },
+    "scripts/f_rodinia.py": {
+      "sha256": "f912b95d8358cea930cbdcba57ba38d9675b1953786987d51b12b5953666453f",
+      "bytes": 1221
+    },
+    "scripts/e3_campaign.py": {
+      "sha256": "96649e818de5a212dafbab5b76a840fdda8c5742ed2ebac7d8ef22c5505dfaec",
+      "bytes": 1808
+    },
+    "scripts/prepare_pilot_queue.py": {
+      "sha256": "79ae6ad09a5e2c600cd2234cd986742b359196b8e2f049628032370704ea2865",
+      "bytes": 345
+    },
+    "scripts/validate_service.py": {
+      "sha256": "7e27e58b6f4ebef423d109bf91d30d1853cdfe1135fe149f7f783ce7943dd3e7",
+      "bytes": 2118
+    },
+    "scripts/flyt_quota_probe.py": {
+      "sha256": "e50c3ef1f42ff0eeb28139a73436ad895bc2fee3137004b9faf2a2dcb6776a73",
+      "bytes": 787
+    },
+    "scripts/retire_completed_main_vm.py": {
+      "sha256": "114647df2e756df1f940dcd81788a491112aec4fcadc741f9b9d1004053fc515",
+      "bytes": 2509
+    },
+    "scripts/start_flyt.py": {
+      "sha256": "984e006e60041486cea1265220fd11ec88049687666f45de2a843dd5271d576c",
+      "bytes": 1390
+    },
+    "scripts/quota_hostkey_watch.py": {
+      "sha256": "515a994b788d3289aa0041c8818e410213cff662bc7e6682180e0635677b71d3",
+      "bytes": 2699
+    },
+    "scripts/make_figures.py": {
+      "sha256": "8db66491f4df396127227fea04ae5863b13bc74a4b4fbc6fea7a8a07884c0d1f",
+      "bytes": 9608
+    },
+    "scripts/freeze_phase1.py": {
+      "sha256": "d026eb0443201e732036835c5f68c119193e926dae52ad6b6192d214dc2051b0",
+      "bytes": 11525
+    },
+    "scripts/failure_inventory.py": {
+      "sha256": "61e2873cb6266b89872d0c2df62eadad346ad664fecd07d0690f1b0720c1353c",
+      "bytes": 2814
+    },
+    "scripts/stage_model_runtime.py": {
+      "sha256": "a6aa99295e5bbfb0f900203e9a5f3f1a0315535ac2f95781d6bb5c6c9bbc8e0d",
+      "bytes": 694
+    },
+    "scripts/prepare_quota_vms.py": {
+      "sha256": "a3ba718eac816f6744eae238e96e29663d7aa72d3e848afe33f113d628a9dc48",
+      "bytes": 2275
+    },
+    "scripts/prepare_flyt_pair_stack.py": {
+      "sha256": "d45fc6c9bf18789604349514d66788d95fbc9bbf22ec87a56652e06a6078d187",
+      "bytes": 4313
+    },
+    "scripts/f_extra_qual.py": {
+      "sha256": "0666866754a4536ea3df7f1a64bd7857bec303af6cadec204ebc517bac54844d",
+      "bytes": 1786
+    },
+    "scripts/p_rodinia.py": {
+      "sha256": "90cea60c1864127d7c6478c41fd4cfeab964fee83618e2c3a7dc29086419eb43",
+      "bytes": 1651
+    },
+    "scripts/f_extra_qual_v2.py": {
+      "sha256": "5fc0aa23ab5972f63639e03b2611f2e1eee7e64075efbde27d6f279cc6c9a099",
+      "bytes": 1808
+    },
+    "scripts/interference_runner.py": {
+      "sha256": "06fae6adef23bdc95f1f146cf248d69448251dfe93504589d5af250ba6052cc8",
+      "bytes": 6091
+    },
+    "scripts/qualify_active_stop.py": {
+      "sha256": "ae468e423a95f12bdfd7ce882df236c18d814b8d57792231e797520e11394d69",
+      "bytes": 808
+    },
+    "scripts/qualify_flyt_final_candidate.py": {
+      "sha256": "fac71d4a807b978387026babbd6d7d8591d342f4e618e27ce2e55857eb201376",
+      "bytes": 3333
+    },
+    "scripts/make_bundle.py": {
+      "sha256": "7cb7a2b9c75a1f3e15905a728a4110f8c47649f3797efb2e35e84826a3df0201",
+      "bytes": 3622
+    },
+    "scripts/run_remaining_e3_e4.py": {
+      "sha256": "e1bcaf9887b84a27cb9530b91acfda101114abbd3abc86813a71711febfe9872",
+      "bytes": 1373
+    },
+    "scripts/qualify_flyt_file_module.py": {
+      "sha256": "77ad292502fbe14d1b4b99f10d2139a3fade56d8914c0f475138f56c6af51211",
+      "bytes": 2080
+    },
+    "scripts/run_models.py": {
+      "sha256": "0198679d59b77cee2005dbde3e41851d2638ab6f2abbd17c00570a09caad12fe",
+      "bytes": 789
+    },
+    "scripts/run_e4_offline.py": {
+      "sha256": "bdc7b70555d8573e3ed78acd6e9a74b6e2d8307c0d03c9ed788aaf3490d1e4a2",
+      "bytes": 1772
+    },
+    "scripts/restore_idle_quota_disks.py": {
+      "sha256": "c120ac6349d27a86e050ece605a98c0b286a041c974657594a84c93a4c6e3637",
+      "bytes": 2245
+    },
+    "scripts/install_quota_guest.py": {
+      "sha256": "4784e10915a54654d542f22eb307da7a8c5e6a1c7a1614c01948bf4262882bfb",
+      "bytes": 805
+    },
+    "scripts/pin_guest_mac.py": {
+      "sha256": "27b74fe96f35e5741a28fc8f9454c3a7fe57d7b7fa2ce61032492d0955c0e8fd",
+      "bytes": 1016
+    },
+    "scripts/analysis-requirements.txt": {
+      "sha256": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744",
+      "bytes": 32
+    },
+    "scripts/record.py": {
+      "sha256": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+      "bytes": 1914
+    },
+    "scripts/reconfigure_quota_vm.py": {
+      "sha256": "bbad86c34cf50d2af26b2dc3d2dc59725af474e391ca308b9fe07b8f070dd987",
+      "bytes": 2677
+    },
+    "scripts/quota_session.py": {
+      "sha256": "ef40ae4ba6d8c3681a61c9f615812c00cc25de0939155b672ec4bc20eac23fe7",
+      "bytes": 4270
+    },
+    "scripts/p_batch_qual.py": {
+      "sha256": "b365d6a8c4bc76c313b1956d19fda11071c0c55351046ef950ec875ea5f778b0",
+      "bytes": 1257
+    },
+    "scripts/model_inventory.py": {
+      "sha256": "804478f73ec846f7cd633f550bd41f42c730d3163436e15aee2c762e932b74c7",
+      "bytes": 3256
+    },
+    "scripts/p_models_isolated.py": {
+      "sha256": "4bf608ffe225f02bda7e5bd322f911cb7c5f4291f30f585c3123a9228d3eea8b",
+      "bytes": 1231
+    },
+    "scripts/prepare_flyt_offline_dependencies.py": {
+      "sha256": "98d00743d5202d1c47b4244237b24c162fdd3fa20d5cc719a7ca4a5c716a2327",
+      "bytes": 1917
+    },
+    "scripts/prepare_flyt_backend_v4.py": {
+      "sha256": "fe37a6309c8c363b6b175e408df5b6af87352e2ce073fc33138c681af2333972",
+      "bytes": 1902
+    },
+    "scripts/measure_service.py": {
+      "sha256": "4b687f8ef036e4d11f98a078a73d7a2db65edf84770d66ada27d519a08116eb8",
+      "bytes": 6464
+    },
+    "scripts/flyt_cudnn_smoke.py": {
+      "sha256": "d929b7694d87543d0291b55839cafb4732e6030c65268e849658377a2a2b81b2",
+      "bytes": 796
+    },
+    "scripts/prepare_vm.py": {
+      "sha256": "a08a4b783f825a5f6212cda38295dec1bed65a1128cc23fa544b41048442a986",
+      "bytes": 3993
+    },
+    "scripts/stage_f_service.py": {
+      "sha256": "277d9b99d36cd71ca5ea6f2dc68b0a461831012a28b2655b273a99facee0e354",
+      "bytes": 675
+    },
+    "scripts/stage_service.py": {
+      "sha256": "6aaebad936ac7f3cc8843840268c069a04ea0140653574bf971d403af6260a4a",
+      "bytes": 469
+    },
+    "scripts/collect_background.py": {
+      "sha256": "89ba8abe48c061d324b5ffcc885d242e55512ccaf519477cbc3afd734dfd3e8a",
+      "bytes": 3159
+    },
+    "scripts/after_phase1_storage_guard.py": {
+      "sha256": "4ecb8f6693c0b86620d37e75f7341b09177aec1d0fa62d11829417ba3c5efeea",
+      "bytes": 702
+    },
+    "scripts/prepare_flyt_pair_vm.py": {
+      "sha256": "6ad31d462ae6d33590881827a5b9f3ae13c55481091fea6f2add04d188367e74",
+      "bytes": 2587
+    },
+    "scripts/connect_vm.py": {
+      "sha256": "7527a2573ff349f4dca3c717c7dde1af3b19dd368d62faec1d21e80be019a932",
+      "bytes": 2480
+    },
+    "scripts/extended_nw.py": {
+      "sha256": "29673949b6cbf482369a586dfc9a5e7b9a2d3591095b7f9c05d070922089fbee",
+      "bytes": 1614
+    },
+    "scripts/service_handler.py": {
+      "sha256": "a7dc0d92c3699d30f84af9e377a42e64b71f1487c4b3a95e823bde65bbd112ed",
+      "bytes": 1780
+    },
+    "scripts/resume_interrupted_campaign.py": {
+      "sha256": "bd6aa4a3c99fe16dbe1258cdcd3004ce8f7486488beee02fad0dc1925f7b2fb5",
+      "bytes": 2668
+    },
+    "scripts/pilot_campaign.py": {
+      "sha256": "10c5ecdce92693a44018ad24e5eb16d63656e0a8e56747fb1b4cf748130407af",
+      "bytes": 2345
+    },
+    "scripts/start_flyt_pair.py": {
+      "sha256": "2435de56fb6220697c94df87bdbf24a76978b5bd4c9d9caa3e602ee436533871",
+      "bytes": 1791
+    },
+    "scripts/stage_f_models.py": {
+      "sha256": "2b0b76afb401c11c0434b315fb77d3f538d134be659567364f0da4a54110a97e",
+      "bytes": 1465
+    },
+    "scripts/flyt_hostkey_watch.py": {
+      "sha256": "a40e3fc32ef8c90748d9fbb1b2b2639aef2dc1af530ff95ff123f183a5471839",
+      "bytes": 2703
+    },
+    "scripts/collect_provenance.py": {
+      "sha256": "6083bc316f72f1cb27d90180c06a5dff87ba57dbd997ea4256c45fa7c2f32636",
+      "bytes": 2405
+    },
+    "scripts/native_service_qual_v2.py": {
+      "sha256": "e2180bae5aaf37cc72950f7e772a9fd14f96bda88426e107021da7c4056e2965",
+      "bytes": 2393
+    },
+    "scripts/prepare_flyt_backend.py": {
+      "sha256": "a0271c727cf79ed36fe65324c53d4cf02a3406adc24a226a6e28d2930d322d44",
+      "bytes": 1926
+    },
+    "scripts/freeze_e4.py": {
+      "sha256": "5708b00a6bd06d0f57d1c2bf397ea0b96615115f327fde260a9d467e0c2b7c20",
+      "bytes": 2914
+    },
+    "scripts/run_E4_F_after_P.py": {
+      "sha256": "f8fd9e4e758e9b9ba83bbaefc807e52602ad4a22094c853232604a6eb56392ff",
+      "bytes": 1438
+    },
+    "scripts/qualify_flyt_combined_candidate.py": {
+      "sha256": "dd33185907be8d9df9d73a022fa000336ac60f1c5b8b4136db7bdbb43017076c",
+      "bytes": 3306
+    },
+    "scripts/run_e4_repaired.py": {
+      "sha256": "320ec3796d744f2ef737ff8b9dcddd4d532d4bdfc5195e4710f11293ab610f54",
+      "bytes": 2073
+    },
+    "scripts/validate_rodinia.py": {
+      "sha256": "2a11d0a5dac5684f069728da7db9296ac3d3591ff467e2f65f4f1eb9425eb68b",
+      "bytes": 2862
+    },
+    "scripts/flyt_lifecycle.py": {
+      "sha256": "224b80f32b85e2126a42027215b5ef7a10bff2a8201eac992fd60a1e7a357b1c",
+      "bytes": 2088
+    },
+    "scripts/freeze_E4_F_after_P.py": {
+      "sha256": "ef6b366c02f6f3044b2810446b0df244309edc555f53a8049ef59984358f2b40",
+      "bytes": 2260
+    },
+    "scripts/resume_E4_F_last_blocks.py": {
+      "sha256": "da0a1b60593b10f78e440f6c4e9ec5ab372f0071c2cea479f3cd22aa75129a22",
+      "bytes": 2779
+    },
+    "scripts/cell_inventory.py": {
+      "sha256": "1bc135acdec4acd8df9d2b2f5fdf744450128b5f2b003602a8c52bd235de1fad",
+      "bytes": 3109
+    },
+    "scripts/prepare_flyt_pair_backend.py": {
+      "sha256": "47dfb44d15e8cf82bd2ce7b3e4a476758b4b9f70bd17290e1f256b03121807b4",
+      "bytes": 2291
+    },
+    "scripts/reproduce_analysis.sh": {
+      "sha256": "bf9365bfc479b294fe7b6e9bc4e5a4a00035cabef742127f891a7462a62aa052",
+      "bytes": 779
+    },
+    "scripts/native_rodinia.py": {
+      "sha256": "7f57c3f1fbf82b831d469be570702f89144a4b748357de0e13c73385184dde0d",
+      "bytes": 1289
+    },
+    "scripts/analyze_e3_e5a.py": {
+      "sha256": "fc933d4394fb4e417d93eb8bc75fd6ecd3a0e4518fa49fb48226298a66a4af73",
+      "bytes": 6697
+    },
+    "scripts/vm_lifecycle.py": {
+      "sha256": "c4b8a83c002d1cf83a9ff097ac4b5097350e0635575edd58df5a35dbb620a1eb",
+      "bytes": 4720
+    },
+    "scripts/capture_generation.py": {
+      "sha256": "c6b6387597db00e49d2d7e023c9d409f76d1b8015c805ba9ea1aacc96bf90a90",
+      "bytes": 1428
+    },
+    "scripts/repair_disk.py": {
+      "sha256": "caaf7903219f118af6fe81620d25305a43e9e7842f72d9e617521c9a6e65a203",
+      "bytes": 1042
+    },
+    "scripts/analyze_campaign.py": {
+      "sha256": "ccd970135f3bd4100f20f883aa49bc4d68176cd98f1a33ad0d64d625ce2b326a",
+      "bytes": 4768
+    },
+    "scripts/p_service_qual.py": {
+      "sha256": "3c758ceb350649297c8a445872cb6ffc8df9c846faa71c9b3f78e0bdfcf48841",
+      "bytes": 2770
+    },
+    "scripts/cleanup_owned.py": {
+      "sha256": "b1ebe8bd1c7eecb3f39edf292686a5fa6874a730b72249b38791db74f8ea054d",
+      "bytes": 1589
+    },
+    "scripts/active_lifecycle.py": {
+      "sha256": "711f18f68c14fdd76ba486f9538be7353be0eaa2dbc72ff59d74af3ef24b35bd",
+      "bytes": 1472
+    },
+    "scripts/prepare_flyt_vm.py": {
+      "sha256": "1e9af373ad59da646c7512a1b01fd960e13a926ac2af1a62d68528e668afb06b",
+      "bytes": 2300
+    },
+    "scripts/run_phase1_then_e3.py": {
+      "sha256": "0df1278d9b244031f580237c56ecc181108d99eedb793ed7eb62d580f0df6605",
+      "bytes": 342
+    },
+    "scripts/measure_batch.py": {
+      "sha256": "265d6b724bb20fb2c1a75d524b018dfd9e976a19d5ae9978e64ddb3c9a24a4dc",
+      "bytes": 2071
+    },
+    "scripts/native_smoke.py": {
+      "sha256": "adfa9a68ef4e0b3cf33e15407eb495f0c110148d9982fd0af0456ddd4d7abb40",
+      "bytes": 1913
+    },
+    "scripts/run_E4_P_main.py": {
+      "sha256": "c99aa5e9c57525d96c2f259c35ce5a0d825d1102c3744a8e088632c15ac44ad6",
+      "bytes": 808
+    },
+    "scripts/native_service_qual_v3.py": {
+      "sha256": "d8dd9e74a2ff422bb1a8fc0740e93d9e35ed3e9e53f60c6ac05250c6da80103f",
+      "bytes": 2354
+    },
+    "scripts/p_models.py": {
+      "sha256": "6ef6db01d5139bc05fbf2afd072af2ed34d608b6b4a58fffb85496dea68e4b72",
+      "bytes": 972
+    },
+    "scripts/compress_outputs.py": {
+      "sha256": "60d5ffe8ecf47649797c9d3112644a2b439749836223a44be2e03cc40b0b1452",
+      "bytes": 1194
+    },
+    "scripts/flyt_pair_lifecycle.py": {
+      "sha256": "171f8b90ca682127563b50b73b65686918e7b8dbc3f4434f25747ffbc427fee0",
+      "bytes": 2545
+    },
+    "scripts/f_rodinia_rpcfix.py": {
+      "sha256": "963e8844a6444593a75d5262ce5de40411562236084510b4bd9a17c926207f20",
+      "bytes": 1242
+    },
+    "scripts/refresh_artifacts.py": {
+      "sha256": "cb79534b38be6460d6661c850219f3e15a30d967fd5e56946040e57d854a4c94",
+      "bytes": 3267
+    },
+    "scripts/observe.py": {
+      "sha256": "48c1f718200af4c642669bd1844ca2796c9f85ffe500b46a65e759d610c3a4fb",
+      "bytes": 1804
+    },
+    "scripts/validate_outputs.py": {
+      "sha256": "fd92546b89afe3412463f4066820a881d2b8f148e042df4a5e0799846d47c72c",
+      "bytes": 2202
+    },
+    "scripts/stop_flyt_compute.py": {
+      "sha256": "f127619127696d194790e896cbe307f179df20e2e78dc723cfb021a4542716b5",
+      "bytes": 773
+    },
+    "scripts/main_campaign.py": {
+      "sha256": "09841c3df34c6e5c349df5bd07e4640d91adc2f5577e9702baedd4ee2faa06d4",
+      "bytes": 5045
+    },
+    "scripts/quota_pair.py": {
+      "sha256": "d82fece2808d690a899c83f94bf7e25082025974dc84d5911831c4f420b011c3",
+      "bytes": 1450
+    },
+    "scripts/recreate_vm_gpu3.py": {
+      "sha256": "52f1e8d115f8dcca5dfdd53caebfaa4f7ccd6f91f9630fabb7ec04ebed595cad",
+      "bytes": 1514
+    },
+    "scripts/pilot_f_revised.py": {
+      "sha256": "91e78b4e43a473a4963f182c0614aafccec8b1b9121378dff72e6890d5735e02",
+      "bytes": 1642
+    },
+    "scripts/qualification_queue.py": {
+      "sha256": "3fe45776dcd3ac1bb8b8be38a7babdf0eb48f8ab70dae9f663d7541ed1ca7a53",
+      "bytes": 895
+    },
+    "scripts/build_failure_review.py": {
+      "sha256": "4b4ee123e5e3d8b0d6938e7692c51ca237a83e659f921d0eee4d77156fc7185e",
+      "bytes": 13405
+    },
+    "scripts/measure_e1.py": {
+      "sha256": "d4912f6f1ada0664486f63bc65610312ea8ca59dc3768394427344b20822ab8e",
+      "bytes": 2994
+    },
+    "scripts/prepare_sc_reference.py": {
+      "sha256": "213b47c9ce8e2e8f31cd31391d6056956a7718501c6173ac933a77d70a88e3b8",
+      "bytes": 1993
+    },
+    "scripts/e4_campaign.py": {
+      "sha256": "b81f248f463c5aa4d3d20305079b688ddd47f1ac56c7eba2c8b71362ea5f8b3b",
+      "bytes": 1567
+    },
+    "scripts/revision1-gpu1/model_qualification.py": {
+      "sha256": "e09ff55b9c764fc6595bb7605bd46eeb935479a50e3c1d883b58d720e7c002c0",
+      "bytes": 3798
+    },
+    "scripts/revision1-gpu1/native_sgemm.py": {
+      "sha256": "3686f5837685f027f3ef118f8a3c74b46fa8c7e17e80801ae288b730e26d82ba",
+      "bytes": 1459
+    },
+    "scripts/revision1-gpu1/run_models.py": {
+      "sha256": "34952279e7b24c924a64d5eccd03dfb3300c4ee7fdd801a4b65a757986e15b71",
+      "bytes": 789
+    },
+    "scripts/revision1-gpu1/record.py": {
+      "sha256": "dfc6f558f6a0c54f613bd673b25cf84d24c579a9b52b2a1ae61193b8dee0f79b",
+      "bytes": 1543
+    },
+    "scripts/revision1-gpu1/validate_rodinia.py": {
+      "sha256": "afe7801c42c42b403576d393188125ad4eefb5120f0733c5d92ffe26772a93aa",
+      "bytes": 2618
+    },
+    "scripts/revision1-gpu1/native_rodinia.py": {
+      "sha256": "3b0720ae062dc069b183d93a520da01689f7ae781dbfb5a20e77751676e2e316",
+      "bytes": 1284
+    },
+    "scripts/revision1-gpu1/native_smoke.py": {
+      "sha256": "d6dec402be76ae176796fd43e8483d0d0db94daed6a21d722e0babdc68134d1a",
+      "bytes": 1913
+    },
+    "artifacts/measure-service-before-readiness-fix.py": {
+      "sha256": "b3dc69f529fe64fa8cac663f5fac0dddc59c3fda57f44dd4681e8d617026ddca",
+      "bytes": 5372
+    },
+    "artifacts/flyt-host.patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "artifacts/Service.Containerfile": {
+      "sha256": "87c26931ad393d78df9ff5c21a1ed6dd3ed2a8bc75bb47679c8f4f288957c02f",
+      "bytes": 344
+    },
+    "artifacts/protocol-phase1-v1.json": {
+      "sha256": "1c383cfdf7b232c7b59f98246540780b2a482ac8a691f2588726a0c0930ff9ba",
+      "bytes": 23579
+    },
+    "artifacts/activity-probe.c": {
+      "sha256": "d444009698bbfc41909f19e959156c87321b081f9cf7386355bf4016b819bf7b",
+      "bytes": 2620
+    },
+    "artifacts/flyt-guest-libtirpc.patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "artifacts/service-config.properties": {
+      "sha256": "7a50bbb904df416dc05ddc4d80cfbfe72d16f829aceadbd75276b0718c26301a",
+      "bytes": 432
+    },
+    "artifacts/interference_probe.cu": {
+      "sha256": "7e54eada5f695455cb4f7f112c1ba135e2438d9669711ac45fe3808d4ee24b54",
+      "bytes": 3215
+    },
+    "artifacts/flyt-offline-dependencies-v2.json": {
+      "sha256": "3714f4c043437cf7b9aa5b24da17562dc1cad8db494a106e0d117d0bddc2d624",
+      "bytes": 3440
+    },
+    "artifacts/gpu-authorization.txt": {
+      "sha256": "63d93b10a590c2cf852dc059c539117cb991c3cf55a05d3c554a46eee1d4d469",
+      "bytes": 295
+    },
+    "artifacts/flyt-probe.c": {
+      "sha256": "183992f51c88a0d991ffe7f07a4874c213e8f5123d5e6f796b19a5811e00c20e",
+      "bytes": 5923
+    },
+    "artifacts/flyt-cudnn-init-candidate.patch": {
+      "sha256": "76930193f66c43a62478a635540605a848fca364aed919e84ff75298eb7953dc",
+      "bytes": 281
+    },
+    "artifacts/flyt-module-file-return-candidate.patch": {
+      "sha256": "cfff678b2591de8097578bdb044db63be140e2b702bb62cc664907f6f2395748",
+      "bytes": 433
+    },
+    "artifacts/flyt-offline-dependencies.json": {
+      "sha256": "f7c05816532f19a933495416febb548500e830a13c5cfddb48008a16328b5c32",
+      "bytes": 2914
+    },
+    "artifacts/user-experiment-instructions-v1.1.txt": {
+      "sha256": "68232cbff91596613a917d353261d2363dc5eb16a82a94f62d97601f33e7690a",
+      "bytes": 26834
+    },
+    "artifacts/flyt-guest.patch": {
+      "sha256": "8ff9834fc58e863b92e2b01587937ee7dfb0e6fb9252d3d5419a41f09a796760",
+      "bytes": 2690
+    },
+    "artifacts/nw_cpu.c": {
+      "sha256": "80130a87f5d7494d55049fa765f3a482813113571e1f4a72f1587e180ee64308",
+      "bytes": 2882
+    },
+    "artifacts/artifacts-at-phase1-freeze.json": {
+      "sha256": "7742ec4f976d9814bcaedc6de18e9543e814391d0df86c960f19989857fb19ac",
+      "bytes": 64018
+    },
+    "artifacts/protocol-phase2-v2-F.json": {
+      "sha256": "9f7c70ccc88373a9275ddc0042b3e98447bd079af107a50b06e9d6a4070784c2",
+      "bytes": 27992
+    },
+    "artifacts/protocol-draft.json": {
+      "sha256": "9b78c09a7511fe925c02c6cd4a217beb3ec871ad3b3ff050cfb9ade3138ab6f2",
+      "bytes": 2171
+    },
+    "artifacts/flyt-batchnorm-diagnosis.json": {
+      "sha256": "ca534b47cbd33640ba8400b1caeaa49279fc7c039c5a7bfe4f53c4458c68a105",
+      "bytes": 547
+    },
+    "artifacts/flyt-pair-mps-design.txt": {
+      "sha256": "b6971d30a9d942ae2f06aab05e2a3766dd35a8fc5f908e662561c7bfd37aedb9",
+      "bytes": 748
+    },
+    "artifacts/flyt-host-libtirpc.patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "artifacts/flyt-probe-file.c": {
+      "sha256": "5c1f2d9c479662eb2413421d049d00a27649887298cf4c3edc73ab017ace4b91",
+      "bytes": 5922
+    },
+    "artifacts/Model.Containerfile": {
+      "sha256": "26c34c185276ee4a9c3ab49aac0b19e1abbc8fe1d9c34a015f5141a9c9f3a56b",
+      "bytes": 292
+    },
+    "artifacts/flyt-local-repairs-build.txt": {
+      "sha256": "7746a4dcabb0771101c0d394302942d4bb6ad1bc1fb6ed7498cbf9a38dc47771",
+      "bytes": 1132
+    },
+    "artifacts/flyt-module-handle-candidate.patch": {
+      "sha256": "10e52104a4da3a0e8c90521cd52ab004e7641766bea2c86ff1b7e8aa81939f00",
+      "bytes": 319
+    },
+    "artifacts/flyt-paper-source-check.json": {
+      "sha256": "fb3eaf1910147461e43ce8f97b5ce808e052a1602f2d6fd005d3d85f8b3ae8e4",
+      "bytes": 869
+    },
+    "artifacts/flyt-cudnn-adoption.json": {
+      "sha256": "db6ec26ff605b908bf355859f00425381e2c955e5cc56f209139e30da7156cd4",
+      "bytes": 1025
+    },
+    "artifacts/probe-v2.c": {
+      "sha256": "a08515b2f989efcb4d0f6b8a93adbb91bcedb9b2cda1b0012d037594e1b1a36b",
+      "bytes": 5747
+    },
+    "artifacts/interference-probe-before-device-timer.cu": {
+      "sha256": "cbd0811fb8bdb1be2aee5027719800d07ff5a20d35debc8d09a6be663c4ea588",
+      "bytes": 2629
+    },
+    "artifacts/protocol-phase2-v1.json": {
+      "sha256": "a804456fddc679db4eba9db5fab33dfd0647b3378349970e4cdd12e6a6f9640e",
+      "bytes": 26424
+    },
+    "artifacts/gpu-timer-method.txt": {
+      "sha256": "fb0fb3c8cd040a0dc69d914afc80b4301859a358e4d4771ea75ee45ea2318126",
+      "bytes": 585
+    },
+    "artifacts/compute_probe.cu": {
+      "sha256": "8b206b6ad45718bf9e10cc9d5ac3595c0fea7035febb9df9ee16593b237b3757",
+      "bytes": 1959
+    },
+    "artifacts/E4-offline-backend-preparation.patch": {
+      "sha256": "1bcf74b1656428e6b3b89782c1e74ff2c82804fce6be8839d22ab94604ec8d74",
+      "bytes": 3320
+    },
+    "artifacts/warmup-decision.json": {
+      "sha256": "6d665fdcb5d8c5b60a3963af69bc7057207c28ff512df838c3323ca9d2a2177c",
+      "bytes": 739
+    },
+    "artifacts/e4-before-shared-runtime-fix/interference-probe-static-cudart": {
+      "sha256": "9a460c719566e2997112a4df0f8529ca327029145e3f831f48a44d6e5a21be27",
+      "bytes": 1011672
+    },
+    "artifacts/flyt-before-local-repairs/cricket-rpc-server": {
+      "sha256": "3533300d4d7eef18aa55fdf2b7a01d2e892282422d7d0c264f4588538a4410c6",
+      "bytes": 400248
+    },
+    "artifacts/flyt-before-local-repairs/cricket-client.so": {
+      "sha256": "9550a433a750e2c35b632706aca142fc8f6d4aa8b62effa9005603789dd40d64",
+      "bytes": 1039616
+    },
+    "artifacts/harness-phase2-v2-F/adopt_flyt_repair.py": {
+      "sha256": "8378b94ad54e813de825df8a3cd6a4395f3b5ecf796fd79b9d0a7531cf22c448",
+      "bytes": 1733
+    },
+    "artifacts/harness-phase2-v2-F/adopt_flyt_compat.py": {
+      "sha256": "9db5ed0e749c660b49f6e90240535e8014cd625498b38b1092972a58d89e2ad8",
+      "bytes": 1532
+    },
+    "artifacts/harness-phase2-v2-F/switch_to_gpu3.py": {
+      "sha256": "f38899c253b003c1f45a357dd2578579888a6e07eda64568372f10d5a34bf2f2",
+      "bytes": 1475
+    },
+    "artifacts/harness-phase2-v2-F/live_status.py": {
+      "sha256": "aeb3eeeeef605661f17eb6ddb609605a7234f3dcc929e0c18501c0280e818602",
+      "bytes": 2037
+    },
+    "artifacts/harness-phase2-v2-F/p_service_qual_v2.py": {
+      "sha256": "5788f98ff4e8cf82e83b24192560bcd9452a853047d99d7a1cff4e77bf0f65cd",
+      "bytes": 2785
+    },
+    "artifacts/harness-phase2-v2-F/model_qualification.py": {
+      "sha256": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a",
+      "bytes": 4040
+    },
+    "artifacts/harness-phase2-v2-F/service_load.py": {
+      "sha256": "e0a8cddf8a3461c89f6ab9f5e29d6065cb255bdc30cc4dfd349c494d20aacedc",
+      "bytes": 1773
+    },
+    "artifacts/harness-phase2-v2-F/qualify_flyt_cudnn_candidate.py": {
+      "sha256": "725f77fd5e25397531e4f4dd7798322d2f93927adbee3ac1e38742955318c8d1",
+      "bytes": 3018
+    },
+    "artifacts/harness-phase2-v2-F/f_final_qual.py": {
+      "sha256": "2293169cd639d82641b440a3aa57ee12557b2378294b483d7e7adf7db98e2980",
+      "bytes": 1631
+    },
+    "artifacts/harness-phase2-v2-F/native_sgemm.py": {
+      "sha256": "8b42f39a51507dcd75066e1e16a7ec57845eb977f2dfaa7b7b58eda0cdbebdf6",
+      "bytes": 1459
+    },
+    "artifacts/harness-phase2-v2-F/analyze_e4.py": {
+      "sha256": "167a4ee3171523ab5723d2e9e6c966e148fe31f256c9c1382d40ae2126feaa81",
+      "bytes": 2540
+    },
+    "artifacts/harness-phase2-v2-F/stash_idle_quota_disks.py": {
+      "sha256": "e8b4d79f1a35224fc3417cc3b12ecafbb12a791a0c90b0a8e20d8cb4990f22bf",
+      "bytes": 3232
+    },
+    "artifacts/harness-phase2-v2-F/prepare_handoff.py": {
+      "sha256": "7a73c6fad46bb444ef4cb64b394f06514340517de273da6d830e19f15b32b954",
+      "bytes": 11630
+    },
+    "artifacts/harness-phase2-v2-F/stage_model_extras.py": {
+      "sha256": "cc8c55de67264b7dfc563b97c1d0670a678614028696aa7e9605e5f4b21d95df",
+      "bytes": 769
+    },
+    "artifacts/harness-phase2-v2-F/audit_main.py": {
+      "sha256": "41b602099e557aeebafdf962a13216bc0b602c6ec6358a0558b4a8d937260f92",
+      "bytes": 3670
+    },
+    "artifacts/harness-phase2-v2-F/f_compat_qual.py": {
+      "sha256": "2ca73e66d343a11aac6cd0dea43411cbf9a553c6a504bed9e62ac7d54964ae24",
+      "bytes": 2021
+    },
+    "artifacts/harness-phase2-v2-F/fix_flyt_rpc.py": {
+      "sha256": "e11f0b9268bb2659271e14002fc6caf1ee85dc0d864f374f41689b7a5bf00e9b",
+      "bytes": 1470
+    },
+    "artifacts/harness-phase2-v2-F/guest_sgemm.py": {
+      "sha256": "c6f5cad9e926eb443f4d5aaf428048b75351c0e73eb894d709f598a3355d7ed1",
+      "bytes": 1296
+    },
+    "artifacts/harness-phase2-v2-F/stage_generation.py": {
+      "sha256": "3f24cba20ca355501fedcc6a6bd6aeba66f15a20ff35dff33bc5348ac4401687",
+      "bytes": 2303
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_stack.py": {
+      "sha256": "b879ef4cff6a3878e136fcee36113c8fd75748b3e41a12e1fd395f9f046d3f2c",
+      "bytes": 4466
+    },
+    "artifacts/harness-phase2-v2-F/native_service_qual.py": {
+      "sha256": "7f1a7f310814d558c693cf397f00dd66699db02d49dedb2140d88e26779ec4f2",
+      "bytes": 2385
+    },
+    "artifacts/harness-phase2-v2-F/f_rodinia.py": {
+      "sha256": "f912b95d8358cea930cbdcba57ba38d9675b1953786987d51b12b5953666453f",
+      "bytes": 1221
+    },
+    "artifacts/harness-phase2-v2-F/e3_campaign.py": {
+      "sha256": "96649e818de5a212dafbab5b76a840fdda8c5742ed2ebac7d8ef22c5505dfaec",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase2-v2-F/prepare_pilot_queue.py": {
+      "sha256": "79ae6ad09a5e2c600cd2234cd986742b359196b8e2f049628032370704ea2865",
+      "bytes": 345
+    },
+    "artifacts/harness-phase2-v2-F/validate_service.py": {
+      "sha256": "7e27e58b6f4ebef423d109bf91d30d1853cdfe1135fe149f7f783ce7943dd3e7",
+      "bytes": 2118
+    },
+    "artifacts/harness-phase2-v2-F/flyt_quota_probe.py": {
+      "sha256": "e50c3ef1f42ff0eeb28139a73436ad895bc2fee3137004b9faf2a2dcb6776a73",
+      "bytes": 787
+    },
+    "artifacts/harness-phase2-v2-F/retire_completed_main_vm.py": {
+      "sha256": "114647df2e756df1f940dcd81788a491112aec4fcadc741f9b9d1004053fc515",
+      "bytes": 2509
+    },
+    "artifacts/harness-phase2-v2-F/start_flyt.py": {
+      "sha256": "984e006e60041486cea1265220fd11ec88049687666f45de2a843dd5271d576c",
+      "bytes": 1390
+    },
+    "artifacts/harness-phase2-v2-F/quota_hostkey_watch.py": {
+      "sha256": "515a994b788d3289aa0041c8818e410213cff662bc7e6682180e0635677b71d3",
+      "bytes": 2699
+    },
+    "artifacts/harness-phase2-v2-F/make_figures.py": {
+      "sha256": "0dd75f95428eaf59271ccb8de2ed8fa735241b21a954d7406697bae32e6525dc",
+      "bytes": 9458
+    },
+    "artifacts/harness-phase2-v2-F/freeze_phase1.py": {
+      "sha256": "d026eb0443201e732036835c5f68c119193e926dae52ad6b6192d214dc2051b0",
+      "bytes": 11525
+    },
+    "artifacts/harness-phase2-v2-F/failure_inventory.py": {
+      "sha256": "61e2873cb6266b89872d0c2df62eadad346ad664fecd07d0690f1b0720c1353c",
+      "bytes": 2814
+    },
+    "artifacts/harness-phase2-v2-F/stage_model_runtime.py": {
+      "sha256": "a6aa99295e5bbfb0f900203e9a5f3f1a0315535ac2f95781d6bb5c6c9bbc8e0d",
+      "bytes": 694
+    },
+    "artifacts/harness-phase2-v2-F/prepare_quota_vms.py": {
+      "sha256": "a3ba718eac816f6744eae238e96e29663d7aa72d3e848afe33f113d628a9dc48",
+      "bytes": 2275
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_pair_stack.py": {
+      "sha256": "d45fc6c9bf18789604349514d66788d95fbc9bbf22ec87a56652e06a6078d187",
+      "bytes": 4313
+    },
+    "artifacts/harness-phase2-v2-F/f_extra_qual.py": {
+      "sha256": "0666866754a4536ea3df7f1a64bd7857bec303af6cadec204ebc517bac54844d",
+      "bytes": 1786
+    },
+    "artifacts/harness-phase2-v2-F/p_rodinia.py": {
+      "sha256": "90cea60c1864127d7c6478c41fd4cfeab964fee83618e2c3a7dc29086419eb43",
+      "bytes": 1651
+    },
+    "artifacts/harness-phase2-v2-F/f_extra_qual_v2.py": {
+      "sha256": "5fc0aa23ab5972f63639e03b2611f2e1eee7e64075efbde27d6f279cc6c9a099",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase2-v2-F/interference_runner.py": {
+      "sha256": "06fae6adef23bdc95f1f146cf248d69448251dfe93504589d5af250ba6052cc8",
+      "bytes": 6091
+    },
+    "artifacts/harness-phase2-v2-F/qualify_active_stop.py": {
+      "sha256": "ae468e423a95f12bdfd7ce882df236c18d814b8d57792231e797520e11394d69",
+      "bytes": 808
+    },
+    "artifacts/harness-phase2-v2-F/qualify_flyt_final_candidate.py": {
+      "sha256": "fac71d4a807b978387026babbd6d7d8591d342f4e618e27ce2e55857eb201376",
+      "bytes": 3333
+    },
+    "artifacts/harness-phase2-v2-F/make_bundle.py": {
+      "sha256": "7db3d83638b057148a81d1f8fde554e9cee1cf80e8f82060ea65880046ced662",
+      "bytes": 2893
+    },
+    "artifacts/harness-phase2-v2-F/run_remaining_e3_e4.py": {
+      "sha256": "e1bcaf9887b84a27cb9530b91acfda101114abbd3abc86813a71711febfe9872",
+      "bytes": 1373
+    },
+    "artifacts/harness-phase2-v2-F/qualify_flyt_file_module.py": {
+      "sha256": "77ad292502fbe14d1b4b99f10d2139a3fade56d8914c0f475138f56c6af51211",
+      "bytes": 2080
+    },
+    "artifacts/harness-phase2-v2-F/run_models.py": {
+      "sha256": "0198679d59b77cee2005dbde3e41851d2638ab6f2abbd17c00570a09caad12fe",
+      "bytes": 789
+    },
+    "artifacts/harness-phase2-v2-F/run_e4_offline.py": {
+      "sha256": "bdc7b70555d8573e3ed78acd6e9a74b6e2d8307c0d03c9ed788aaf3490d1e4a2",
+      "bytes": 1772
+    },
+    "artifacts/harness-phase2-v2-F/restore_idle_quota_disks.py": {
+      "sha256": "c120ac6349d27a86e050ece605a98c0b286a041c974657594a84c93a4c6e3637",
+      "bytes": 2245
+    },
+    "artifacts/harness-phase2-v2-F/install_quota_guest.py": {
+      "sha256": "4784e10915a54654d542f22eb307da7a8c5e6a1c7a1614c01948bf4262882bfb",
+      "bytes": 805
+    },
+    "artifacts/harness-phase2-v2-F/pin_guest_mac.py": {
+      "sha256": "27b74fe96f35e5741a28fc8f9454c3a7fe57d7b7fa2ce61032492d0955c0e8fd",
+      "bytes": 1016
+    },
+    "artifacts/harness-phase2-v2-F/analysis-requirements.txt": {
+      "sha256": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744",
+      "bytes": 32
+    },
+    "artifacts/harness-phase2-v2-F/record.py": {
+      "sha256": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+      "bytes": 1914
+    },
+    "artifacts/harness-phase2-v2-F/reconfigure_quota_vm.py": {
+      "sha256": "bbad86c34cf50d2af26b2dc3d2dc59725af474e391ca308b9fe07b8f070dd987",
+      "bytes": 2677
+    },
+    "artifacts/harness-phase2-v2-F/quota_session.py": {
+      "sha256": "ef40ae4ba6d8c3681a61c9f615812c00cc25de0939155b672ec4bc20eac23fe7",
+      "bytes": 4270
+    },
+    "artifacts/harness-phase2-v2-F/p_batch_qual.py": {
+      "sha256": "b365d6a8c4bc76c313b1956d19fda11071c0c55351046ef950ec875ea5f778b0",
+      "bytes": 1257
+    },
+    "artifacts/harness-phase2-v2-F/model_inventory.py": {
+      "sha256": "804478f73ec846f7cd633f550bd41f42c730d3163436e15aee2c762e932b74c7",
+      "bytes": 3256
+    },
+    "artifacts/harness-phase2-v2-F/p_models_isolated.py": {
+      "sha256": "4bf608ffe225f02bda7e5bd322f911cb7c5f4291f30f585c3123a9228d3eea8b",
+      "bytes": 1231
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_offline_dependencies.py": {
+      "sha256": "98d00743d5202d1c47b4244237b24c162fdd3fa20d5cc719a7ca4a5c716a2327",
+      "bytes": 1917
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_backend_v4.py": {
+      "sha256": "fe37a6309c8c363b6b175e408df5b6af87352e2ce073fc33138c681af2333972",
+      "bytes": 1902
+    },
+    "artifacts/harness-phase2-v2-F/measure_service.py": {
+      "sha256": "4b687f8ef036e4d11f98a078a73d7a2db65edf84770d66ada27d519a08116eb8",
+      "bytes": 6464
+    },
+    "artifacts/harness-phase2-v2-F/flyt_cudnn_smoke.py": {
+      "sha256": "d929b7694d87543d0291b55839cafb4732e6030c65268e849658377a2a2b81b2",
+      "bytes": 796
+    },
+    "artifacts/harness-phase2-v2-F/prepare_vm.py": {
+      "sha256": "a08a4b783f825a5f6212cda38295dec1bed65a1128cc23fa544b41048442a986",
+      "bytes": 3993
+    },
+    "artifacts/harness-phase2-v2-F/stage_f_service.py": {
+      "sha256": "277d9b99d36cd71ca5ea6f2dc68b0a461831012a28b2655b273a99facee0e354",
+      "bytes": 675
+    },
+    "artifacts/harness-phase2-v2-F/stage_service.py": {
+      "sha256": "6aaebad936ac7f3cc8843840268c069a04ea0140653574bf971d403af6260a4a",
+      "bytes": 469
+    },
+    "artifacts/harness-phase2-v2-F/collect_background.py": {
+      "sha256": "89ba8abe48c061d324b5ffcc885d242e55512ccaf519477cbc3afd734dfd3e8a",
+      "bytes": 3159
+    },
+    "artifacts/harness-phase2-v2-F/after_phase1_storage_guard.py": {
+      "sha256": "4ecb8f6693c0b86620d37e75f7341b09177aec1d0fa62d11829417ba3c5efeea",
+      "bytes": 702
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_pair_vm.py": {
+      "sha256": "6ad31d462ae6d33590881827a5b9f3ae13c55481091fea6f2add04d188367e74",
+      "bytes": 2587
+    },
+    "artifacts/harness-phase2-v2-F/connect_vm.py": {
+      "sha256": "7527a2573ff349f4dca3c717c7dde1af3b19dd368d62faec1d21e80be019a932",
+      "bytes": 2480
+    },
+    "artifacts/harness-phase2-v2-F/extended_nw.py": {
+      "sha256": "29673949b6cbf482369a586dfc9a5e7b9a2d3591095b7f9c05d070922089fbee",
+      "bytes": 1614
+    },
+    "artifacts/harness-phase2-v2-F/service_handler.py": {
+      "sha256": "a7dc0d92c3699d30f84af9e377a42e64b71f1487c4b3a95e823bde65bbd112ed",
+      "bytes": 1780
+    },
+    "artifacts/harness-phase2-v2-F/resume_interrupted_campaign.py": {
+      "sha256": "bd6aa4a3c99fe16dbe1258cdcd3004ce8f7486488beee02fad0dc1925f7b2fb5",
+      "bytes": 2668
+    },
+    "artifacts/harness-phase2-v2-F/pilot_campaign.py": {
+      "sha256": "10c5ecdce92693a44018ad24e5eb16d63656e0a8e56747fb1b4cf748130407af",
+      "bytes": 2345
+    },
+    "artifacts/harness-phase2-v2-F/start_flyt_pair.py": {
+      "sha256": "2435de56fb6220697c94df87bdbf24a76978b5bd4c9d9caa3e602ee436533871",
+      "bytes": 1791
+    },
+    "artifacts/harness-phase2-v2-F/stage_f_models.py": {
+      "sha256": "2b0b76afb401c11c0434b315fb77d3f538d134be659567364f0da4a54110a97e",
+      "bytes": 1465
+    },
+    "artifacts/harness-phase2-v2-F/collect_provenance.py": {
+      "sha256": "6083bc316f72f1cb27d90180c06a5dff87ba57dbd997ea4256c45fa7c2f32636",
+      "bytes": 2405
+    },
+    "artifacts/harness-phase2-v2-F/native_service_qual_v2.py": {
+      "sha256": "e2180bae5aaf37cc72950f7e772a9fd14f96bda88426e107021da7c4056e2965",
+      "bytes": 2393
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_backend.py": {
+      "sha256": "a0271c727cf79ed36fe65324c53d4cf02a3406adc24a226a6e28d2930d322d44",
+      "bytes": 1926
+    },
+    "artifacts/harness-phase2-v2-F/freeze_e4.py": {
+      "sha256": "5708b00a6bd06d0f57d1c2bf397ea0b96615115f327fde260a9d467e0c2b7c20",
+      "bytes": 2914
+    },
+    "artifacts/harness-phase2-v2-F/run_E4_F_after_P.py": {
+      "sha256": "f8fd9e4e758e9b9ba83bbaefc807e52602ad4a22094c853232604a6eb56392ff",
+      "bytes": 1438
+    },
+    "artifacts/harness-phase2-v2-F/qualify_flyt_combined_candidate.py": {
+      "sha256": "dd33185907be8d9df9d73a022fa000336ac60f1c5b8b4136db7bdbb43017076c",
+      "bytes": 3306
+    },
+    "artifacts/harness-phase2-v2-F/run_e4_repaired.py": {
+      "sha256": "320ec3796d744f2ef737ff8b9dcddd4d532d4bdfc5195e4710f11293ab610f54",
+      "bytes": 2073
+    },
+    "artifacts/harness-phase2-v2-F/validate_rodinia.py": {
+      "sha256": "2a11d0a5dac5684f069728da7db9296ac3d3591ff467e2f65f4f1eb9425eb68b",
+      "bytes": 2862
+    },
+    "artifacts/harness-phase2-v2-F/flyt_lifecycle.py": {
+      "sha256": "224b80f32b85e2126a42027215b5ef7a10bff2a8201eac992fd60a1e7a357b1c",
+      "bytes": 2088
+    },
+    "artifacts/harness-phase2-v2-F/freeze_E4_F_after_P.py": {
+      "sha256": "ef6b366c02f6f3044b2810446b0df244309edc555f53a8049ef59984358f2b40",
+      "bytes": 2260
+    },
+    "artifacts/harness-phase2-v2-F/cell_inventory.py": {
+      "sha256": "1bc135acdec4acd8df9d2b2f5fdf744450128b5f2b003602a8c52bd235de1fad",
+      "bytes": 3109
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_pair_backend.py": {
+      "sha256": "47dfb44d15e8cf82bd2ce7b3e4a476758b4b9f70bd17290e1f256b03121807b4",
+      "bytes": 2291
+    },
+    "artifacts/harness-phase2-v2-F/reproduce_analysis.sh": {
+      "sha256": "bf9365bfc479b294fe7b6e9bc4e5a4a00035cabef742127f891a7462a62aa052",
+      "bytes": 779
+    },
+    "artifacts/harness-phase2-v2-F/native_rodinia.py": {
+      "sha256": "7f57c3f1fbf82b831d469be570702f89144a4b748357de0e13c73385184dde0d",
+      "bytes": 1289
+    },
+    "artifacts/harness-phase2-v2-F/analyze_e3_e5a.py": {
+      "sha256": "fc933d4394fb4e417d93eb8bc75fd6ecd3a0e4518fa49fb48226298a66a4af73",
+      "bytes": 6697
+    },
+    "artifacts/harness-phase2-v2-F/vm_lifecycle.py": {
+      "sha256": "c4b8a83c002d1cf83a9ff097ac4b5097350e0635575edd58df5a35dbb620a1eb",
+      "bytes": 4720
+    },
+    "artifacts/harness-phase2-v2-F/capture_generation.py": {
+      "sha256": "c6b6387597db00e49d2d7e023c9d409f76d1b8015c805ba9ea1aacc96bf90a90",
+      "bytes": 1428
+    },
+    "artifacts/harness-phase2-v2-F/repair_disk.py": {
+      "sha256": "caaf7903219f118af6fe81620d25305a43e9e7842f72d9e617521c9a6e65a203",
+      "bytes": 1042
+    },
+    "artifacts/harness-phase2-v2-F/analyze_campaign.py": {
+      "sha256": "ccd970135f3bd4100f20f883aa49bc4d68176cd98f1a33ad0d64d625ce2b326a",
+      "bytes": 4768
+    },
+    "artifacts/harness-phase2-v2-F/p_service_qual.py": {
+      "sha256": "3c758ceb350649297c8a445872cb6ffc8df9c846faa71c9b3f78e0bdfcf48841",
+      "bytes": 2770
+    },
+    "artifacts/harness-phase2-v2-F/cleanup_owned.py": {
+      "sha256": "b1ebe8bd1c7eecb3f39edf292686a5fa6874a730b72249b38791db74f8ea054d",
+      "bytes": 1589
+    },
+    "artifacts/harness-phase2-v2-F/active_lifecycle.py": {
+      "sha256": "711f18f68c14fdd76ba486f9538be7353be0eaa2dbc72ff59d74af3ef24b35bd",
+      "bytes": 1472
+    },
+    "artifacts/harness-phase2-v2-F/prepare_flyt_vm.py": {
+      "sha256": "1e9af373ad59da646c7512a1b01fd960e13a926ac2af1a62d68528e668afb06b",
+      "bytes": 2300
+    },
+    "artifacts/harness-phase2-v2-F/run_phase1_then_e3.py": {
+      "sha256": "0df1278d9b244031f580237c56ecc181108d99eedb793ed7eb62d580f0df6605",
+      "bytes": 342
+    },
+    "artifacts/harness-phase2-v2-F/measure_batch.py": {
+      "sha256": "265d6b724bb20fb2c1a75d524b018dfd9e976a19d5ae9978e64ddb3c9a24a4dc",
+      "bytes": 2071
+    },
+    "artifacts/harness-phase2-v2-F/native_smoke.py": {
+      "sha256": "adfa9a68ef4e0b3cf33e15407eb495f0c110148d9982fd0af0456ddd4d7abb40",
+      "bytes": 1913
+    },
+    "artifacts/harness-phase2-v2-F/run_E4_P_main.py": {
+      "sha256": "c99aa5e9c57525d96c2f259c35ce5a0d825d1102c3744a8e088632c15ac44ad6",
+      "bytes": 808
+    },
+    "artifacts/harness-phase2-v2-F/native_service_qual_v3.py": {
+      "sha256": "d8dd9e74a2ff422bb1a8fc0740e93d9e35ed3e9e53f60c6ac05250c6da80103f",
+      "bytes": 2354
+    },
+    "artifacts/harness-phase2-v2-F/p_models.py": {
+      "sha256": "6ef6db01d5139bc05fbf2afd072af2ed34d608b6b4a58fffb85496dea68e4b72",
+      "bytes": 972
+    },
+    "artifacts/harness-phase2-v2-F/compress_outputs.py": {
+      "sha256": "60d5ffe8ecf47649797c9d3112644a2b439749836223a44be2e03cc40b0b1452",
+      "bytes": 1194
+    },
+    "artifacts/harness-phase2-v2-F/flyt_pair_lifecycle.py": {
+      "sha256": "171f8b90ca682127563b50b73b65686918e7b8dbc3f4434f25747ffbc427fee0",
+      "bytes": 2545
+    },
+    "artifacts/harness-phase2-v2-F/f_rodinia_rpcfix.py": {
+      "sha256": "963e8844a6444593a75d5262ce5de40411562236084510b4bd9a17c926207f20",
+      "bytes": 1242
+    },
+    "artifacts/harness-phase2-v2-F/refresh_artifacts.py": {
+      "sha256": "cb79534b38be6460d6661c850219f3e15a30d967fd5e56946040e57d854a4c94",
+      "bytes": 3267
+    },
+    "artifacts/harness-phase2-v2-F/observe.py": {
+      "sha256": "48c1f718200af4c642669bd1844ca2796c9f85ffe500b46a65e759d610c3a4fb",
+      "bytes": 1804
+    },
+    "artifacts/harness-phase2-v2-F/validate_outputs.py": {
+      "sha256": "fd92546b89afe3412463f4066820a881d2b8f148e042df4a5e0799846d47c72c",
+      "bytes": 2202
+    },
+    "artifacts/harness-phase2-v2-F/stop_flyt_compute.py": {
+      "sha256": "f127619127696d194790e896cbe307f179df20e2e78dc723cfb021a4542716b5",
+      "bytes": 773
+    },
+    "artifacts/harness-phase2-v2-F/main_campaign.py": {
+      "sha256": "09841c3df34c6e5c349df5bd07e4640d91adc2f5577e9702baedd4ee2faa06d4",
+      "bytes": 5045
+    },
+    "artifacts/harness-phase2-v2-F/quota_pair.py": {
+      "sha256": "d82fece2808d690a899c83f94bf7e25082025974dc84d5911831c4f420b011c3",
+      "bytes": 1450
+    },
+    "artifacts/harness-phase2-v2-F/recreate_vm_gpu3.py": {
+      "sha256": "52f1e8d115f8dcca5dfdd53caebfaa4f7ccd6f91f9630fabb7ec04ebed595cad",
+      "bytes": 1514
+    },
+    "artifacts/harness-phase2-v2-F/pilot_f_revised.py": {
+      "sha256": "91e78b4e43a473a4963f182c0614aafccec8b1b9121378dff72e6890d5735e02",
+      "bytes": 1642
+    },
+    "artifacts/harness-phase2-v2-F/qualification_queue.py": {
+      "sha256": "3fe45776dcd3ac1bb8b8be38a7babdf0eb48f8ab70dae9f663d7541ed1ca7a53",
+      "bytes": 895
+    },
+    "artifacts/harness-phase2-v2-F/build_failure_review.py": {
+      "sha256": "9c837676d8c0cd1a2d2b698db1ad4494ae402940ec0288c13e8269731b0ac009",
+      "bytes": 10791
+    },
+    "artifacts/harness-phase2-v2-F/measure_e1.py": {
+      "sha256": "d4912f6f1ada0664486f63bc65610312ea8ca59dc3768394427344b20822ab8e",
+      "bytes": 2994
+    },
+    "artifacts/harness-phase2-v2-F/prepare_sc_reference.py": {
+      "sha256": "213b47c9ce8e2e8f31cd31391d6056956a7718501c6173ac933a77d70a88e3b8",
+      "bytes": 1993
+    },
+    "artifacts/harness-phase2-v2-F/e4_campaign.py": {
+      "sha256": "b81f248f463c5aa4d3d20305079b688ddd47f1ac56c7eba2c8b71362ea5f8b3b",
+      "bytes": 1567
+    },
+    "artifacts/flyt-compat-20261026/manifest.json": {
+      "sha256": "7648c861674a6702b42c978593be097d1d09f87a86421b4aea9aa25edc07e9d5",
+      "bytes": 3168
+    },
+    "artifacts/flyt-compat-20261026/build-environment.json": {
+      "sha256": "31dca106d4b4a3c374a03f5735b52fc5720ef10549198ba4f14a75bd9700a3b7",
+      "bytes": 328
+    },
+    "artifacts/flyt-compat-20261026/source-manifest.json": {
+      "sha256": "7648c861674a6702b42c978593be097d1d09f87a86421b4aea9aa25edc07e9d5",
+      "bytes": 3168
+    },
+    "artifacts/flyt-compat-20261026/package-manifest.json": {
+      "sha256": "7648c861674a6702b42c978593be097d1d09f87a86421b4aea9aa25edc07e9d5",
+      "bytes": 3168
+    },
+    "artifacts/flyt-compat-20261026/selection.json": {
+      "sha256": "82d2b821d235872980a7a5ae194ed9b8e4868b51dfae43ac77c289a912afa498",
+      "bytes": 812
+    },
+    "artifacts/flyt-compat-20261026/BUILD.md": {
+      "sha256": "8b4d24ba0a6f36a430fef94fb8a3cc8a2be7564cc987709dfb4470da783473bf",
+      "bytes": 3843
+    },
+    "artifacts/flyt-compat-20261026/README-current-campaign.txt": {
+      "sha256": "0f72b9d1b9254874b9029a0a47fb538df82b61011d704755c64983183ee567e9",
+      "bytes": 552
+    },
+    "artifacts/harness-phase1-v1/adopt_flyt_repair.py": {
+      "sha256": "8378b94ad54e813de825df8a3cd6a4395f3b5ecf796fd79b9d0a7531cf22c448",
+      "bytes": 1733
+    },
+    "artifacts/harness-phase1-v1/adopt_flyt_compat.py": {
+      "sha256": "9db5ed0e749c660b49f6e90240535e8014cd625498b38b1092972a58d89e2ad8",
+      "bytes": 1532
+    },
+    "artifacts/harness-phase1-v1/switch_to_gpu3.py": {
+      "sha256": "f38899c253b003c1f45a357dd2578579888a6e07eda64568372f10d5a34bf2f2",
+      "bytes": 1475
+    },
+    "artifacts/harness-phase1-v1/p_service_qual_v2.py": {
+      "sha256": "5788f98ff4e8cf82e83b24192560bcd9452a853047d99d7a1cff4e77bf0f65cd",
+      "bytes": 2785
+    },
+    "artifacts/harness-phase1-v1/model_qualification.py": {
+      "sha256": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a",
+      "bytes": 4040
+    },
+    "artifacts/harness-phase1-v1/service_load.py": {
+      "sha256": "e0a8cddf8a3461c89f6ab9f5e29d6065cb255bdc30cc4dfd349c494d20aacedc",
+      "bytes": 1773
+    },
+    "artifacts/harness-phase1-v1/qualify_flyt_cudnn_candidate.py": {
+      "sha256": "725f77fd5e25397531e4f4dd7798322d2f93927adbee3ac1e38742955318c8d1",
+      "bytes": 3018
+    },
+    "artifacts/harness-phase1-v1/f_final_qual.py": {
+      "sha256": "2293169cd639d82641b440a3aa57ee12557b2378294b483d7e7adf7db98e2980",
+      "bytes": 1631
+    },
+    "artifacts/harness-phase1-v1/native_sgemm.py": {
+      "sha256": "8b42f39a51507dcd75066e1e16a7ec57845eb977f2dfaa7b7b58eda0cdbebdf6",
+      "bytes": 1459
+    },
+    "artifacts/harness-phase1-v1/analyze_e4.py": {
+      "sha256": "6e45bf01af92dcda90833bfecd6919476bdb95b63cf37a647880632f0c15d930",
+      "bytes": 2493
+    },
+    "artifacts/harness-phase1-v1/prepare_handoff.py": {
+      "sha256": "830e3961731c114025575029d077271fab4f316fa0df9be3467973a977ef695d",
+      "bytes": 9217
+    },
+    "artifacts/harness-phase1-v1/stage_model_extras.py": {
+      "sha256": "cc8c55de67264b7dfc563b97c1d0670a678614028696aa7e9605e5f4b21d95df",
+      "bytes": 769
+    },
+    "artifacts/harness-phase1-v1/audit_main.py": {
+      "sha256": "7e07669e10a3f128591016b4a17db5460f45346bb108b83f2632dd019f2fc195",
+      "bytes": 2085
+    },
+    "artifacts/harness-phase1-v1/f_compat_qual.py": {
+      "sha256": "2ca73e66d343a11aac6cd0dea43411cbf9a553c6a504bed9e62ac7d54964ae24",
+      "bytes": 2021
+    },
+    "artifacts/harness-phase1-v1/fix_flyt_rpc.py": {
+      "sha256": "e11f0b9268bb2659271e14002fc6caf1ee85dc0d864f374f41689b7a5bf00e9b",
+      "bytes": 1470
+    },
+    "artifacts/harness-phase1-v1/guest_sgemm.py": {
+      "sha256": "c6f5cad9e926eb443f4d5aaf428048b75351c0e73eb894d709f598a3355d7ed1",
+      "bytes": 1296
+    },
+    "artifacts/harness-phase1-v1/stage_generation.py": {
+      "sha256": "3f24cba20ca355501fedcc6a6bd6aeba66f15a20ff35dff33bc5348ac4401687",
+      "bytes": 2303
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_stack.py": {
+      "sha256": "b879ef4cff6a3878e136fcee36113c8fd75748b3e41a12e1fd395f9f046d3f2c",
+      "bytes": 4466
+    },
+    "artifacts/harness-phase1-v1/native_service_qual.py": {
+      "sha256": "7f1a7f310814d558c693cf397f00dd66699db02d49dedb2140d88e26779ec4f2",
+      "bytes": 2385
+    },
+    "artifacts/harness-phase1-v1/f_rodinia.py": {
+      "sha256": "f912b95d8358cea930cbdcba57ba38d9675b1953786987d51b12b5953666453f",
+      "bytes": 1221
+    },
+    "artifacts/harness-phase1-v1/e3_campaign.py": {
+      "sha256": "96649e818de5a212dafbab5b76a840fdda8c5742ed2ebac7d8ef22c5505dfaec",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase1-v1/prepare_pilot_queue.py": {
+      "sha256": "79ae6ad09a5e2c600cd2234cd986742b359196b8e2f049628032370704ea2865",
+      "bytes": 345
+    },
+    "artifacts/harness-phase1-v1/validate_service.py": {
+      "sha256": "7e27e58b6f4ebef423d109bf91d30d1853cdfe1135fe149f7f783ce7943dd3e7",
+      "bytes": 2118
+    },
+    "artifacts/harness-phase1-v1/flyt_quota_probe.py": {
+      "sha256": "e50c3ef1f42ff0eeb28139a73436ad895bc2fee3137004b9faf2a2dcb6776a73",
+      "bytes": 787
+    },
+    "artifacts/harness-phase1-v1/start_flyt.py": {
+      "sha256": "984e006e60041486cea1265220fd11ec88049687666f45de2a843dd5271d576c",
+      "bytes": 1390
+    },
+    "artifacts/harness-phase1-v1/make_figures.py": {
+      "sha256": "0dd75f95428eaf59271ccb8de2ed8fa735241b21a954d7406697bae32e6525dc",
+      "bytes": 9458
+    },
+    "artifacts/harness-phase1-v1/freeze_phase1.py": {
+      "sha256": "d026eb0443201e732036835c5f68c119193e926dae52ad6b6192d214dc2051b0",
+      "bytes": 11525
+    },
+    "artifacts/harness-phase1-v1/failure_inventory.py": {
+      "sha256": "0b6444263629a2720e5597145bbf8ec858d72149e656639150a3fc470d122303",
+      "bytes": 2307
+    },
+    "artifacts/harness-phase1-v1/stage_model_runtime.py": {
+      "sha256": "a6aa99295e5bbfb0f900203e9a5f3f1a0315535ac2f95781d6bb5c6c9bbc8e0d",
+      "bytes": 694
+    },
+    "artifacts/harness-phase1-v1/prepare_quota_vms.py": {
+      "sha256": "a3ba718eac816f6744eae238e96e29663d7aa72d3e848afe33f113d628a9dc48",
+      "bytes": 2275
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_pair_stack.py": {
+      "sha256": "d45fc6c9bf18789604349514d66788d95fbc9bbf22ec87a56652e06a6078d187",
+      "bytes": 4313
+    },
+    "artifacts/harness-phase1-v1/f_extra_qual.py": {
+      "sha256": "0666866754a4536ea3df7f1a64bd7857bec303af6cadec204ebc517bac54844d",
+      "bytes": 1786
+    },
+    "artifacts/harness-phase1-v1/p_rodinia.py": {
+      "sha256": "90cea60c1864127d7c6478c41fd4cfeab964fee83618e2c3a7dc29086419eb43",
+      "bytes": 1651
+    },
+    "artifacts/harness-phase1-v1/f_extra_qual_v2.py": {
+      "sha256": "5fc0aa23ab5972f63639e03b2611f2e1eee7e64075efbde27d6f279cc6c9a099",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase1-v1/interference_runner.py": {
+      "sha256": "06fae6adef23bdc95f1f146cf248d69448251dfe93504589d5af250ba6052cc8",
+      "bytes": 6091
+    },
+    "artifacts/harness-phase1-v1/qualify_active_stop.py": {
+      "sha256": "ae468e423a95f12bdfd7ce882df236c18d814b8d57792231e797520e11394d69",
+      "bytes": 808
+    },
+    "artifacts/harness-phase1-v1/qualify_flyt_final_candidate.py": {
+      "sha256": "fac71d4a807b978387026babbd6d7d8591d342f4e618e27ce2e55857eb201376",
+      "bytes": 3333
+    },
+    "artifacts/harness-phase1-v1/make_bundle.py": {
+      "sha256": "7db3d83638b057148a81d1f8fde554e9cee1cf80e8f82060ea65880046ced662",
+      "bytes": 2893
+    },
+    "artifacts/harness-phase1-v1/qualify_flyt_file_module.py": {
+      "sha256": "77ad292502fbe14d1b4b99f10d2139a3fade56d8914c0f475138f56c6af51211",
+      "bytes": 2080
+    },
+    "artifacts/harness-phase1-v1/run_models.py": {
+      "sha256": "0198679d59b77cee2005dbde3e41851d2638ab6f2abbd17c00570a09caad12fe",
+      "bytes": 789
+    },
+    "artifacts/harness-phase1-v1/install_quota_guest.py": {
+      "sha256": "4784e10915a54654d542f22eb307da7a8c5e6a1c7a1614c01948bf4262882bfb",
+      "bytes": 805
+    },
+    "artifacts/harness-phase1-v1/pin_guest_mac.py": {
+      "sha256": "27b74fe96f35e5741a28fc8f9454c3a7fe57d7b7fa2ce61032492d0955c0e8fd",
+      "bytes": 1016
+    },
+    "artifacts/harness-phase1-v1/analysis-requirements.txt": {
+      "sha256": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744",
+      "bytes": 32
+    },
+    "artifacts/harness-phase1-v1/record.py": {
+      "sha256": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+      "bytes": 1914
+    },
+    "artifacts/harness-phase1-v1/reconfigure_quota_vm.py": {
+      "sha256": "2a9939ed53fc48b78708cbe2b407e563114ab8ce8500d33ea36cc4a2e30eca3e",
+      "bytes": 1926
+    },
+    "artifacts/harness-phase1-v1/quota_session.py": {
+      "sha256": "ef40ae4ba6d8c3681a61c9f615812c00cc25de0939155b672ec4bc20eac23fe7",
+      "bytes": 4270
+    },
+    "artifacts/harness-phase1-v1/p_batch_qual.py": {
+      "sha256": "b365d6a8c4bc76c313b1956d19fda11071c0c55351046ef950ec875ea5f778b0",
+      "bytes": 1257
+    },
+    "artifacts/harness-phase1-v1/model_inventory.py": {
+      "sha256": "804478f73ec846f7cd633f550bd41f42c730d3163436e15aee2c762e932b74c7",
+      "bytes": 3256
+    },
+    "artifacts/harness-phase1-v1/p_models_isolated.py": {
+      "sha256": "4bf608ffe225f02bda7e5bd322f911cb7c5f4291f30f585c3123a9228d3eea8b",
+      "bytes": 1231
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_backend_v4.py": {
+      "sha256": "fe37a6309c8c363b6b175e408df5b6af87352e2ce073fc33138c681af2333972",
+      "bytes": 1902
+    },
+    "artifacts/harness-phase1-v1/measure_service.py": {
+      "sha256": "4b687f8ef036e4d11f98a078a73d7a2db65edf84770d66ada27d519a08116eb8",
+      "bytes": 6464
+    },
+    "artifacts/harness-phase1-v1/flyt_cudnn_smoke.py": {
+      "sha256": "d929b7694d87543d0291b55839cafb4732e6030c65268e849658377a2a2b81b2",
+      "bytes": 796
+    },
+    "artifacts/harness-phase1-v1/prepare_vm.py": {
+      "sha256": "a08a4b783f825a5f6212cda38295dec1bed65a1128cc23fa544b41048442a986",
+      "bytes": 3993
+    },
+    "artifacts/harness-phase1-v1/stage_f_service.py": {
+      "sha256": "277d9b99d36cd71ca5ea6f2dc68b0a461831012a28b2655b273a99facee0e354",
+      "bytes": 675
+    },
+    "artifacts/harness-phase1-v1/stage_service.py": {
+      "sha256": "6aaebad936ac7f3cc8843840268c069a04ea0140653574bf971d403af6260a4a",
+      "bytes": 469
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_pair_vm.py": {
+      "sha256": "6ad31d462ae6d33590881827a5b9f3ae13c55481091fea6f2add04d188367e74",
+      "bytes": 2587
+    },
+    "artifacts/harness-phase1-v1/connect_vm.py": {
+      "sha256": "7527a2573ff349f4dca3c717c7dde1af3b19dd368d62faec1d21e80be019a932",
+      "bytes": 2480
+    },
+    "artifacts/harness-phase1-v1/extended_nw.py": {
+      "sha256": "29673949b6cbf482369a586dfc9a5e7b9a2d3591095b7f9c05d070922089fbee",
+      "bytes": 1614
+    },
+    "artifacts/harness-phase1-v1/service_handler.py": {
+      "sha256": "a7dc0d92c3699d30f84af9e377a42e64b71f1487c4b3a95e823bde65bbd112ed",
+      "bytes": 1780
+    },
+    "artifacts/harness-phase1-v1/pilot_campaign.py": {
+      "sha256": "10c5ecdce92693a44018ad24e5eb16d63656e0a8e56747fb1b4cf748130407af",
+      "bytes": 2345
+    },
+    "artifacts/harness-phase1-v1/start_flyt_pair.py": {
+      "sha256": "d5ef1e461fb5638ec889e9197793209dc04ce61df87e0cf5d5cf09db8331d3ab",
+      "bytes": 1698
+    },
+    "artifacts/harness-phase1-v1/stage_f_models.py": {
+      "sha256": "2b0b76afb401c11c0434b315fb77d3f538d134be659567364f0da4a54110a97e",
+      "bytes": 1465
+    },
+    "artifacts/harness-phase1-v1/collect_provenance.py": {
+      "sha256": "6083bc316f72f1cb27d90180c06a5dff87ba57dbd997ea4256c45fa7c2f32636",
+      "bytes": 2405
+    },
+    "artifacts/harness-phase1-v1/native_service_qual_v2.py": {
+      "sha256": "e2180bae5aaf37cc72950f7e772a9fd14f96bda88426e107021da7c4056e2965",
+      "bytes": 2393
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_backend.py": {
+      "sha256": "a0271c727cf79ed36fe65324c53d4cf02a3406adc24a226a6e28d2930d322d44",
+      "bytes": 1926
+    },
+    "artifacts/harness-phase1-v1/freeze_e4.py": {
+      "sha256": "5708b00a6bd06d0f57d1c2bf397ea0b96615115f327fde260a9d467e0c2b7c20",
+      "bytes": 2914
+    },
+    "artifacts/harness-phase1-v1/qualify_flyt_combined_candidate.py": {
+      "sha256": "dd33185907be8d9df9d73a022fa000336ac60f1c5b8b4136db7bdbb43017076c",
+      "bytes": 3306
+    },
+    "artifacts/harness-phase1-v1/validate_rodinia.py": {
+      "sha256": "2a11d0a5dac5684f069728da7db9296ac3d3591ff467e2f65f4f1eb9425eb68b",
+      "bytes": 2862
+    },
+    "artifacts/harness-phase1-v1/flyt_lifecycle.py": {
+      "sha256": "224b80f32b85e2126a42027215b5ef7a10bff2a8201eac992fd60a1e7a357b1c",
+      "bytes": 2088
+    },
+    "artifacts/harness-phase1-v1/cell_inventory.py": {
+      "sha256": "1bc135acdec4acd8df9d2b2f5fdf744450128b5f2b003602a8c52bd235de1fad",
+      "bytes": 3109
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_pair_backend.py": {
+      "sha256": "577bd4c30a3a1bfc481f42524f7dad4294c72e2c21235117ba8b63405cf887a8",
+      "bytes": 2201
+    },
+    "artifacts/harness-phase1-v1/reproduce_analysis.sh": {
+      "sha256": "de444d2b910217d05cbdff048e8d3e0640791e196d18df7c031ec14a434e518a",
+      "bytes": 711
+    },
+    "artifacts/harness-phase1-v1/native_rodinia.py": {
+      "sha256": "7f57c3f1fbf82b831d469be570702f89144a4b748357de0e13c73385184dde0d",
+      "bytes": 1289
+    },
+    "artifacts/harness-phase1-v1/analyze_e3_e5a.py": {
+      "sha256": "fc933d4394fb4e417d93eb8bc75fd6ecd3a0e4518fa49fb48226298a66a4af73",
+      "bytes": 6697
+    },
+    "artifacts/harness-phase1-v1/vm_lifecycle.py": {
+      "sha256": "c4b8a83c002d1cf83a9ff097ac4b5097350e0635575edd58df5a35dbb620a1eb",
+      "bytes": 4720
+    },
+    "artifacts/harness-phase1-v1/capture_generation.py": {
+      "sha256": "c6b6387597db00e49d2d7e023c9d409f76d1b8015c805ba9ea1aacc96bf90a90",
+      "bytes": 1428
+    },
+    "artifacts/harness-phase1-v1/repair_disk.py": {
+      "sha256": "caaf7903219f118af6fe81620d25305a43e9e7842f72d9e617521c9a6e65a203",
+      "bytes": 1042
+    },
+    "artifacts/harness-phase1-v1/analyze_campaign.py": {
+      "sha256": "ccd970135f3bd4100f20f883aa49bc4d68176cd98f1a33ad0d64d625ce2b326a",
+      "bytes": 4768
+    },
+    "artifacts/harness-phase1-v1/p_service_qual.py": {
+      "sha256": "3c758ceb350649297c8a445872cb6ffc8df9c846faa71c9b3f78e0bdfcf48841",
+      "bytes": 2770
+    },
+    "artifacts/harness-phase1-v1/cleanup_owned.py": {
+      "sha256": "b1ebe8bd1c7eecb3f39edf292686a5fa6874a730b72249b38791db74f8ea054d",
+      "bytes": 1589
+    },
+    "artifacts/harness-phase1-v1/active_lifecycle.py": {
+      "sha256": "711f18f68c14fdd76ba486f9538be7353be0eaa2dbc72ff59d74af3ef24b35bd",
+      "bytes": 1472
+    },
+    "artifacts/harness-phase1-v1/prepare_flyt_vm.py": {
+      "sha256": "1e9af373ad59da646c7512a1b01fd960e13a926ac2af1a62d68528e668afb06b",
+      "bytes": 2300
+    },
+    "artifacts/harness-phase1-v1/run_phase1_then_e3.py": {
+      "sha256": "0df1278d9b244031f580237c56ecc181108d99eedb793ed7eb62d580f0df6605",
+      "bytes": 342
+    },
+    "artifacts/harness-phase1-v1/measure_batch.py": {
+      "sha256": "265d6b724bb20fb2c1a75d524b018dfd9e976a19d5ae9978e64ddb3c9a24a4dc",
+      "bytes": 2071
+    },
+    "artifacts/harness-phase1-v1/native_smoke.py": {
+      "sha256": "adfa9a68ef4e0b3cf33e15407eb495f0c110148d9982fd0af0456ddd4d7abb40",
+      "bytes": 1913
+    },
+    "artifacts/harness-phase1-v1/native_service_qual_v3.py": {
+      "sha256": "d8dd9e74a2ff422bb1a8fc0740e93d9e35ed3e9e53f60c6ac05250c6da80103f",
+      "bytes": 2354
+    },
+    "artifacts/harness-phase1-v1/p_models.py": {
+      "sha256": "6ef6db01d5139bc05fbf2afd072af2ed34d608b6b4a58fffb85496dea68e4b72",
+      "bytes": 972
+    },
+    "artifacts/harness-phase1-v1/compress_outputs.py": {
+      "sha256": "60d5ffe8ecf47649797c9d3112644a2b439749836223a44be2e03cc40b0b1452",
+      "bytes": 1194
+    },
+    "artifacts/harness-phase1-v1/flyt_pair_lifecycle.py": {
+      "sha256": "b8cc0bce2c68037d3bc6c8f11731b01564717f6bcd6fd26b58db046933406632",
+      "bytes": 2370
+    },
+    "artifacts/harness-phase1-v1/f_rodinia_rpcfix.py": {
+      "sha256": "963e8844a6444593a75d5262ce5de40411562236084510b4bd9a17c926207f20",
+      "bytes": 1242
+    },
+    "artifacts/harness-phase1-v1/refresh_artifacts.py": {
+      "sha256": "cb79534b38be6460d6661c850219f3e15a30d967fd5e56946040e57d854a4c94",
+      "bytes": 3267
+    },
+    "artifacts/harness-phase1-v1/observe.py": {
+      "sha256": "48c1f718200af4c642669bd1844ca2796c9f85ffe500b46a65e759d610c3a4fb",
+      "bytes": 1804
+    },
+    "artifacts/harness-phase1-v1/validate_outputs.py": {
+      "sha256": "fd92546b89afe3412463f4066820a881d2b8f148e042df4a5e0799846d47c72c",
+      "bytes": 2202
+    },
+    "artifacts/harness-phase1-v1/stop_flyt_compute.py": {
+      "sha256": "f127619127696d194790e896cbe307f179df20e2e78dc723cfb021a4542716b5",
+      "bytes": 773
+    },
+    "artifacts/harness-phase1-v1/main_campaign.py": {
+      "sha256": "09841c3df34c6e5c349df5bd07e4640d91adc2f5577e9702baedd4ee2faa06d4",
+      "bytes": 5045
+    },
+    "artifacts/harness-phase1-v1/quota_pair.py": {
+      "sha256": "d82fece2808d690a899c83f94bf7e25082025974dc84d5911831c4f420b011c3",
+      "bytes": 1450
+    },
+    "artifacts/harness-phase1-v1/recreate_vm_gpu3.py": {
+      "sha256": "52f1e8d115f8dcca5dfdd53caebfaa4f7ccd6f91f9630fabb7ec04ebed595cad",
+      "bytes": 1514
+    },
+    "artifacts/harness-phase1-v1/pilot_f_revised.py": {
+      "sha256": "91e78b4e43a473a4963f182c0614aafccec8b1b9121378dff72e6890d5735e02",
+      "bytes": 1642
+    },
+    "artifacts/harness-phase1-v1/qualification_queue.py": {
+      "sha256": "3fe45776dcd3ac1bb8b8be38a7babdf0eb48f8ab70dae9f663d7541ed1ca7a53",
+      "bytes": 895
+    },
+    "artifacts/harness-phase1-v1/measure_e1.py": {
+      "sha256": "d4912f6f1ada0664486f63bc65610312ea8ca59dc3768394427344b20822ab8e",
+      "bytes": 2994
+    },
+    "artifacts/harness-phase1-v1/prepare_sc_reference.py": {
+      "sha256": "213b47c9ce8e2e8f31cd31391d6056956a7718501c6173ac933a77d70a88e3b8",
+      "bytes": 1993
+    },
+    "artifacts/harness-phase1-v1/e4_campaign.py": {
+      "sha256": "b81f248f463c5aa4d3d20305079b688ddd47f1ac56c7eba2c8b71362ea5f8b3b",
+      "bytes": 1567
+    },
+    "artifacts/guest-executables/activity-probe": {
+      "sha256": "8e816405e3083414bdc348d8f5fe219dcbd1849a90343704d9ea5d9f7273c7c0",
+      "bytes": 16768
+    },
+    "artifacts/guest-executables/guest_broker.py": {
+      "sha256": "3a3a63c86c5e0677ecad84ddb8eff1e598791a878885650c6a19393e416cf03a",
+      "bytes": 18537
+    },
+    "artifacts/guest-executables/guest-gpu-smoke": {
+      "sha256": "a8e56f1ea458eadd7d8b28aec71caea9597c9f0cecdc13c0f7a4af2c6379b95a",
+      "bytes": 16768
+    },
+    "artifacts/guest-executables/vmweave-guest-broker.service": {
+      "sha256": "a0bc235a8c35bd28a2bf99d689f89dfe760b454f79dc12ef34829535eaf12214",
+      "bytes": 352
+    },
+    "artifacts/guest-executables/guest_bootstrap.py": {
+      "sha256": "7d748074daf0f53368f2e8890a2c6b480b5b77401bbdf4bf1e12427f9bf92bbd",
+      "bytes": 4149
+    },
+    "artifacts/guest-executables/flyt-probe": {
+      "sha256": "d37d9c3c89efc8018e6aaf5598def795f68e7786fed5b0512990fe49f1069d37",
+      "bytes": 22104
+    },
+    "artifacts/guest-executables/cuobjdump": {
+      "sha256": "9d515ac6f60c246ef63fe87b0a95d209b00ff3e25b716f8f263520010760e8f8",
+      "bytes": 568992
+    },
+    "artifacts/guest-executables/vmweave_env.py": {
+      "sha256": "eff3a02a2ffa64b146e25c7ba8498b55f38a91da3d205442f75b896256254dbd",
+      "bytes": 556
+    },
+    "artifacts/guest-executables/libvmweave_guest.so": {
+      "sha256": "796bdd694f4af59b3b6bfe5d9d9dc8765781e08853d7038d5f193053cefefac1",
+      "bytes": 201528
+    },
+    "artifacts/guest-executables/guest_status.py": {
+      "sha256": "79023b64dbfea7cb91a25bd15d6cda72fa7540f26f66da2b76921e1847d3662e",
+      "bytes": 4114
+    },
+    "artifacts/guest-executables/install_guest_broker.sh": {
+      "sha256": "dcae88060e61264b916f46a7c471179e7abf148469b0d7466b1ab451cf4a3aa6",
+      "bytes": 2150
+    },
+    "artifacts/guest-executables/sequence-v2.cubin": {
+      "sha256": "e3bb81badd68140c76df926348d43ff089299f4670235851d2dbfabf67bf1e1c",
+      "bytes": 5264
+    },
+    "artifacts/guest-executables/sequence-v2.ptx": {
+      "sha256": "6870e0d0305f39a1f9801c47363af1f4d7a2b855bf79fa42b3791d482cf7ba6d",
+      "bytes": 365
+    },
+    "artifacts/guest-executables/batch-probe": {
+      "sha256": "7e13a7f9d53c53c76b3d0fcfe822adf83563634a52abb843b1767ded28fb1465",
+      "bytes": 21992
+    },
+    "artifacts/guest-executables/compute-probe": {
+      "sha256": "e9f160665cbe2f12edb2edbf90b3431a8850dae1ac6d720082c87b8d89f283dc",
+      "bytes": 26312
+    },
+    "artifacts/guest-executables/flyt-probe-file": {
+      "sha256": "f621dfab52e32e1997881350ba386684e163c3c90facb4ad6d09261f5d72ca29",
+      "bytes": 22104
+    },
+    "artifacts/guest-executables/SHA256SUMS": {
+      "sha256": "bc433c2a0e3fefcd091dc278c4429c379c0f12321928513e5327061a15bbc72c",
+      "bytes": 1003
+    },
+    "artifacts/guest-executables/interference-probe": {
+      "sha256": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073",
+      "bytes": 35232
+    },
+    "artifacts/guest-executables/vram-probe": {
+      "sha256": "9852973a28e83ee808f4cc93a12a446036b41397a1e346697533546182b1604b",
+      "bytes": 16952
+    },
+    "artifacts/guest-executables/batch-probe-v2": {
+      "sha256": "35df08f3bf56ced604bb0f17fc0d5fce310cae4038cd4b2a7e23471c5aabcfce",
+      "bytes": 22000
+    },
+    "artifacts/guest-executables/sequence.ptx": {
+      "sha256": "977ea32f7353a8620a4d902a6e108229df57cf6480f599438c07e159d498ca2f",
+      "bytes": 333
+    },
+    "artifacts/guest-executables/source-revision.txt": {
+      "sha256": "3a358efd6ee590741055802b4f281e73e952d7ccdbfd28316882c2d67c3ad58d",
+      "bytes": 41
+    },
+    "artifacts/sc-cpu-reference-src/streamcluster_cuda.cu": {
+      "sha256": "3c501b0f82a838f9238112147a966b6406e16db6452e2144c76d5dc83d6b886f",
+      "bytes": 10910
+    },
+    "artifacts/sc-cpu-reference-src/experiment.h": {
+      "sha256": "4bf626cd1bdee4f6bfdd9ada0a2f3aebcc74df7ea89a269d87f3c8af4ab3916a",
+      "bytes": 128
+    },
+    "artifacts/sc-cpu-reference-src/streamcluster_original.cpp": {
+      "sha256": "c866e17a85074018edafab94025e5a453d4c1ebe19fc9b3449c95bd3709d8298",
+      "bytes": 34481
+    },
+    "artifacts/sc-cpu-reference-src/streamcluster_header.cu": {
+      "sha256": "c0ecf77f2810c974f34a5c10db7719ac64f04b44896dafbdd8f7abc21e0d03f3",
+      "bytes": 3672
+    },
+    "artifacts/sc-cpu-reference-src/streamcluster_cuda_cpu.cpp": {
+      "sha256": "7a9ca1abe929745fa125d8aabd9f638a773d47abb84ae796177b8bed28932b46",
+      "bytes": 24225
+    },
+    "artifacts/sc-cpu-reference-src/pgain_cpu.cpp": {
+      "sha256": "6ebc9608d490a5829b5180a6a58e223e3b86f986a6aef59337fedfabeecb72d7",
+      "bytes": 2352
+    },
+    "artifacts/sc-cpu-reference-src/run": {
+      "sha256": "2d14bba219a40bb21c883222be02d0548d56c2c81a10bb28d869276df6469dae",
+      "bytes": 53
+    },
+    "artifacts/runtime-source-evidence/API_SUPPORT.md": {
+      "sha256": "237ef8a92e7aa01c25e9bd828ec8347bc1f5cc6b9f5a0202a777c01ae6dad250",
+      "bytes": 14620
+    },
+    "artifacts/rodinia-executables/nw": {
+      "sha256": "0b7e86f257d9d0f4de1087d2143d97b61ba0ae444a0f1b3409fd52b4585bec3c",
+      "bytes": 74496
+    },
+    "artifacts/rodinia-executables/common.o": {
+      "sha256": "302b855b264b5edf2a8a703db158da5fe7be8e2f6624c83ef9d3d2c457f120d9",
+      "bytes": 7976
+    },
+    "artifacts/rodinia-executables/sc": {
+      "sha256": "f0816ba994bb4adc03fb6846b6c48774601289a6c4118c5b9575df9cdf3d9f4e",
+      "bytes": 60656
+    },
+    "artifacts/rodinia-executables/lu": {
+      "sha256": "633dd7bf6e5ae9b4bc2def5743778fb44f5ff09804ffda8e880a4ece49e3e6cd",
+      "bytes": 89672
+    },
+    "artifacts/rodinia-executables/srad": {
+      "sha256": "a3cdf2fe13086032e52a6275f87bf245a4f33a0bceaac41b75b55d428d7bbf75",
+      "bytes": 55728
+    },
+    "artifacts/harness-phase2-v1/adopt_flyt_repair.py": {
+      "sha256": "8378b94ad54e813de825df8a3cd6a4395f3b5ecf796fd79b9d0a7531cf22c448",
+      "bytes": 1733
+    },
+    "artifacts/harness-phase2-v1/adopt_flyt_compat.py": {
+      "sha256": "9db5ed0e749c660b49f6e90240535e8014cd625498b38b1092972a58d89e2ad8",
+      "bytes": 1532
+    },
+    "artifacts/harness-phase2-v1/switch_to_gpu3.py": {
+      "sha256": "f38899c253b003c1f45a357dd2578579888a6e07eda64568372f10d5a34bf2f2",
+      "bytes": 1475
+    },
+    "artifacts/harness-phase2-v1/live_status.py": {
+      "sha256": "aeb3eeeeef605661f17eb6ddb609605a7234f3dcc929e0c18501c0280e818602",
+      "bytes": 2037
+    },
+    "artifacts/harness-phase2-v1/p_service_qual_v2.py": {
+      "sha256": "5788f98ff4e8cf82e83b24192560bcd9452a853047d99d7a1cff4e77bf0f65cd",
+      "bytes": 2785
+    },
+    "artifacts/harness-phase2-v1/model_qualification.py": {
+      "sha256": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a",
+      "bytes": 4040
+    },
+    "artifacts/harness-phase2-v1/service_load.py": {
+      "sha256": "e0a8cddf8a3461c89f6ab9f5e29d6065cb255bdc30cc4dfd349c494d20aacedc",
+      "bytes": 1773
+    },
+    "artifacts/harness-phase2-v1/qualify_flyt_cudnn_candidate.py": {
+      "sha256": "725f77fd5e25397531e4f4dd7798322d2f93927adbee3ac1e38742955318c8d1",
+      "bytes": 3018
+    },
+    "artifacts/harness-phase2-v1/f_final_qual.py": {
+      "sha256": "2293169cd639d82641b440a3aa57ee12557b2378294b483d7e7adf7db98e2980",
+      "bytes": 1631
+    },
+    "artifacts/harness-phase2-v1/native_sgemm.py": {
+      "sha256": "8b42f39a51507dcd75066e1e16a7ec57845eb977f2dfaa7b7b58eda0cdbebdf6",
+      "bytes": 1459
+    },
+    "artifacts/harness-phase2-v1/analyze_e4.py": {
+      "sha256": "167a4ee3171523ab5723d2e9e6c966e148fe31f256c9c1382d40ae2126feaa81",
+      "bytes": 2540
+    },
+    "artifacts/harness-phase2-v1/stash_idle_quota_disks.py": {
+      "sha256": "e8b4d79f1a35224fc3417cc3b12ecafbb12a791a0c90b0a8e20d8cb4990f22bf",
+      "bytes": 3232
+    },
+    "artifacts/harness-phase2-v1/prepare_handoff.py": {
+      "sha256": "7a73c6fad46bb444ef4cb64b394f06514340517de273da6d830e19f15b32b954",
+      "bytes": 11630
+    },
+    "artifacts/harness-phase2-v1/stage_model_extras.py": {
+      "sha256": "cc8c55de67264b7dfc563b97c1d0670a678614028696aa7e9605e5f4b21d95df",
+      "bytes": 769
+    },
+    "artifacts/harness-phase2-v1/audit_main.py": {
+      "sha256": "41b602099e557aeebafdf962a13216bc0b602c6ec6358a0558b4a8d937260f92",
+      "bytes": 3670
+    },
+    "artifacts/harness-phase2-v1/f_compat_qual.py": {
+      "sha256": "2ca73e66d343a11aac6cd0dea43411cbf9a553c6a504bed9e62ac7d54964ae24",
+      "bytes": 2021
+    },
+    "artifacts/harness-phase2-v1/fix_flyt_rpc.py": {
+      "sha256": "e11f0b9268bb2659271e14002fc6caf1ee85dc0d864f374f41689b7a5bf00e9b",
+      "bytes": 1470
+    },
+    "artifacts/harness-phase2-v1/guest_sgemm.py": {
+      "sha256": "c6f5cad9e926eb443f4d5aaf428048b75351c0e73eb894d709f598a3355d7ed1",
+      "bytes": 1296
+    },
+    "artifacts/harness-phase2-v1/stage_generation.py": {
+      "sha256": "3f24cba20ca355501fedcc6a6bd6aeba66f15a20ff35dff33bc5348ac4401687",
+      "bytes": 2303
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_stack.py": {
+      "sha256": "b879ef4cff6a3878e136fcee36113c8fd75748b3e41a12e1fd395f9f046d3f2c",
+      "bytes": 4466
+    },
+    "artifacts/harness-phase2-v1/native_service_qual.py": {
+      "sha256": "7f1a7f310814d558c693cf397f00dd66699db02d49dedb2140d88e26779ec4f2",
+      "bytes": 2385
+    },
+    "artifacts/harness-phase2-v1/f_rodinia.py": {
+      "sha256": "f912b95d8358cea930cbdcba57ba38d9675b1953786987d51b12b5953666453f",
+      "bytes": 1221
+    },
+    "artifacts/harness-phase2-v1/e3_campaign.py": {
+      "sha256": "96649e818de5a212dafbab5b76a840fdda8c5742ed2ebac7d8ef22c5505dfaec",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase2-v1/prepare_pilot_queue.py": {
+      "sha256": "79ae6ad09a5e2c600cd2234cd986742b359196b8e2f049628032370704ea2865",
+      "bytes": 345
+    },
+    "artifacts/harness-phase2-v1/validate_service.py": {
+      "sha256": "7e27e58b6f4ebef423d109bf91d30d1853cdfe1135fe149f7f783ce7943dd3e7",
+      "bytes": 2118
+    },
+    "artifacts/harness-phase2-v1/flyt_quota_probe.py": {
+      "sha256": "e50c3ef1f42ff0eeb28139a73436ad895bc2fee3137004b9faf2a2dcb6776a73",
+      "bytes": 787
+    },
+    "artifacts/harness-phase2-v1/retire_completed_main_vm.py": {
+      "sha256": "114647df2e756df1f940dcd81788a491112aec4fcadc741f9b9d1004053fc515",
+      "bytes": 2509
+    },
+    "artifacts/harness-phase2-v1/start_flyt.py": {
+      "sha256": "984e006e60041486cea1265220fd11ec88049687666f45de2a843dd5271d576c",
+      "bytes": 1390
+    },
+    "artifacts/harness-phase2-v1/quota_hostkey_watch.py": {
+      "sha256": "515a994b788d3289aa0041c8818e410213cff662bc7e6682180e0635677b71d3",
+      "bytes": 2699
+    },
+    "artifacts/harness-phase2-v1/make_figures.py": {
+      "sha256": "0dd75f95428eaf59271ccb8de2ed8fa735241b21a954d7406697bae32e6525dc",
+      "bytes": 9458
+    },
+    "artifacts/harness-phase2-v1/freeze_phase1.py": {
+      "sha256": "d026eb0443201e732036835c5f68c119193e926dae52ad6b6192d214dc2051b0",
+      "bytes": 11525
+    },
+    "artifacts/harness-phase2-v1/failure_inventory.py": {
+      "sha256": "61e2873cb6266b89872d0c2df62eadad346ad664fecd07d0690f1b0720c1353c",
+      "bytes": 2814
+    },
+    "artifacts/harness-phase2-v1/stage_model_runtime.py": {
+      "sha256": "a6aa99295e5bbfb0f900203e9a5f3f1a0315535ac2f95781d6bb5c6c9bbc8e0d",
+      "bytes": 694
+    },
+    "artifacts/harness-phase2-v1/prepare_quota_vms.py": {
+      "sha256": "a3ba718eac816f6744eae238e96e29663d7aa72d3e848afe33f113d628a9dc48",
+      "bytes": 2275
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_pair_stack.py": {
+      "sha256": "d45fc6c9bf18789604349514d66788d95fbc9bbf22ec87a56652e06a6078d187",
+      "bytes": 4313
+    },
+    "artifacts/harness-phase2-v1/f_extra_qual.py": {
+      "sha256": "0666866754a4536ea3df7f1a64bd7857bec303af6cadec204ebc517bac54844d",
+      "bytes": 1786
+    },
+    "artifacts/harness-phase2-v1/p_rodinia.py": {
+      "sha256": "90cea60c1864127d7c6478c41fd4cfeab964fee83618e2c3a7dc29086419eb43",
+      "bytes": 1651
+    },
+    "artifacts/harness-phase2-v1/f_extra_qual_v2.py": {
+      "sha256": "5fc0aa23ab5972f63639e03b2611f2e1eee7e64075efbde27d6f279cc6c9a099",
+      "bytes": 1808
+    },
+    "artifacts/harness-phase2-v1/interference_runner.py": {
+      "sha256": "06fae6adef23bdc95f1f146cf248d69448251dfe93504589d5af250ba6052cc8",
+      "bytes": 6091
+    },
+    "artifacts/harness-phase2-v1/qualify_active_stop.py": {
+      "sha256": "ae468e423a95f12bdfd7ce882df236c18d814b8d57792231e797520e11394d69",
+      "bytes": 808
+    },
+    "artifacts/harness-phase2-v1/qualify_flyt_final_candidate.py": {
+      "sha256": "fac71d4a807b978387026babbd6d7d8591d342f4e618e27ce2e55857eb201376",
+      "bytes": 3333
+    },
+    "artifacts/harness-phase2-v1/make_bundle.py": {
+      "sha256": "7db3d83638b057148a81d1f8fde554e9cee1cf80e8f82060ea65880046ced662",
+      "bytes": 2893
+    },
+    "artifacts/harness-phase2-v1/run_remaining_e3_e4.py": {
+      "sha256": "e1bcaf9887b84a27cb9530b91acfda101114abbd3abc86813a71711febfe9872",
+      "bytes": 1373
+    },
+    "artifacts/harness-phase2-v1/qualify_flyt_file_module.py": {
+      "sha256": "77ad292502fbe14d1b4b99f10d2139a3fade56d8914c0f475138f56c6af51211",
+      "bytes": 2080
+    },
+    "artifacts/harness-phase2-v1/run_models.py": {
+      "sha256": "0198679d59b77cee2005dbde3e41851d2638ab6f2abbd17c00570a09caad12fe",
+      "bytes": 789
+    },
+    "artifacts/harness-phase2-v1/run_e4_offline.py": {
+      "sha256": "bdc7b70555d8573e3ed78acd6e9a74b6e2d8307c0d03c9ed788aaf3490d1e4a2",
+      "bytes": 1772
+    },
+    "artifacts/harness-phase2-v1/restore_idle_quota_disks.py": {
+      "sha256": "c120ac6349d27a86e050ece605a98c0b286a041c974657594a84c93a4c6e3637",
+      "bytes": 2245
+    },
+    "artifacts/harness-phase2-v1/install_quota_guest.py": {
+      "sha256": "4784e10915a54654d542f22eb307da7a8c5e6a1c7a1614c01948bf4262882bfb",
+      "bytes": 805
+    },
+    "artifacts/harness-phase2-v1/pin_guest_mac.py": {
+      "sha256": "27b74fe96f35e5741a28fc8f9454c3a7fe57d7b7fa2ce61032492d0955c0e8fd",
+      "bytes": 1016
+    },
+    "artifacts/harness-phase2-v1/analysis-requirements.txt": {
+      "sha256": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744",
+      "bytes": 32
+    },
+    "artifacts/harness-phase2-v1/record.py": {
+      "sha256": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+      "bytes": 1914
+    },
+    "artifacts/harness-phase2-v1/reconfigure_quota_vm.py": {
+      "sha256": "bbad86c34cf50d2af26b2dc3d2dc59725af474e391ca308b9fe07b8f070dd987",
+      "bytes": 2677
+    },
+    "artifacts/harness-phase2-v1/quota_session.py": {
+      "sha256": "ef40ae4ba6d8c3681a61c9f615812c00cc25de0939155b672ec4bc20eac23fe7",
+      "bytes": 4270
+    },
+    "artifacts/harness-phase2-v1/p_batch_qual.py": {
+      "sha256": "b365d6a8c4bc76c313b1956d19fda11071c0c55351046ef950ec875ea5f778b0",
+      "bytes": 1257
+    },
+    "artifacts/harness-phase2-v1/model_inventory.py": {
+      "sha256": "804478f73ec846f7cd633f550bd41f42c730d3163436e15aee2c762e932b74c7",
+      "bytes": 3256
+    },
+    "artifacts/harness-phase2-v1/p_models_isolated.py": {
+      "sha256": "4bf608ffe225f02bda7e5bd322f911cb7c5f4291f30f585c3123a9228d3eea8b",
+      "bytes": 1231
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_offline_dependencies.py": {
+      "sha256": "98d00743d5202d1c47b4244237b24c162fdd3fa20d5cc719a7ca4a5c716a2327",
+      "bytes": 1917
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_backend_v4.py": {
+      "sha256": "fe37a6309c8c363b6b175e408df5b6af87352e2ce073fc33138c681af2333972",
+      "bytes": 1902
+    },
+    "artifacts/harness-phase2-v1/measure_service.py": {
+      "sha256": "4b687f8ef036e4d11f98a078a73d7a2db65edf84770d66ada27d519a08116eb8",
+      "bytes": 6464
+    },
+    "artifacts/harness-phase2-v1/flyt_cudnn_smoke.py": {
+      "sha256": "d929b7694d87543d0291b55839cafb4732e6030c65268e849658377a2a2b81b2",
+      "bytes": 796
+    },
+    "artifacts/harness-phase2-v1/prepare_vm.py": {
+      "sha256": "a08a4b783f825a5f6212cda38295dec1bed65a1128cc23fa544b41048442a986",
+      "bytes": 3993
+    },
+    "artifacts/harness-phase2-v1/stage_f_service.py": {
+      "sha256": "277d9b99d36cd71ca5ea6f2dc68b0a461831012a28b2655b273a99facee0e354",
+      "bytes": 675
+    },
+    "artifacts/harness-phase2-v1/stage_service.py": {
+      "sha256": "6aaebad936ac7f3cc8843840268c069a04ea0140653574bf971d403af6260a4a",
+      "bytes": 469
+    },
+    "artifacts/harness-phase2-v1/collect_background.py": {
+      "sha256": "89ba8abe48c061d324b5ffcc885d242e55512ccaf519477cbc3afd734dfd3e8a",
+      "bytes": 3159
+    },
+    "artifacts/harness-phase2-v1/after_phase1_storage_guard.py": {
+      "sha256": "4ecb8f6693c0b86620d37e75f7341b09177aec1d0fa62d11829417ba3c5efeea",
+      "bytes": 702
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_pair_vm.py": {
+      "sha256": "6ad31d462ae6d33590881827a5b9f3ae13c55481091fea6f2add04d188367e74",
+      "bytes": 2587
+    },
+    "artifacts/harness-phase2-v1/connect_vm.py": {
+      "sha256": "7527a2573ff349f4dca3c717c7dde1af3b19dd368d62faec1d21e80be019a932",
+      "bytes": 2480
+    },
+    "artifacts/harness-phase2-v1/extended_nw.py": {
+      "sha256": "29673949b6cbf482369a586dfc9a5e7b9a2d3591095b7f9c05d070922089fbee",
+      "bytes": 1614
+    },
+    "artifacts/harness-phase2-v1/service_handler.py": {
+      "sha256": "a7dc0d92c3699d30f84af9e377a42e64b71f1487c4b3a95e823bde65bbd112ed",
+      "bytes": 1780
+    },
+    "artifacts/harness-phase2-v1/resume_interrupted_campaign.py": {
+      "sha256": "bd6aa4a3c99fe16dbe1258cdcd3004ce8f7486488beee02fad0dc1925f7b2fb5",
+      "bytes": 2668
+    },
+    "artifacts/harness-phase2-v1/pilot_campaign.py": {
+      "sha256": "10c5ecdce92693a44018ad24e5eb16d63656e0a8e56747fb1b4cf748130407af",
+      "bytes": 2345
+    },
+    "artifacts/harness-phase2-v1/start_flyt_pair.py": {
+      "sha256": "d5ef1e461fb5638ec889e9197793209dc04ce61df87e0cf5d5cf09db8331d3ab",
+      "bytes": 1698
+    },
+    "artifacts/harness-phase2-v1/stage_f_models.py": {
+      "sha256": "2b0b76afb401c11c0434b315fb77d3f538d134be659567364f0da4a54110a97e",
+      "bytes": 1465
+    },
+    "artifacts/harness-phase2-v1/collect_provenance.py": {
+      "sha256": "6083bc316f72f1cb27d90180c06a5dff87ba57dbd997ea4256c45fa7c2f32636",
+      "bytes": 2405
+    },
+    "artifacts/harness-phase2-v1/native_service_qual_v2.py": {
+      "sha256": "e2180bae5aaf37cc72950f7e772a9fd14f96bda88426e107021da7c4056e2965",
+      "bytes": 2393
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_backend.py": {
+      "sha256": "a0271c727cf79ed36fe65324c53d4cf02a3406adc24a226a6e28d2930d322d44",
+      "bytes": 1926
+    },
+    "artifacts/harness-phase2-v1/freeze_e4.py": {
+      "sha256": "5708b00a6bd06d0f57d1c2bf397ea0b96615115f327fde260a9d467e0c2b7c20",
+      "bytes": 2914
+    },
+    "artifacts/harness-phase2-v1/qualify_flyt_combined_candidate.py": {
+      "sha256": "dd33185907be8d9df9d73a022fa000336ac60f1c5b8b4136db7bdbb43017076c",
+      "bytes": 3306
+    },
+    "artifacts/harness-phase2-v1/run_e4_repaired.py": {
+      "sha256": "320ec3796d744f2ef737ff8b9dcddd4d532d4bdfc5195e4710f11293ab610f54",
+      "bytes": 2073
+    },
+    "artifacts/harness-phase2-v1/validate_rodinia.py": {
+      "sha256": "2a11d0a5dac5684f069728da7db9296ac3d3591ff467e2f65f4f1eb9425eb68b",
+      "bytes": 2862
+    },
+    "artifacts/harness-phase2-v1/flyt_lifecycle.py": {
+      "sha256": "224b80f32b85e2126a42027215b5ef7a10bff2a8201eac992fd60a1e7a357b1c",
+      "bytes": 2088
+    },
+    "artifacts/harness-phase2-v1/cell_inventory.py": {
+      "sha256": "1bc135acdec4acd8df9d2b2f5fdf744450128b5f2b003602a8c52bd235de1fad",
+      "bytes": 3109
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_pair_backend.py": {
+      "sha256": "47dfb44d15e8cf82bd2ce7b3e4a476758b4b9f70bd17290e1f256b03121807b4",
+      "bytes": 2291
+    },
+    "artifacts/harness-phase2-v1/reproduce_analysis.sh": {
+      "sha256": "bf9365bfc479b294fe7b6e9bc4e5a4a00035cabef742127f891a7462a62aa052",
+      "bytes": 779
+    },
+    "artifacts/harness-phase2-v1/native_rodinia.py": {
+      "sha256": "7f57c3f1fbf82b831d469be570702f89144a4b748357de0e13c73385184dde0d",
+      "bytes": 1289
+    },
+    "artifacts/harness-phase2-v1/analyze_e3_e5a.py": {
+      "sha256": "fc933d4394fb4e417d93eb8bc75fd6ecd3a0e4518fa49fb48226298a66a4af73",
+      "bytes": 6697
+    },
+    "artifacts/harness-phase2-v1/vm_lifecycle.py": {
+      "sha256": "c4b8a83c002d1cf83a9ff097ac4b5097350e0635575edd58df5a35dbb620a1eb",
+      "bytes": 4720
+    },
+    "artifacts/harness-phase2-v1/capture_generation.py": {
+      "sha256": "c6b6387597db00e49d2d7e023c9d409f76d1b8015c805ba9ea1aacc96bf90a90",
+      "bytes": 1428
+    },
+    "artifacts/harness-phase2-v1/repair_disk.py": {
+      "sha256": "caaf7903219f118af6fe81620d25305a43e9e7842f72d9e617521c9a6e65a203",
+      "bytes": 1042
+    },
+    "artifacts/harness-phase2-v1/analyze_campaign.py": {
+      "sha256": "ccd970135f3bd4100f20f883aa49bc4d68176cd98f1a33ad0d64d625ce2b326a",
+      "bytes": 4768
+    },
+    "artifacts/harness-phase2-v1/p_service_qual.py": {
+      "sha256": "3c758ceb350649297c8a445872cb6ffc8df9c846faa71c9b3f78e0bdfcf48841",
+      "bytes": 2770
+    },
+    "artifacts/harness-phase2-v1/cleanup_owned.py": {
+      "sha256": "b1ebe8bd1c7eecb3f39edf292686a5fa6874a730b72249b38791db74f8ea054d",
+      "bytes": 1589
+    },
+    "artifacts/harness-phase2-v1/active_lifecycle.py": {
+      "sha256": "711f18f68c14fdd76ba486f9538be7353be0eaa2dbc72ff59d74af3ef24b35bd",
+      "bytes": 1472
+    },
+    "artifacts/harness-phase2-v1/prepare_flyt_vm.py": {
+      "sha256": "1e9af373ad59da646c7512a1b01fd960e13a926ac2af1a62d68528e668afb06b",
+      "bytes": 2300
+    },
+    "artifacts/harness-phase2-v1/run_phase1_then_e3.py": {
+      "sha256": "0df1278d9b244031f580237c56ecc181108d99eedb793ed7eb62d580f0df6605",
+      "bytes": 342
+    },
+    "artifacts/harness-phase2-v1/measure_batch.py": {
+      "sha256": "265d6b724bb20fb2c1a75d524b018dfd9e976a19d5ae9978e64ddb3c9a24a4dc",
+      "bytes": 2071
+    },
+    "artifacts/harness-phase2-v1/native_smoke.py": {
+      "sha256": "adfa9a68ef4e0b3cf33e15407eb495f0c110148d9982fd0af0456ddd4d7abb40",
+      "bytes": 1913
+    },
+    "artifacts/harness-phase2-v1/run_E4_P_main.py": {
+      "sha256": "c99aa5e9c57525d96c2f259c35ce5a0d825d1102c3744a8e088632c15ac44ad6",
+      "bytes": 808
+    },
+    "artifacts/harness-phase2-v1/native_service_qual_v3.py": {
+      "sha256": "d8dd9e74a2ff422bb1a8fc0740e93d9e35ed3e9e53f60c6ac05250c6da80103f",
+      "bytes": 2354
+    },
+    "artifacts/harness-phase2-v1/p_models.py": {
+      "sha256": "6ef6db01d5139bc05fbf2afd072af2ed34d608b6b4a58fffb85496dea68e4b72",
+      "bytes": 972
+    },
+    "artifacts/harness-phase2-v1/compress_outputs.py": {
+      "sha256": "60d5ffe8ecf47649797c9d3112644a2b439749836223a44be2e03cc40b0b1452",
+      "bytes": 1194
+    },
+    "artifacts/harness-phase2-v1/flyt_pair_lifecycle.py": {
+      "sha256": "171f8b90ca682127563b50b73b65686918e7b8dbc3f4434f25747ffbc427fee0",
+      "bytes": 2545
+    },
+    "artifacts/harness-phase2-v1/f_rodinia_rpcfix.py": {
+      "sha256": "963e8844a6444593a75d5262ce5de40411562236084510b4bd9a17c926207f20",
+      "bytes": 1242
+    },
+    "artifacts/harness-phase2-v1/refresh_artifacts.py": {
+      "sha256": "cb79534b38be6460d6661c850219f3e15a30d967fd5e56946040e57d854a4c94",
+      "bytes": 3267
+    },
+    "artifacts/harness-phase2-v1/observe.py": {
+      "sha256": "48c1f718200af4c642669bd1844ca2796c9f85ffe500b46a65e759d610c3a4fb",
+      "bytes": 1804
+    },
+    "artifacts/harness-phase2-v1/validate_outputs.py": {
+      "sha256": "fd92546b89afe3412463f4066820a881d2b8f148e042df4a5e0799846d47c72c",
+      "bytes": 2202
+    },
+    "artifacts/harness-phase2-v1/stop_flyt_compute.py": {
+      "sha256": "f127619127696d194790e896cbe307f179df20e2e78dc723cfb021a4542716b5",
+      "bytes": 773
+    },
+    "artifacts/harness-phase2-v1/main_campaign.py": {
+      "sha256": "09841c3df34c6e5c349df5bd07e4640d91adc2f5577e9702baedd4ee2faa06d4",
+      "bytes": 5045
+    },
+    "artifacts/harness-phase2-v1/quota_pair.py": {
+      "sha256": "d82fece2808d690a899c83f94bf7e25082025974dc84d5911831c4f420b011c3",
+      "bytes": 1450
+    },
+    "artifacts/harness-phase2-v1/recreate_vm_gpu3.py": {
+      "sha256": "52f1e8d115f8dcca5dfdd53caebfaa4f7ccd6f91f9630fabb7ec04ebed595cad",
+      "bytes": 1514
+    },
+    "artifacts/harness-phase2-v1/pilot_f_revised.py": {
+      "sha256": "91e78b4e43a473a4963f182c0614aafccec8b1b9121378dff72e6890d5735e02",
+      "bytes": 1642
+    },
+    "artifacts/harness-phase2-v1/qualification_queue.py": {
+      "sha256": "3fe45776dcd3ac1bb8b8be38a7babdf0eb48f8ab70dae9f663d7541ed1ca7a53",
+      "bytes": 895
+    },
+    "artifacts/harness-phase2-v1/build_failure_review.py": {
+      "sha256": "9c837676d8c0cd1a2d2b698db1ad4494ae402940ec0288c13e8269731b0ac009",
+      "bytes": 10791
+    },
+    "artifacts/harness-phase2-v1/measure_e1.py": {
+      "sha256": "d4912f6f1ada0664486f63bc65610312ea8ca59dc3768394427344b20822ab8e",
+      "bytes": 2994
+    },
+    "artifacts/harness-phase2-v1/prepare_sc_reference.py": {
+      "sha256": "213b47c9ce8e2e8f31cd31391d6056956a7718501c6173ac933a77d70a88e3b8",
+      "bytes": 1993
+    },
+    "artifacts/harness-phase2-v1/e4_campaign.py": {
+      "sha256": "b81f248f463c5aa4d3d20305079b688ddd47f1ac56c7eba2c8b71362ea5f8b3b",
+      "bytes": 1567
+    },
+    "artifacts/flyt-selected-executables/libtirpc.so.3": {
+      "sha256": "74d4e5ca244b72de8d85f02fba6089b7537ae391b7c481bc5f357ab72cb376bb",
+      "bytes": 963136
+    },
+    "artifacts/flyt-selected-executables/flyt-node-manager": {
+      "sha256": "468716c24b627efc197555de76dd9fb3324dda62f8d3c5f16adb16325a6823a3",
+      "bytes": 3943112
+    },
+    "artifacts/flyt-selected-executables/cricket-rpc-server": {
+      "sha256": "b1d2e95a587bb45029308501f8191348b5f57e6724a139925b2a1a9680bfcdf6",
+      "bytes": 400248
+    },
+    "artifacts/flyt-selected-executables/flyt-client-manager": {
+      "sha256": "f7e8ca1117ac1f38d1b7167d1462d399041d850b5687b517e70cdbdf3eeb76a1",
+      "bytes": 2753240
+    },
+    "artifacts/flyt-selected-executables/cricket-client.so": {
+      "sha256": "d8abc2e32819868dabe4af0c290c64626b9f4f721c109d1aa2d31f18912b597a",
+      "bytes": 1039616
+    },
+    "artifacts/flyt-selected-executables/flyt-cluster-manager": {
+      "sha256": "9f51e05628c0a77e580985843fe70d9a63d901cbbcfec8e4c03882a77c979575",
+      "bytes": 12707736
+    },
+    "artifacts/flyt-local-source-evidence/cpu-server.c": {
+      "sha256": "55ab7addccedd67c77ef1db19281edc0b5f5c8b97460b5ecbfb2b02b18933c71",
+      "bytes": 13767
+    },
+    "artifacts/flyt-local-source-evidence/cpu-client-cudnn.c": {
+      "sha256": "de150c1a796ad1a1129a065f374dcfdc6c90c2ea9ff605b215464865e10707e9",
+      "bytes": 82341
+    },
+    "artifacts/flyt-local-source-evidence/cpu-client-driver.c": {
+      "sha256": "319a4d44564f0531f8da00d7dcf168194d284b6921deca467563f8058544021f",
+      "bytes": 64241
+    },
+    "artifacts/flyt-local-source-evidence/cpu-server-driver.c": {
+      "sha256": "7b28a87f6675b9bc34d1308d60e36e2c4b5a8e80f656f930824af5d7c9b46390",
+      "bytes": 38319
+    },
+    "artifacts/flyt-local-source-evidence/cpu-libwrap.h": {
+      "sha256": "5c219e987d78d684996d04ad8fd26d5b0eba2c87edce5d3a873c36d6a2635569",
+      "bytes": 21408
+    },
+    "artifacts/cpu-references/nw-reference.bin": {
+      "sha256": "44d122ee5af293dc18642c772e793053a3aff7fcd95660941364b9eae57d4531",
+      "bytes": 16793604
+    },
+    "artifacts/rodinia/manifest.json": {
+      "sha256": "d2999141b84122a925b96e79834483deed68458ca9f30ded11231ced192c805c",
+      "bytes": 3007
+    },
+    "artifacts/rodinia/RODINIA-LICENSE": {
+      "sha256": "440539e50c8d134f4587a8a1c2b9434b695a626b6bd35c13356946f17ebf4a1a",
+      "bytes": 3192
+    },
+    "artifacts/rodinia/source-comparison.json": {
+      "sha256": "389c693f104f576c550074c74fa64c02f595cebba24a4d88b2a660aa8c74e04e",
+      "bytes": 645
+    },
+    "artifacts/flyt-compat-20261026/baseline-binaries/cricket-rpc-server": {
+      "sha256": "031ec9c4aa6fab72c094e5274cb4e604fd8282add37be4b499bf72d8014220f7",
+      "bytes": 400096
+    },
+    "artifacts/flyt-compat-20261026/baseline-binaries/cricket-client.so": {
+      "sha256": "4cd408e1382680e5766077c3a5499b72375a55c88757d3e0673c3bee667e3d1f",
+      "bytes": 1030808
+    },
+    "artifacts/flyt-compat-20261026/tests/test-ranges.c": {
+      "sha256": "297338d403b32c732267a0b3a4f5b011698ac9a1d50cc6dba4417f613ddbe1b1",
+      "bytes": 1675
+    },
+    "artifacts/flyt-compat-20261026/tests/probe-gemm.py": {
+      "sha256": "3b3b97eaf57e878e647659248096f56120d88bb70bbb5f63ddcace9449f45e33",
+      "bytes": 1566
+    },
+    "artifacts/flyt-compat-20261026/tests/probe-offset.py": {
+      "sha256": "d6864de7cb602d04e193958ca3d17f4c6952c03a2a5c509ebb93a31ecdf59d05",
+      "bytes": 911
+    },
+    "artifacts/flyt-compat-20261026/tests/qualify.py": {
+      "sha256": "b9b59d1911b881050b7289ab33efdb2e68d85456245b134d254bdd360bd20cb4",
+      "bytes": 3833
+    },
+    "artifacts/flyt-compat-20261026/tests/driver-entry-api.txt": {
+      "sha256": "c46102f1732526200c83ed721ab1184aa67a0376cc0be21355ef0886ba562a31",
+      "bytes": 1394
+    },
+    "artifacts/flyt-compat-20261026/tests/test-original-offset.c": {
+      "sha256": "6154168674726bd175ea20680d8634ae0fe6778212cabf930b812f0f4b53c473",
+      "bytes": 352
+    },
+    "artifacts/flyt-compat-20261026/tests/probe-cublas.py": {
+      "sha256": "2355400b32d6525884a84954b645b67a01a9b21080f8aa856873b9a06f93d29f",
+      "bytes": 769
+    },
+    "artifacts/flyt-compat-20261026/tests/test-entrypoint.c": {
+      "sha256": "2d9dc53485144be3a331d32bdda85cbdb084e3157c5402a24e883841f4d0867d",
+      "bytes": 2694
+    },
+    "artifacts/flyt-compat-20261026/tests/probe-malloc-cublas.py": {
+      "sha256": "fe29b4f9b115db9d78ba805ffe017c78139977bee687badb2219c96a55b427f6",
+      "bytes": 937
+    },
+    "artifacts/flyt-compat-20261026/patches/guest.patch": {
+      "sha256": "06cd2ccd7142e3c0f8905bcc2c75d5c043e7176f977a5707cf5a2ce79bc292ef",
+      "bytes": 9575
+    },
+    "artifacts/flyt-compat-20261026/patches/host.patch": {
+      "sha256": "72b68b97c80e6d3e25322d755fbb54e7e6e48d0831463ff2940a2605dfd342b3",
+      "bytes": 16837
+    },
+    "artifacts/flyt-compat-20261026/patches/guest-preexisting.patch": {
+      "sha256": "8ff9834fc58e863b92e2b01587937ee7dfb0e6fb9252d3d5419a41f09a796760",
+      "bytes": 2690
+    },
+    "artifacts/flyt-compat-20261026/patches/host-preexisting.patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "artifacts/runtime-source-evidence/control/provision.py": {
+      "sha256": "8482587f0737780a4dea0cc2af9db3187ec2c3dd420c48c4b97159e438d114aa",
+      "bytes": 3174
+    },
+    "artifacts/runtime-source-evidence/control/guest_broker.py": {
+      "sha256": "3a3a63c86c5e0677ecad84ddb8eff1e598791a878885650c6a19393e416cf03a",
+      "bytes": 18537
+    },
+    "artifacts/runtime-source-evidence/control/admission.py": {
+      "sha256": "695adaecc8a0408dd4565fdb62fd5b21b49fec65e6379641885d5f012331403c",
+      "bytes": 7375
+    },
+    "artifacts/runtime-source-evidence/control/reclaim.py": {
+      "sha256": "cb4eab5f7b44ccece272fc28db3f29a5b0db9f591281b143b600750efd5d9761",
+      "bytes": 1611
+    },
+    "artifacts/runtime-source-evidence/control/control_plane.py": {
+      "sha256": "b213c1d26ad2edc7f341d472bf14ab8aceb40c29a9615ece341c6cb009c1dedb",
+      "bytes": 8616
+    },
+    "artifacts/runtime-source-evidence/control/settings.py": {
+      "sha256": "b93c83947ff12c0d65b310bf3edb9a2c91ecb199282a52fe12df9f6246038972",
+      "bytes": 725
+    },
+    "artifacts/runtime-source-evidence/control/vmweave-guest-broker.service": {
+      "sha256": "a0bc235a8c35bd28a2bf99d689f89dfe760b454f79dc12ef34829535eaf12214",
+      "bytes": 352
+    },
+    "artifacts/runtime-source-evidence/control/health.py": {
+      "sha256": "0d2cac079e3ab65867d6417d3c045bfb036d10e16776a5388fd092f791702501",
+      "bytes": 2197
+    },
+    "artifacts/runtime-source-evidence/control/guest_bootstrap.py": {
+      "sha256": "7d748074daf0f53368f2e8890a2c6b480b5b77401bbdf4bf1e12427f9bf92bbd",
+      "bytes": 4149
+    },
+    "artifacts/runtime-source-evidence/control/vmweave_env.py": {
+      "sha256": "eff3a02a2ffa64b146e25c7ba8498b55f38a91da3d205442f75b896256254dbd",
+      "bytes": 556
+    },
+    "artifacts/runtime-source-evidence/control/guest_status.py": {
+      "sha256": "79023b64dbfea7cb91a25bd15d6cda72fa7540f26f66da2b76921e1847d3662e",
+      "bytes": 4114
+    },
+    "artifacts/runtime-source-evidence/control/install_guest_broker.sh": {
+      "sha256": "dcae88060e61264b916f46a7c471179e7abf148469b0d7466b1ab451cf4a3aa6",
+      "bytes": 2150
+    },
+    "artifacts/runtime-source-evidence/control/channel_controller.py": {
+      "sha256": "04a52e679c02f270d109b562595bfbf8bdb4da237ce78661b355338b19911127",
+      "bytes": 13614
+    },
+    "artifacts/runtime-source-evidence/control/kube.py": {
+      "sha256": "6681c7c2c9413123dec187d76a73081edcd7618f160d5d304ebd90f2ff50f609",
+      "bytes": 3926
+    },
+    "artifacts/runtime-source-evidence/control/observe.py": {
+      "sha256": "43367554422addc6ddb628c25697e3aad49c3db46302d151a7bfdf46338af9f1",
+      "bytes": 7402
+    },
+    "artifacts/runtime-source-evidence/control/domain_hook.py": {
+      "sha256": "d3516b58c60ac2a540563d994035ae5fdbd506171060eba6b54b290aeeb25b80",
+      "bytes": 3764
+    },
+    "artifacts/runtime-source-evidence/control/supervisor.py": {
+      "sha256": "b127e274e2f061b8cd66250aa647257493d33a95a0744244e23ae1e36169e899",
+      "bytes": 3191
+    },
+    "artifacts/runtime-source-evidence/src/compat.c": {
+      "sha256": "b35be76859c757634c2271cc86c426775223d4e80397d60f497726e6473f5b47",
+      "bytes": 8456
+    },
+    "artifacts/runtime-source-evidence/src/owner.c": {
+      "sha256": "dee33a8e8117ca14f12b737e4fb97ce625383bb4a4bf2a13ff171e742a8a9152",
+      "bytes": 3547
+    },
+    "artifacts/runtime-source-evidence/src/broker_client.c": {
+      "sha256": "33c064f6d8f2297adf90d16775c581a31e7848e6497d382074fcdf4044731031",
+      "bytes": 12802
+    },
+    "artifacts/runtime-source-evidence/src/session_ipc.c": {
+      "sha256": "cafbbbff589870f9dc0f8877b811881a74140e6d53c473fc38a4c4806df551ad",
+      "bytes": 6952
+    },
+    "artifacts/runtime-source-evidence/src/dispatch.c": {
+      "sha256": "c5a87a78a5ea023d483ff7db0517c849640e1d6550cc988272bad897fa20f004",
+      "bytes": 4604
+    },
+    "artifacts/runtime-source-evidence/src/guest_torch.c": {
+      "sha256": "635899f5ed985afc35b44e79beee08a894275981b9973125b9b9bca6b3b92bf2",
+      "bytes": 14314
+    },
+    "artifacts/runtime-source-evidence/src/guest_async.c": {
+      "sha256": "29b43307656068c85bbb6b5a8af72e064f196585f4a9d1a6c82affc35e327666",
+      "bytes": 7099
+    },
+    "artifacts/runtime-source-evidence/src/async.c": {
+      "sha256": "b576c0efcf3e65f8816f6325253b804d9d4b732827ed029dc3832f786da7bac5",
+      "bytes": 19261
+    },
+    "artifacts/runtime-source-evidence/src/guest.c": {
+      "sha256": "0c1885cfea66a967bc2c4499aaead78339e98eea59752c142c67ce97b98b1f51",
+      "bytes": 21788
+    },
+    "artifacts/runtime-source-evidence/src/guest_library.c": {
+      "sha256": "72125fdd02d2e42784fb78927b2c14f5a1894b61ed5cd5c01ef07d102cf085f7",
+      "bytes": 47086
+    },
+    "artifacts/runtime-source-evidence/src/library.c": {
+      "sha256": "5ee32d27a47ac3c281c7ac4efc136d8131b02687a798d694f52bf2a409f78e33",
+      "bytes": 29410
+    },
+    "artifacts/runtime-source-evidence/src/guest_compat.c": {
+      "sha256": "5ddac1b8f0cf0b7ef2411d121d3bc18e9b9556534ad225a207213abc3460c68d",
+      "bytes": 8663
+    },
+    "artifacts/runtime-source-evidence/src/torch.c": {
+      "sha256": "26127c68c31c7f3b19c1ae43fbdc334f0d428cc2f558afcf40474978182b7d9b",
+      "bytes": 5179
+    },
+    "artifacts/runtime-source-evidence/src/mapping.c": {
+      "sha256": "cd9e77098634cab848d18b18fd18de2c9441aa18614b9e3a29a8a0ceae01b34b",
+      "bytes": 4283
+    },
+    "artifacts/runtime-source-evidence/src/guest_batch.inc": {
+      "sha256": "d16433d1a907a9b1528211673032f393c220e02ca00c62984d6c7ac460350569",
+      "bytes": 5302
+    },
+    "artifacts/runtime-source-evidence/src/worker.c": {
+      "sha256": "5b5f71ae1e6e558acdca3c6f48a69c10e587b76de3293bd0ffac9a4f46bd60fc",
+      "bytes": 4870
+    },
+    "artifacts/runtime-source-evidence/src/worker_sessions.c": {
+      "sha256": "b076375d3c4ed6fd7d3c50f864a089ea8b06aa0ad16e9e9d65f489f47712c3c4",
+      "bytes": 10427
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_async.h": {
+      "sha256": "c9616bfc83d1430a2101ca77e860ff116f81b0930a4f7def278ced981b20a4ea",
+      "bytes": 908
+    },
+    "artifacts/runtime-source-evidence/include/flyt_trace.h": {
+      "sha256": "cfba01fa6095e0a279249a614ee23a40723d688193261a193d7c55d57bff4965",
+      "bytes": 947
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_session_ipc.h": {
+      "sha256": "976d9eb78156cfa11eba4f41f842227b4c9451cba5dad5b4a096ba578d5bcfb4",
+      "bytes": 1195
+    },
+    "artifacts/runtime-source-evidence/include/flyt_properties.inc": {
+      "sha256": "6fac9cae1746a5257c1c7b747b07d4b645d77822abbdc6c8658f2cd0713ee693",
+      "bytes": 4879
+    },
+    "artifacts/runtime-source-evidence/include/flyt_mapping.h": {
+      "sha256": "538ab116c63ea465d2ea05cd164469c9b49323117923813afd355a60ce9835b0",
+      "bytes": 687
+    },
+    "artifacts/runtime-source-evidence/include/flyt_wire.h": {
+      "sha256": "6f21cd1ce198fdacbc694c57b79db7d7acfb8eeb53fa46ee0d0f5bd8bb4a602a",
+      "bytes": 733
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_guest.h": {
+      "sha256": "bd595a90a62c6e86808658c7a35d2bcdd860a950f7caecb9cf544d4a97ff950d",
+      "bytes": 924
+    },
+    "artifacts/runtime-source-evidence/include/flyt_compat.h": {
+      "sha256": "493935563ae136269a628a3b15c12f7d6eee443e2ba6afe46a7dad7d1a4703a9",
+      "bytes": 2239
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_properties.inc": {
+      "sha256": "00af1b38df2a9dae9ff72f552f2329b1a3ecaa21a63394b1a08942e05caf28d8",
+      "bytes": 5153
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_trace.h": {
+      "sha256": "50fee4b3697d347b47f95b445b802a80f6cd2bf802248b17bb5a6356efe0bfee",
+      "bytes": 2720
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_compat.h": {
+      "sha256": "1d8d8d106397bf5eec3ed48ab1fbd08639d9f36aa6a3bc6982ff119e101e8e82",
+      "bytes": 715
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_torch.h": {
+      "sha256": "d32793a43f794729479af478819b99494122b55059a3c14da5b00e9a66838254",
+      "bytes": 859
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_library.h": {
+      "sha256": "3d985899d23b8e2cbac87663a42ef9ee43c8701e1c37ea6144d64cbe51e5034f",
+      "bytes": 3453
+    },
+    "artifacts/runtime-source-evidence/include/flyt_guest.h": {
+      "sha256": "dc4946f69fac508a941ce5565abd51220ecbe059853f314a9216be5d24e8e365",
+      "bytes": 550
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_mapping.h": {
+      "sha256": "9a31fe94722a3db292074cee8706390dc2450f7e15566760c42ba6bf477f3b1e",
+      "bytes": 641
+    },
+    "artifacts/runtime-source-evidence/include/flyt_sessions.h": {
+      "sha256": "8bf558e89b898f7228835c0926d0682e7f816ede1865db49ca541d7f63c74552",
+      "bytes": 994
+    },
+    "artifacts/runtime-source-evidence/include/flyt_async.h": {
+      "sha256": "174df87d00b5fe126b20f918ff13662484d27064ef399fc362ef22ab2bbe2ad4",
+      "bytes": 1836
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_owner.h": {
+      "sha256": "ed019e68d83989df2487a8902a90ce7c67bb67b465e1a44ee8053087cb16b689",
+      "bytes": 407
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_sessions.h": {
+      "sha256": "dfdeb5fd1a65ce9adeccd58776bd93aa90c54f229805ab44555087faabe9dddd",
+      "bytes": 642
+    },
+    "artifacts/runtime-source-evidence/include/flyt_torch.h": {
+      "sha256": "1ff7faf3f8a3643843c0933380e1f5cf630dbd6a50692ca8c22a7d64cd06432d",
+      "bytes": 2105
+    },
+    "artifacts/runtime-source-evidence/include/vmweave_wire.h": {
+      "sha256": "7f961653aa504de47c17843fcb887205f8db9ee3f2de75716e67be6082621b08",
+      "bytes": 690
+    },
+    "artifacts/cpu-references/sc-reference/output.txt": {
+      "sha256": "dc01e643fd3e867fe2d726782b3b6b7ecc85ed0eaee7d352a0b7710422c8aa59",
+      "bytes": 27886
+    },
+    "artifacts/cpu-references/srad-reference/output-02.bin": {
+      "sha256": "7fbf4d52b64c2bd7129a20a738339f9ba993f07a124d0d80c54529678e42250e",
+      "bytes": 16777216
+    },
+    "artifacts/rodinia/reproduction/measure.py": {
+      "sha256": "99159dbe531ee1ed5775b5ef0ce92723dcd60cbc260fb317bfb8cab34fcf1dd9",
+      "bytes": 4047
+    },
+    "artifacts/rodinia/reproduction/analyze.py": {
+      "sha256": "89b1278ff80a0531613f615d5ca861613e20b93ebf2de755359a476874c5e715",
+      "bytes": 1409
+    },
+    "artifacts/rodinia/reproduction/README.txt": {
+      "sha256": "555b23a0fffce20ee2380347d06bc7733d83965f90ced84e76a6074395918630",
+      "bytes": 1273
+    },
+    "artifacts/rodinia/reproduction/affinity-once.py": {
+      "sha256": "da9711c590f0d2831f4def2473453b02c03ea515419bf98745a09cff59bcb4e3",
+      "bytes": 1207
+    },
+    "artifacts/rodinia/reproduction/final-cleanup.py": {
+      "sha256": "c8420628af9ceb49884d42a929514561a6422a4f35420067af4b8ca328aa0f74",
+      "bytes": 2586
+    },
+    "artifacts/rodinia/reproduction/native-setup.py": {
+      "sha256": "ff98fa773e371d257b776178ff261d514bb541e82660b6328690c7cad62d7a9d",
+      "bytes": 1387
+    },
+    "artifacts/rodinia/reproduction/run-native.py": {
+      "sha256": "8a2bcfe3a9ec2ea5c90e59105c7ded087636fdbbe20ab36aa364a3a73e8aecfb",
+      "bytes": 2623
+    },
+    "artifacts/rodinia/reproduction/verify.py": {
+      "sha256": "c2a3655fbe9d67f34bccb7ca461c516bf8594243c37475e86f065a3e0bb6e475",
+      "bytes": 2196
+    },
+    "artifacts/rodinia/reproduction/plot.py": {
+      "sha256": "2bc1cb5214cf0e39ec231ba676d80e98d49667f7072dbae9c954b844beb2be8a",
+      "bytes": 2631
+    },
+    "artifacts/rodinia/reproduction/cleanup.py": {
+      "sha256": "004d860da233324b6af312815d1584dd420bcf47fe954293e7b8938803336102",
+      "bytes": 2502
+    },
+    "artifacts/rodinia/reproduction/srad-cpu-reference.cu": {
+      "sha256": "372327dfe93ed2f5eb248d81ab1f685600b5fa47c147629ae161369582ed7039",
+      "bytes": 7892
+    },
+    "artifacts/rodinia/reproduction/run-flyt.py": {
+      "sha256": "0709d771408a39d257855bda15a8351c5b526cc856cbee1e1fa48b60728f1465",
+      "bytes": 1121
+    },
+    "artifacts/rodinia/reproduction/server-pod.py": {
+      "sha256": "f864ad664309aa4c5a05240d500356b0b0af463353ebda52a3f621cc65649ae8",
+      "bytes": 1917
+    },
+    "artifacts/rodinia/reproduction/diagnostic-summary.py": {
+      "sha256": "7b861dd4b1b5d42f54e48110ce61d4897e200c1ee7cb7392594e1e8bd63f3448",
+      "bytes": 1165
+    },
+    "artifacts/rodinia/reproduction/profile.cu": {
+      "sha256": "dbcc8affaf395290770e494c309a33a744971410b58d1d46e571e362a761de19",
+      "bytes": 2760
+    },
+    "artifacts/rodinia/reproduction/build.py": {
+      "sha256": "cd755633e57e25ac539330b003c810f00f4ab9d12dad14e212dcf716222bdfc1",
+      "bytes": 931
+    },
+    "artifacts/rodinia/reproduction/prepare.py": {
+      "sha256": "add66a086ede2d69d5f4d467256ba488794e643db0224dffa755fbedd015b4b8",
+      "bytes": 5361
+    },
+    "artifacts/rodinia/reproduction/run-passthrough.py": {
+      "sha256": "059382031973cd3f293973a4a4b5e111f39f6b6bba821c0ff60602e5cbefb7ad",
+      "bytes": 1526
+    },
+    "artifacts/rodinia/reproduction/sensitivity.py": {
+      "sha256": "b62ccfd2ba759ad99e6938769b34f11a265c767f58eb3cd1bca227b304f12c92",
+      "bytes": 1026
+    },
+    "artifacts/rodinia/reproduction/start-stack.py": {
+      "sha256": "b15702c2d5191a858d7fb818a35c28c43f944719845712b557748d4ce34eb5ce",
+      "bytes": 5110
+    },
+    "artifacts/rodinia/reproduction/run-vmweave.py": {
+      "sha256": "d739d80e209d208746b4f8122f923205c4f8b1979f3fff5ab5c789d7bdf87361",
+      "bytes": 556
+    },
+    "artifacts/rodinia/reproduction/campaign.py": {
+      "sha256": "abb0fa8dbe1ff4f26fb46d2a2752bac554cc45d16b6eb7caed75fc2bfec81e68",
+      "bytes": 1911
+    },
+    "artifacts/rodinia/reproduction/rodinia_campaign.py": {
+      "sha256": "b6b86f23c0364aa56018f016a6f0f1bec3ded41522dbf80e3774138c3bc8c63c",
+      "bytes": 11056
+    },
+    "artifacts/rodinia/src/experiment.h": {
+      "sha256": "de8dc49492bb3ee6ad62d293f5d8b80745c3be3f151f033e184e416dff672977",
+      "bytes": 813
+    },
+    "artifacts/rodinia/reproduction/preparation-history/prepare-source.py": {
+      "sha256": "16e867651f98c82c29df6602941cd9bf761a0bf3440701d3c402411874cd2c2b",
+      "bytes": 3954
+    },
+    "artifacts/rodinia/reproduction/preparation-history/qualify-native.py": {
+      "sha256": "c8886161d7cc193abbe0c5b3b8e22b353389ba07ec3b1930faf95c22c3139116",
+      "bytes": 1299
+    },
+    "artifacts/rodinia/reproduction/preparation-history/build.sh": {
+      "sha256": "e64639b903f09a02edeeb073ed487b0f9c11e6689fae216576a0c15468373ae8",
+      "bytes": 530
+    },
+    "artifacts/rodinia/reproduction/preparation-history/fix-gate.py": {
+      "sha256": "c0ad67899544b05ab1eb8b6f1c625b618a8ad9d74f19d7437cd069ee30ca2861",
+      "bytes": 1050
+    },
+    "artifacts/rodinia/src/nw/needle.h": {
+      "sha256": "38ffaf31b59432e204dff8b22e10ada572c18eae27abfd0a82ea3f08b178b180",
+      "bytes": 239
+    },
+    "artifacts/rodinia/src/nw/needle_kernel.cu": {
+      "sha256": "5d1e9448b2ce90b7f0acbbde1289a95108e3480ea6772fba768a985a01914f0c",
+      "bytes": 4409
+    },
+    "artifacts/rodinia/src/nw/needle.cu": {
+      "sha256": "119bbf146d6075021c7220b5504c1566d97e6af3d4971c7ec5c8c47b9b349f31",
+      "bytes": 8479
+    },
+    "artifacts/rodinia/src/nw/README": {
+      "sha256": "1b836dd825ab59eb6c5355bed0c11a10d7858ca183c7a6b2af8cd40047bf630d",
+      "bytes": 486
+    },
+    "artifacts/rodinia/src/nw/run": {
+      "sha256": "6dc271b38f8453cb83bf4c301635e184bf8ad12e55dae7c268e1add6a30b6d34",
+      "bytes": 17
+    },
+    "artifacts/rodinia/src/srad/README": {
+      "sha256": "fd1c2f4f3cef06172f3b289ff3e96298490cfeb2df42162c5ee84f607e848db8",
+      "bytes": 223
+    },
+    "artifacts/rodinia/src/lud/README": {
+      "sha256": "24cef822547c0c7efa3c6695f188784838ef2bbfbd2f017e7e6616b941c78c14",
+      "bytes": 362
+    },
+    "artifacts/rodinia/src/lud/run": {
+      "sha256": "ad2193fa4757529fdc474e9e481162b6410f952f17bd5d66ba3552e0b8edb408",
+      "bytes": 67
+    },
+    "artifacts/rodinia/src/streamcluster/streamcluster_cuda.cu": {
+      "sha256": "3c501b0f82a838f9238112147a966b6406e16db6452e2144c76d5dc83d6b886f",
+      "bytes": 10910
+    },
+    "artifacts/rodinia/src/streamcluster/streamcluster_original.cpp": {
+      "sha256": "c866e17a85074018edafab94025e5a453d4c1ebe19fc9b3449c95bd3709d8298",
+      "bytes": 34481
+    },
+    "artifacts/rodinia/src/streamcluster/streamcluster_header.cu": {
+      "sha256": "e46d0ac3cce50dd63266c649101ad09d9e02fc148befa703e3928bbdd37600ee",
+      "bytes": 3841
+    },
+    "artifacts/rodinia/src/streamcluster/streamcluster_cuda_cpu.cpp": {
+      "sha256": "43156985e20558bcdad6bf10f24d174e525d6cdb5fef5380afda6493d96512c7",
+      "bytes": 25047
+    },
+    "artifacts/rodinia/src/streamcluster/run": {
+      "sha256": "2d14bba219a40bb21c883222be02d0548d56c2c81a10bb28d869276df6469dae",
+      "bytes": 53
+    },
+    "artifacts/rodinia/src/srad/srad_v1/extract_kernel.cu": {
+      "sha256": "94dc1329742b5b192001e83ef261e1f5ec811d05c3d1c5360d406c327800c23a",
+      "bytes": 642
+    },
+    "artifacts/rodinia/src/srad/srad_v1/srad_kernel.cu": {
+      "sha256": "5739dfdc4cfcbed2bbf702757b01eebb2bc50b96d741d33a766344703c53897d",
+      "bytes": 3106
+    },
+    "artifacts/rodinia/src/srad/srad_v1/resize.c": {
+      "sha256": "df16a4f64835018caf1d015efbd9124db7f83574a8333ed85c40255845d399bc",
+      "bytes": 1981
+    },
+    "artifacts/rodinia/src/srad/srad_v1/graphics.c": {
+      "sha256": "6215d9c90d34d25eb7ec4de1987f7651ca19d6131f8aafbb43e82b9104aaf934",
+      "bytes": 5286
+    },
+    "artifacts/rodinia/src/srad/srad_v1/main.cu": {
+      "sha256": "7b9dd42ed57d554b34ce281eb1db5fddfec63ff9679c2c6e0f029d8d69f8c3e2",
+      "bytes": 17265
+    },
+    "artifacts/rodinia/src/srad/srad_v1/srad2_kernel.cu": {
+      "sha256": "2dfb3660fc1eed707ec0fcafdb21a7711479d61f78a28c33f05a5571d4d9db2a",
+      "bytes": 1722
+    },
+    "artifacts/rodinia/src/srad/srad_v1/define.c": {
+      "sha256": "0ee5faefa693c924fe65b36d595528c6afb280d54744952ef978a5cab1bb7b6b",
+      "bytes": 489
+    },
+    "artifacts/rodinia/src/srad/srad_v1/device.c": {
+      "sha256": "2ce481400c22f1bbec0d13cea1fb8269c7aff5050deed72315c037bb9d782fbd",
+      "bytes": 2126
+    },
+    "artifacts/rodinia/src/srad/srad_v1/prepare_kernel.cu": {
+      "sha256": "861337a2101ad23a8df6207d9d0d763d6f4bb0d0062c1342c8a9cf5a1cebad13",
+      "bytes": 717
+    },
+    "artifacts/rodinia/src/srad/srad_v1/include.h": {
+      "sha256": "36d832953d9ed73e00c7a8d11b1add9436b6673a4b5731d99fa0abef4ce9dd1d",
+      "bytes": 340
+    },
+    "artifacts/rodinia/src/srad/srad_v1/README": {
+      "sha256": "78298162e3fa1fedb9a4e66f22be02b5e688a2a7b14373b07fd8ad189c8d42a6",
+      "bytes": 4364
+    },
+    "artifacts/rodinia/src/srad/srad_v1/compress_kernel.cu": {
+      "sha256": "6343624f054900b23bbfcb31085b6bb3801c2706a1af1107ce845aecc362f4d9",
+      "bytes": 648
+    },
+    "artifacts/rodinia/src/srad/srad_v1/reduce_kernel.cu": {
+      "sha256": "48dc76746fc5f83b030e88df3848cdb57059101a081d2d7deef43c9fff6c0634",
+      "bytes": 3765
+    },
+    "artifacts/rodinia/src/srad/srad_v1/timer.c": {
+      "sha256": "42c93cffa36dab6969bc3eb22721c475d69f3f199fab6a0221fe1d4f332b03a8",
+      "bytes": 210
+    },
+    "artifacts/rodinia/src/srad/srad_v1/run": {
+      "sha256": "894f21a6decf8ea7ddedeef38b9640f556c9c706231842871d4f166ac8545578",
+      "bytes": 23
+    },
+    "artifacts/rodinia/src/srad/srad_v2/srad_kernel.cu": {
+      "sha256": "669f5f29105778acb8dd0d9c95c624e8364e5d884d2e457ce18915784e655228",
+      "bytes": 6447
+    },
+    "artifacts/rodinia/src/srad/srad_v2/srad.cu": {
+      "sha256": "0bab32a6bce86bc0774181d5087dd58e08457df5bcb292d20c81bfa582ad55a3",
+      "bytes": 7858
+    },
+    "artifacts/rodinia/src/srad/srad_v2/README": {
+      "sha256": "1c80b196817821e3ee898a984342590e94da2f40922a9f4b0699e2f09791d4c6",
+      "bytes": 687
+    },
+    "artifacts/rodinia/src/srad/srad_v2/run": {
+      "sha256": "4ec79bdaa425e1a90a0894de8251cee5b435cbe33ba90ce8b8cdf14263875376",
+      "bytes": 34
+    },
+    "artifacts/rodinia/src/srad/srad_v2/srad.h": {
+      "sha256": "809653a83d45dbf0f297d8ea288e0446828fb337d36d361edd935838a7995ac9",
+      "bytes": 322
+    },
+    "artifacts/rodinia/src/lud/common/common.c": {
+      "sha256": "0c13f853362f162b72c46034899bdfbd446f62e73361ab20d99b2f4060b884e2",
+      "bytes": 5003
+    },
+    "artifacts/rodinia/src/lud/common/common.h": {
+      "sha256": "0526fd93029daaa35710172fed29c97552f518bf77d2122870f3a763c0adf0eb",
+      "bytes": 1071
+    },
+    "artifacts/rodinia/src/lud/base/lud.c": {
+      "sha256": "86f564510e0b1372b86b75b60106e013a9c446876dbd3893075ac9b6a8561c08",
+      "bytes": 2986
+    },
+    "artifacts/rodinia/src/lud/base/lud_base.c": {
+      "sha256": "e0db2423f27a505e1102ec84f724d63b22d8910263d659c16d5ce3b2be52c96e",
+      "bytes": 458
+    },
+    "artifacts/rodinia/src/lud/cuda/lud_kernel.cu": {
+      "sha256": "fe3d0a5f06c82947f54cbf6fd9a75342b61263808a1587ead929fc3f8763fdc0",
+      "bytes": 5699
+    },
+    "artifacts/rodinia/src/lud/cuda/lud.cu": {
+      "sha256": "697edcf78bcd36f807dfedcb644e91b7d1fa937763e757771b5fbb3949ec3193",
+      "bytes": 4679
+    },
+    "artifacts/rodinia/src/lud/cuda/README": {
+      "sha256": "f5b3aad2f87f8f0830f8134a24414c83946ebd00c7a941e2f8b827c94ff4dfd2",
+      "bytes": 350
+    },
+    "artifacts/rodinia/src/lud/tools/README": {
+      "sha256": "ff67bbacff9035fa87f4998824f228f149fa5c1c6f07a6449e132c50fa9884e5",
+      "bytes": 352
+    },
+    "artifacts/rodinia/src/lud/tools/gen_input.c": {
+      "sha256": "8d7e9d80282d1b800ad120f113ae281cd934e759adfa31fac64ef0029b1694b7",
+      "bytes": 3139
+    },
+    "scripts/verify_delivery.py": {
+      "sha256": "364a4999bb336b8976d9fede426d5b01fd9e7925d75bf90f4ce200e39c21fa22",
+      "bytes": 4046
+    }
+  },
+  "weights": {
+    "vgg11-8a719046.pth": {
+      "sha256": "8a7190461cb581dbcbd2c3b58f43cf12a0bca3ccf92898f867e4a9e9b898c464",
+      "bytes": 531460341,
+      "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+      "included_in_bundle": false
+    },
+    "densenet121-a639ec97.pth": {
+      "sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+      "bytes": 32342954,
+      "url": "https://download.pytorch.org/models/densenet121-a639ec97.pth",
+      "included_in_bundle": false
+    },
+    "resnet18-f37072fd.pth": {
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "bytes": 46830571,
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "included_in_bundle": false
+    },
+    "efficientnet_b0_rwightman-7f5810bc.pth": {
+      "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "bytes": 21444401,
+      "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+      "included_in_bundle": false
+    }
+  },
+  "source_policy": "Frozen baseline worktree; runtime/operator identical to release source d98e210efde8922364808a47fb2730a9524fd18b. Harness changes external to source.",
+  "runtime_release_is_repository_release_record": true,
+  "actual_runtime_evidence": "environment.json and raw/*generation*/worker-runtime.txt; old release deployment UIDs are not this campaign observations",
+  "library_files": {
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/build/cuda-libs/libcublas.so.12": {
+      "sha256": "031ce6c2cbfbb9468f040527cab5c599069ce5609e73e28f87503881063eac21",
+      "bytes": 116388640
+    },
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/build/cuda-libs/libcublasLt.so.12": {
+      "sha256": "10b5e6631cf8115c661eb895ed1533826308b58f7956466f53d236a40c9b622c",
+      "bytes": 751771728
+    },
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/build/cuda-libs/libcudart.so.12": {
+      "sha256": "c3a75b33af334a3486d197dbd1584a2985183ba4688d237a2be5f2f679329920",
+      "bytes": 728800
+    }
+  },
+  "torch": {
+    "version_file": "from typing import Optional\n\n__all__ = ['__version__', 'debug', 'cuda', 'git_version', 'hip', 'rocm', 'xpu']\n__version__ = '2.11.0+flyt.cu128'\ndebug = False\ncuda: Optional[str] = '12.8'\ngit_version = '70d99e998b4955e0049d13a98d77ae1b14db1f45'\nhip: Optional[str] = None\nrocm: Optional[str] = None\nxpu: Optional[str] = None\n",
+    "binary_files": {
+      "lib/libtorch_python.so": {
+        "sha256": "c875dfc8ec4f9b6eff5b24647eddf1128ff03eb53653f5d12ce220a15fe384bc",
+        "bytes": 29022592
+      },
+      "lib/libc10_cuda.so": {
+        "sha256": "2c9215316227367ea77f4bd89f6d85e2aab5f85f032a2bff5d16ad8e056c43f9",
+        "bytes": 598024
+      },
+      "lib/libtorch.so": {
+        "sha256": "7eee98db87749c76a932ccfba588220be92aa32d40cd89ae57c03f3760cba106",
+        "bytes": 14984
+      },
+      "lib/libtorch_cuda.so": {
+        "sha256": "137d16ff4c5f7e51cb226b7329997df6313d96c0c1b78144951f69728290cfef",
+        "bytes": 574904920
+      },
+      "lib/libtorch_global_deps.so": {
+        "sha256": "339c8d0cfcb7b0351af8e155401cacb4766a013fccbff4a6f77efed05704d953",
+        "bytes": 15152
+      },
+      "lib/libtorch_cuda_linalg.so": {
+        "sha256": "d34ade89227071a1d48accc97cc48eeaa1682ffc4be37045021448f294d5c520",
+        "bytes": 702320
+      },
+      "lib/libshm.so": {
+        "sha256": "d02aeddd27b4b66b7dd2c6a8d7376aad1b4f52d74930609731fd2ee708906ad0",
+        "bytes": 50112
+      },
+      "lib/libc10.so": {
+        "sha256": "9e29733b3a48745a0c8c9d98dbf2d24ada774ed558d4c6c4e83f0d3b891384f6",
+        "bytes": 1444920
+      },
+      "lib/libtorch_cpu.so": {
+        "sha256": "c8076cfdcf031ab5d8a2e68a640fdb0c1e32233687f96d1f53b43184f946fe2a",
+        "bytes": 241199848
+      },
+      "lib/libcaffe2_nvrtc.so": {
+        "sha256": "62772a8f587ad5ab496455e30799dbb0f2c919a01d808103825c8f203acf5912",
+        "bytes": 17264
+      }
+    },
+    "origin": "Observed local bundle-stage; repository experiments/thesis-isolation/config/E2-environment.md identifies original extracted development container. Original custom PyTorch build patch/wheel recipe not recovered; not claimed stock PyTorch."
+  },
+  "model_archive": {
+    "sha256": "aea48f3d4f55f54eecfac389182e37bc176c6d04b03e7aca8261d758811b05c4",
+    "bytes": 493415821,
+    "contains_weights": true,
+    "included_in_result_bundle": false,
+    "handler": "scripts/service_handler.py"
+  },
+  "selected_flyt_runtime": {
+    "libtirpc.so.3": {
+      "sha256": "74d4e5ca244b72de8d85f02fba6089b7537ae391b7c481bc5f357ab72cb376bb",
+      "bytes": 963136
+    },
+    "cricket-rpc-server-module-candidate": {
+      "sha256": "b1d2e95a587bb45029308501f8191348b5f57e6724a139925b2a1a9680bfcdf6",
+      "bytes": 400248
+    },
+    "nvidia-cuda-mps-server": {
+      "sha256": "6bc97a5d38cebe0b8b11ef06dc1d0f1bc83b5b01cdeb44b79977f499a5fb43aa",
+      "bytes": 18664
+    },
+    "flyt-node-manager": {
+      "sha256": "468716c24b627efc197555de76dd9fb3324dda62f8d3c5f16adb16325a6823a3",
+      "bytes": 3943112
+    },
+    "cricket-rpc-server-candidate": {
+      "sha256": "7e1fc6a21600a44ba2bddb864c1eef4aea2e345d20b2d75dbbc451d174fa2df1",
+      "bytes": 400248
+    },
+    "nvidia-cuda-mps-control": {
+      "sha256": "8ad9eee5af2351ec9471af862e53621147fef4356bacaee61186b9bb44326de0",
+      "bytes": 70784
+    },
+    "cricket-rpc-server": {
+      "sha256": "b1d2e95a587bb45029308501f8191348b5f57e6724a139925b2a1a9680bfcdf6",
+      "bytes": 400248
+    },
+    "flyt-client-manager": {
+      "sha256": "f7e8ca1117ac1f38d1b7167d1462d399041d850b5687b517e70cdbdf3eeb76a1",
+      "bytes": 2753240
+    },
+    "cricket-client.so": {
+      "sha256": "d8abc2e32819868dabe4af0c290c64626b9f4f721c109d1aa2d31f18912b597a",
+      "bytes": 1039616
+    },
+    "flyt-cluster-manager": {
+      "sha256": "9f51e05628c0a77e580985843fe70d9a63d901cbbcfec8e4c03882a77c979575",
+      "bytes": 12707736
+    }
+  },
+  "updated_utc": "2026-11-30T17:05:15.172642+00:00"
+}

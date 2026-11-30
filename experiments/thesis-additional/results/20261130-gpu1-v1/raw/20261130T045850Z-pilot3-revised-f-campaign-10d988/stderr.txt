@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/pilot_f_revised.py", line 17, in <module>
+    assert measure_service.measure('F-SHM',block,'pilot3',c)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/measure_service.py", line 30, in measure
+    if row.get('status')!=200:raise RuntimeError('Service warmup failure '+str(row))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Service warmup failure {'request_id': 0, 'scheduled_ns': 1468201430796638, 'start_ns': 1468201430799489, 'dispatch_lateness_ns': 2851, 'warmup': True, 'error': 'timed out', 'end_ns': 1468261520637011, 'latency_ns': 60089837522}

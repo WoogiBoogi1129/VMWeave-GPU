@@ -1,0 +1,27 @@
+[2026-11-30T03:47:16Z INFO  flyt_node_manager] Connected to resource manager
+[2026-11-30T03:47:16Z INFO  flyt_node_manager::resource_manager_handler] Got send gpu info command
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::resource_manager_handler] Got allocate virt server command
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::resource_manager_handler] Allocating virt server: gpu_id: 0, num_cores: 188, memory: 8589934592
+[2026-11-30T03:47:21Z DEBUG flyt_node_manager::virt_server_manager] create_virt_server: gpu_id: 0, gpu_memory: 8589934592, num_sm_cores: 188
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::virt_server_manager] Starting virt server with rpc_id: 1
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::virt_server_manager] Executing command: CUDA_MPS_ENABLE_PER_CTX_DEVICE_MULTIPROCESSOR_PARTITIONING="1" CUDA_VISIBLE_DEVICES="0" "/opt/flyt-test/cricket-rpc-server" "1" "0" "188" "8589934592" "0"
+COMPAT affinity requested_sm=188 query_status=0 effective_sm=188 memory_limit=8589934592
+prg 99 cricker 1 gpu 0 sm 188 mem 0 mode 0
+welcome to cricket!
+send_type -= 0
++03:47:21.848104 [1m[31mERROR[0m: accessing list out of bounds	in [4mlist.c:209[0m
++03:47:21.848123 [1m[31mERROR[0m: accessing list out of bounds	in [4mlist.c:209[0m
+[2026-11-30T03:47:21Z DEBUG flyt_node_manager::virt_server_manager] Received message from virt server: Some(200)
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::virt_server_manager] Virt server initialized with rpc_id: 1
+[2026-11-30T03:47:21Z INFO  flyt_node_manager::resource_manager_handler] Virt server created: 1
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 03:46 ?        00:00:00 sleep infinity
+_rpc         465       1  0 03:47 ?        00:00:00 rpcbind
+root         471       1  0 03:47 ?        00:00:00 [nvidia-cuda-mps] <defunct>
+root         472       1  0 03:47 ?        00:00:00 /opt/flyt-test/nvidia-cuda-mps-control -d
+root         475       1  0 03:47 ?        00:00:00 /opt/flyt-test/flyt-cluster-manager
+root         608       1  0 03:47 ?        00:00:00 /opt/flyt-test/flyt-node-manager
+root         611     472  0 03:47 ?        00:00:00 nvidia-cuda-mps-server
+root         619     608 16 03:47 ?        00:00:41 /opt/flyt-test/cricket-rpc-server 1 0 188 8589934592 0
+root         629       0  0 03:51 ?        00:00:00 sh -c cat /tmp/node.log; ps -ef
+root         631     629  0 03:51 ?        00:00:00 ps -ef

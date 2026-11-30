@@ -1,0 +1,712 @@
+WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+2026-11-30T03:56:17,440 [WARN ] main org.pytorch.serve.util.ConfigManager - Your torchserve instance can access any URL to load models. When deploying to production, make sure to limit the set of allowed_urls in config.properties
+2026-11-30T03:56:17,454 [INFO ] main org.pytorch.serve.servingsdk.impl.PluginsManager - Initializing plugins manager...
+2026-11-30T03:56:17,515 [INFO ] main org.pytorch.serve.metrics.configuration.MetricConfiguration - Successfully loaded metrics configuration from /usr/local/lib/python3.10/dist-packages/ts/configs/metrics.yaml
+2026-11-30T03:56:17,612 [INFO ] main org.pytorch.serve.ModelServer - 
+Torchserve version: 0.12.0
+TS Home: /usr/local/lib/python3.10/dist-packages
+Current directory: /campaign/raw/pilot-E2-b00-N
+Temp directory: /tmp
+Metrics config path: /usr/local/lib/python3.10/dist-packages/ts/configs/metrics.yaml
+Number of GPUs: 1
+Number of CPUs: 4
+Max heap size: 1024 M
+Python executable: /usr/bin/python3
+Config file: /campaign/raw/pilot-E2-b00-N/config.properties
+Inference address: http://127.0.0.1:18180
+Management address: http://127.0.0.1:18181
+Metrics address: http://127.0.0.1:18182
+Model Store: /campaign/build/model-store
+Initial Models: vgg11=vgg11.mar
+Log dir: /campaign/raw/pilot-E2-b00-N/logs
+Metrics dir: /campaign/raw/pilot-E2-b00-N/logs
+Netty threads: 0
+Netty client threads: 0
+Default workers per model: 1
+Blacklist Regex: N/A
+Maximum Response Size: 6553500
+Maximum Request Size: 6553500
+Limit Maximum Image Pixels: true
+Prefer direct buffer: false
+Allowed Urls: [file://.*|http(s)?://.*]
+Custom python dependency for model allowed: false
+Enable metrics API: true
+Metrics mode: LOG
+Disable system metrics: false
+Workflow Store: /campaign/build/model-store
+CPP log config: N/A
+Model config: N/A
+System metrics command: default
+Model API enabled: true
+2026-11-30T03:56:17,625 [INFO ] main org.pytorch.serve.servingsdk.impl.PluginsManager -  Loading snapshot serializer plugin...
+2026-11-30T03:56:17,646 [INFO ] main org.pytorch.serve.ModelServer - Loading initial models: vgg11.mar
+2026-11-30T03:56:25,708 [DEBUG] main org.pytorch.serve.wlm.ModelVersionedRefs - Adding new version 1.0 for model vgg11
+2026-11-30T03:56:25,709 [DEBUG] main org.pytorch.serve.wlm.ModelVersionedRefs - Setting default version to 1.0 for model vgg11
+2026-11-30T03:56:25,709 [INFO ] main org.pytorch.serve.wlm.ModelManager - Model vgg11 loaded.
+2026-11-30T03:56:25,709 [DEBUG] main org.pytorch.serve.wlm.ModelManager - updateModel: vgg11, count: 1
+2026-11-30T03:56:25,723 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerLifeCycle - Worker cmdline: [/usr/bin/python3, /usr/local/lib/python3.10/dist-packages/ts/model_service_worker.py, --sock-type, unix, --sock-name, /tmp/.ts.sock.9000, --metrics-config, /usr/local/lib/python3.10/dist-packages/ts/configs/metrics.yaml]
+2026-11-30T03:56:25,724 [INFO ] main org.pytorch.serve.ModelServer - Initialize Inference server with: EpollServerSocketChannel.
+2026-11-30T03:56:25,791 [INFO ] main org.pytorch.serve.ModelServer - Inference API bind to: http://127.0.0.1:18180
+2026-11-30T03:56:25,791 [INFO ] main org.pytorch.serve.ModelServer - Initialize Management server with: EpollServerSocketChannel.
+2026-11-30T03:56:25,792 [INFO ] main org.pytorch.serve.ModelServer - Management API bind to: http://127.0.0.1:18181
+2026-11-30T03:56:25,793 [INFO ] main org.pytorch.serve.ModelServer - Initialize Metrics server with: EpollServerSocketChannel.
+2026-11-30T03:56:25,793 [INFO ] main org.pytorch.serve.ModelServer - Metrics API bind to: http://127.0.0.1:18182
+Model server started.
+2026-11-30T03:56:26,050 [WARN ] pool-3-thread-1 org.pytorch.serve.metrics.MetricCollector - worker pid is not available yet.
+2026-11-30T03:56:26,135 [ERROR] Thread-1 org.pytorch.serve.metrics.MetricCollector - Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/ts/metrics/metric_collector.py", line 27, in <module>
+    system_metrics.collect_all(sys.modules['ts.metrics.system_metrics'], arguments.gpu)
+  File "/usr/local/lib/python3.10/dist-packages/ts/metrics/system_metrics.py", line 119, in collect_all
+    value(num_of_gpu)
+  File "/usr/local/lib/python3.10/dist-packages/ts/metrics/system_metrics.py", line 64, in gpu_utilization
+    import nvgpu
+ModuleNotFoundError: No module named 'nvgpu'
+
+2026-11-30T03:56:26,672 [INFO ] pool-2-thread-2 ACCESS_LOG - /127.0.0.1:45634 "GET /ping HTTP/1.1" 200 8
+2026-11-30T03:56:26,673 [INFO ] pool-2-thread-2 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010986
+2026-11-30T03:56:26,715 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010986
+2026-11-30T03:56:27,211 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - s_name_part0=/tmp/.ts.sock, s_name_part1=9000, pid=24
+2026-11-30T03:56:27,213 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Listening on port: /tmp/.ts.sock.9000
+2026-11-30T03:56:27,220 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Successfully loaded /usr/local/lib/python3.10/dist-packages/ts/configs/metrics.yaml.
+2026-11-30T03:56:27,220 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - [PID]24
+2026-11-30T03:56:27,221 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Torch worker started.
+2026-11-30T03:56:27,221 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Python runtime: 3.10.12
+2026-11-30T03:56:27,222 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - W-9000-vgg11_1.0 State change null -> WORKER_STARTED
+2026-11-30T03:56:27,225 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Connecting to: /tmp/.ts.sock.9000
+2026-11-30T03:56:27,232 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Connection accepted: /tmp/.ts.sock.9000.
+2026-11-30T03:56:27,234 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd LOAD repeats 1 to backend at: 1796010987234
+2026-11-30T03:56:27,237 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010987237
+2026-11-30T03:56:27,263 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - model_name: vgg11, batchSize: 1
+2026-11-30T03:56:30,322 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 3085
+2026-11-30T03:56:30,324 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - W-9000-vgg11_1.0 State change WORKER_STARTED -> WORKER_MODEL_LOADED
+2026-11-30T03:56:30,324 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerLoadTime.Milliseconds:4606.0|#WorkerName:W-9000-vgg11_1.0,Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,325 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:6.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,326 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010990326
+2026-11-30T03:56:30,327 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010990327
+2026-11-30T03:56:30,331 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010990
+2026-11-30T03:56:30,781 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:449.75|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010990,227cdcec-2424-43f7-8a82-66c6bda7ac80, pattern=[METRICS]
+2026-11-30T03:56:30,784 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 227cdcec-2424-43f7-8a82-66c6bda7ac80
+2026-11-30T03:56:30,784 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:449.75|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:227cdcec-2424-43f7-8a82-66c6bda7ac80,timestamp:1796010990
+2026-11-30T03:56:30,785 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:45638 "POST /predictions/vgg11 HTTP/1.1" 200 4074
+2026-11-30T03:56:30,786 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,786 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:4068839.729|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,786 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:3609736.757|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,786 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 3609736757, Backend time ns: 460476294
+2026-11-30T03:56:30,786 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:3609.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,786 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 457
+2026-11-30T03:56:30,787 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:4.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,820 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,821 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010990821
+2026-11-30T03:56:30,822 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010990822
+2026-11-30T03:56:30,826 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010990
+2026-11-30T03:56:30,830 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.69|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010990,c0b3645a-096e-41bf-a1ac-5eedc2078499, pattern=[METRICS]
+2026-11-30T03:56:30,831 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.69|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:c0b3645a-096e-41bf-a1ac-5eedc2078499,timestamp:1796010990
+2026-11-30T03:56:30,832 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId c0b3645a-096e-41bf-a1ac-5eedc2078499
+2026-11-30T03:56:30,833 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52748 "POST /predictions/vgg11 HTTP/1.1" 200 13
+2026-11-30T03:56:30,833 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,834 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:11233.492|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,834 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:188.314|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,834 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 188314, Backend time ns: 13096085
+2026-11-30T03:56:30,835 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,835 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 10
+2026-11-30T03:56:30,835 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:4.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,874 [INFO ] epollEventLoopGroup-3-4 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,875 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010990875
+2026-11-30T03:56:30,875 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010990875
+2026-11-30T03:56:30,881 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010990
+2026-11-30T03:56:30,884 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.27|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010990,a12c02c6-0db4-430a-a610-afdb0a47930d, pattern=[METRICS]
+2026-11-30T03:56:30,885 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.27|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:a12c02c6-0db4-430a-a610-afdb0a47930d,timestamp:1796010990
+2026-11-30T03:56:30,886 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId a12c02c6-0db4-430a-a610-afdb0a47930d
+2026-11-30T03:56:30,887 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52758 "POST /predictions/vgg11 HTTP/1.1" 200 14
+2026-11-30T03:56:30,887 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,887 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:12115.976|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,888 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:216.691|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,888 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 216691, Backend time ns: 12867119
+2026-11-30T03:56:30,888 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,888 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 11
+2026-11-30T03:56:30,888 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,921 [INFO ] epollEventLoopGroup-3-5 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,922 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010990922
+2026-11-30T03:56:30,922 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010990922
+2026-11-30T03:56:30,927 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010990
+2026-11-30T03:56:30,931 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.22|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010990,71604c55-d74f-4fc4-840e-0a3582b53b3b, pattern=[METRICS]
+2026-11-30T03:56:30,931 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.22|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:71604c55-d74f-4fc4-840e-0a3582b53b3b,timestamp:1796010990
+2026-11-30T03:56:30,933 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 71604c55-d74f-4fc4-840e-0a3582b53b3b
+2026-11-30T03:56:30,933 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52762 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:30,934 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,934 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:11488.925|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,935 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:294.928|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,935 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 294928, Backend time ns: 13086455
+2026-11-30T03:56:30,935 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,935 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 9
+2026-11-30T03:56:30,936 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:5.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,961 [INFO ] epollEventLoopGroup-3-6 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,962 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010990962
+2026-11-30T03:56:30,963 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010990963
+2026-11-30T03:56:30,966 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010990
+2026-11-30T03:56:30,969 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.08|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010990,f9d9d104-1c11-4b68-9a73-27c39cbb1da4, pattern=[METRICS]
+2026-11-30T03:56:30,970 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.08|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:f9d9d104-1c11-4b68-9a73-27c39cbb1da4,timestamp:1796010990
+2026-11-30T03:56:30,971 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId f9d9d104-1c11-4b68-9a73-27c39cbb1da4
+2026-11-30T03:56:30,972 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52764 "POST /predictions/vgg11 HTTP/1.1" 200 11
+2026-11-30T03:56:30,972 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,973 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:9589.842|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,973 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:264.302|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,973 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 264302, Backend time ns: 11109232
+2026-11-30T03:56:30,974 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:30,974 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 8
+2026-11-30T03:56:30,974 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:4.0|#Level:Host|#hostname:gpu-4,timestamp:1796010990
+2026-11-30T03:56:31,002 [INFO ] epollEventLoopGroup-3-7 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,003 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991003
+2026-11-30T03:56:31,004 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991004
+2026-11-30T03:56:31,006 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,009 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.22|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,0f0f5cde-123e-4dcd-b0fe-7ccb0a4964df, pattern=[METRICS]
+2026-11-30T03:56:31,010 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.22|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:0f0f5cde-123e-4dcd-b0fe-7ccb0a4964df,timestamp:1796010991
+2026-11-30T03:56:31,011 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 0f0f5cde-123e-4dcd-b0fe-7ccb0a4964df
+2026-11-30T03:56:31,015 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52770 "POST /predictions/vgg11 HTTP/1.1" 200 13
+2026-11-30T03:56:31,016 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,017 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:8356.892|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,017 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:136.779|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,017 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 136779, Backend time ns: 14224731
+2026-11-30T03:56:31,018 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,018 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 7
+2026-11-30T03:56:31,018 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:8.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,030 [INFO ] epollEventLoopGroup-3-8 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,031 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991031
+2026-11-30T03:56:31,032 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991032
+2026-11-30T03:56:31,034 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,038 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.67|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,abc046b5-15c5-4af3-a75c-6a6a8e0a459c, pattern=[METRICS]
+2026-11-30T03:56:31,038 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.67|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:abc046b5-15c5-4af3-a75c-6a6a8e0a459c,timestamp:1796010991
+2026-11-30T03:56:31,040 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId abc046b5-15c5-4af3-a75c-6a6a8e0a459c
+2026-11-30T03:56:31,040 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52786 "POST /predictions/vgg11 HTTP/1.1" 200 12
+2026-11-30T03:56:31,041 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,041 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:9344.108|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,042 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:155.294|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,042 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 155294, Backend time ns: 10813711
+2026-11-30T03:56:31,042 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,042 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 8
+2026-11-30T03:56:31,043 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,055 [INFO ] epollEventLoopGroup-3-1 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,056 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991056
+2026-11-30T03:56:31,056 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991056
+2026-11-30T03:56:31,064 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,068 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.71|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,ddbd5206-a883-416b-a360-00d9e463d47c, pattern=[METRICS]
+2026-11-30T03:56:31,068 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.71|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:ddbd5206-a883-416b-a360-00d9e463d47c,timestamp:1796010991
+2026-11-30T03:56:31,070 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId ddbd5206-a883-416b-a360-00d9e463d47c
+2026-11-30T03:56:31,071 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52792 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:31,071 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,072 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:15286.027|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,072 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:272.836|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,073 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 272836, Backend time ns: 16748423
+2026-11-30T03:56:31,073 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,073 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:31,073 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:4.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,082 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,083 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991083
+2026-11-30T03:56:31,083 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991083
+2026-11-30T03:56:31,090 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,093 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.22|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,c3ca0b4e-6a6e-47f5-aed1-ec5a2eb832a6, pattern=[METRICS]
+2026-11-30T03:56:31,094 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.22|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:c3ca0b4e-6a6e-47f5-aed1-ec5a2eb832a6,timestamp:1796010991
+2026-11-30T03:56:31,095 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId c3ca0b4e-6a6e-47f5-aed1-ec5a2eb832a6
+2026-11-30T03:56:31,096 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52802 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:31,096 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,096 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:12962.683|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,099 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:157.434|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,099 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 157434, Backend time ns: 16431869
+2026-11-30T03:56:31,099 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,099 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:31,100 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:5.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,105 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,105 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991105
+2026-11-30T03:56:31,105 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991105
+2026-11-30T03:56:31,108 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,111 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:2.95|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,a984318c-4508-4eb3-b7fc-e9ca9b4370f4, pattern=[METRICS]
+2026-11-30T03:56:31,112 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:2.95|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:a984318c-4508-4eb3-b7fc-e9ca9b4370f4,timestamp:1796010991
+2026-11-30T03:56:31,112 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId a984318c-4508-4eb3-b7fc-e9ca9b4370f4
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52816 "POST /predictions/vgg11 HTTP/1.1" 200 9
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:7302.554|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:79.912|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,113 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 79912, Backend time ns: 7840530
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 6
+2026-11-30T03:56:31,113 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,130 [INFO ] epollEventLoopGroup-3-4 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,131 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010991131
+2026-11-30T03:56:31,131 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010991131
+2026-11-30T03:56:31,134 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010991
+2026-11-30T03:56:31,138 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:3.47|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010991,f2a918b9-098d-4e97-9ab1-39edc1f35934, pattern=[METRICS]
+2026-11-30T03:56:31,139 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:3.47|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:f2a918b9-098d-4e97-9ab1-39edc1f35934,timestamp:1796010991
+2026-11-30T03:56:31,140 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId f2a918b9-098d-4e97-9ab1-39edc1f35934
+2026-11-30T03:56:31,141 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52828 "POST /predictions/vgg11 HTTP/1.1" 200 13
+2026-11-30T03:56:31,141 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,142 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:10203.761|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,142 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:155.6|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,142 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 155600, Backend time ns: 11681443
+2026-11-30T03:56:31,143 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:31,143 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 9
+2026-11-30T03:56:31,143 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796010991
+2026-11-30T03:56:33,130 [INFO ] epollEventLoopGroup-3-5 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:33,131 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010993131
+2026-11-30T03:56:33,132 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010993131
+2026-11-30T03:56:33,135 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010993
+2026-11-30T03:56:33,141 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.76|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010993,d6dc8a01-aaad-4f49-84de-f99b047052e7, pattern=[METRICS]
+2026-11-30T03:56:33,142 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.76|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:d6dc8a01-aaad-4f49-84de-f99b047052e7,timestamp:1796010993
+2026-11-30T03:56:33,144 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId d6dc8a01-aaad-4f49-84de-f99b047052e7
+2026-11-30T03:56:33,145 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52844 "POST /predictions/vgg11 HTTP/1.1" 200 19
+2026-11-30T03:56:33,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:33,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13737.893|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:33,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:346.149|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:33,146 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 346149, Backend time ns: 14913841
+2026-11-30T03:56:33,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:33,146 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:33,147 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796010993
+2026-11-30T03:56:35,140 [INFO ] epollEventLoopGroup-3-6 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:35,140 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010995140
+2026-11-30T03:56:35,141 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010995141
+2026-11-30T03:56:35,145 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010995
+2026-11-30T03:56:35,152 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.37|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010995,d076c51f-e687-443c-a50e-25734d9e6e73, pattern=[METRICS]
+2026-11-30T03:56:35,152 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.37|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:d076c51f-e687-443c-a50e-25734d9e6e73,timestamp:1796010995
+2026-11-30T03:56:35,155 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId d076c51f-e687-443c-a50e-25734d9e6e73
+2026-11-30T03:56:35,156 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52860 "POST /predictions/vgg11 HTTP/1.1" 200 30
+2026-11-30T03:56:35,156 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:35,157 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:15516.389|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:35,157 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:321.11|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:35,157 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 321110, Backend time ns: 16664735
+2026-11-30T03:56:35,157 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:35,157 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 14
+2026-11-30T03:56:35,158 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796010995
+2026-11-30T03:56:37,128 [INFO ] epollEventLoopGroup-3-7 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:37,128 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010997128
+2026-11-30T03:56:37,129 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010997129
+2026-11-30T03:56:37,133 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010997
+2026-11-30T03:56:37,140 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.48|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010997,909bae48-b007-4d2f-92b1-20de260ddc7c, pattern=[METRICS]
+2026-11-30T03:56:37,141 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.48|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:909bae48-b007-4d2f-92b1-20de260ddc7c,timestamp:1796010997
+2026-11-30T03:56:37,144 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 909bae48-b007-4d2f-92b1-20de260ddc7c
+2026-11-30T03:56:37,144 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52862 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:37,144 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:37,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:16115.773|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:37,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:211.026|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:37,145 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 211026, Backend time ns: 17170935
+2026-11-30T03:56:37,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:37,146 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 15
+2026-11-30T03:56:37,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796010997
+2026-11-30T03:56:39,127 [INFO ] epollEventLoopGroup-3-8 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:39,128 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796010999128
+2026-11-30T03:56:39,128 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796010999128
+2026-11-30T03:56:39,132 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796010999
+2026-11-30T03:56:39,139 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.93|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796010999,db7d502d-b8f1-4f25-8293-5d3b23db974c, pattern=[METRICS]
+2026-11-30T03:56:39,140 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.93|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:db7d502d-b8f1-4f25-8293-5d3b23db974c,timestamp:1796010999
+2026-11-30T03:56:39,143 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId db7d502d-b8f1-4f25-8293-5d3b23db974c
+2026-11-30T03:56:39,143 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:52866 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:39,143 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:39,144 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:15389.033|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:39,144 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:305.533|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:39,144 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 305533, Backend time ns: 16557459
+2026-11-30T03:56:39,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:39,145 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 15
+2026-11-30T03:56:39,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796010999
+2026-11-30T03:56:41,129 [INFO ] epollEventLoopGroup-3-1 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:41,130 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011001130
+2026-11-30T03:56:41,130 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011001130
+2026-11-30T03:56:41,133 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011001
+2026-11-30T03:56:41,140 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.54|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011001,89dd1b30-bf1e-4c3d-987b-8973a97c131a, pattern=[METRICS]
+2026-11-30T03:56:41,141 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.54|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:89dd1b30-bf1e-4c3d-987b-8973a97c131a,timestamp:1796011001
+2026-11-30T03:56:41,144 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 89dd1b30-bf1e-4c3d-987b-8973a97c131a
+2026-11-30T03:56:41,145 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59140 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:41,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:41,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:15250.73|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:41,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:332.679|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:41,146 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 332679, Backend time ns: 16242738
+2026-11-30T03:56:41,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:41,146 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 14
+2026-11-30T03:56:41,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011001
+2026-11-30T03:56:43,129 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:43,130 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011003130
+2026-11-30T03:56:43,131 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011003131
+2026-11-30T03:56:43,134 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011003
+2026-11-30T03:56:43,140 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.16|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011003,16f9205b-d9eb-4566-9097-12d5a5b9741f, pattern=[METRICS]
+2026-11-30T03:56:43,141 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.16|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:16f9205b-d9eb-4566-9097-12d5a5b9741f,timestamp:1796011003
+2026-11-30T03:56:43,144 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 16f9205b-d9eb-4566-9097-12d5a5b9741f
+2026-11-30T03:56:43,144 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59146 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:43,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:43,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14428.079|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:43,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:345.368|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:43,145 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 345368, Backend time ns: 15317308
+2026-11-30T03:56:43,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:43,146 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:43,146 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011003
+2026-11-30T03:56:45,129 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,129 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011005129
+2026-11-30T03:56:45,130 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011005130
+2026-11-30T03:56:45,133 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011005
+2026-11-30T03:56:45,140 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.13|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011005,36a7031d-c9a3-4068-aae8-93c86e00b219, pattern=[METRICS]
+2026-11-30T03:56:45,140 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.13|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:36a7031d-c9a3-4068-aae8-93c86e00b219,timestamp:1796011005
+2026-11-30T03:56:45,143 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 36a7031d-c9a3-4068-aae8-93c86e00b219
+2026-11-30T03:56:45,144 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59156 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:45,144 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14746.895|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:340.948|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,145 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 340948, Backend time ns: 15675646
+2026-11-30T03:56:45,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,145 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:45,145 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,172 [INFO ] epollEventLoopGroup-3-4 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,173 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011005173
+2026-11-30T03:56:45,173 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011005173
+2026-11-30T03:56:45,176 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011005
+2026-11-30T03:56:45,182 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.38|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011005,fd17eb58-9e48-4cb5-bd3a-e9cc1b579f58, pattern=[METRICS]
+2026-11-30T03:56:45,182 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.38|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:fd17eb58-9e48-4cb5-bd3a-e9cc1b579f58,timestamp:1796011005
+2026-11-30T03:56:45,185 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId fd17eb58-9e48-4cb5-bd3a-e9cc1b579f58
+2026-11-30T03:56:45,186 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59158 "POST /predictions/vgg11 HTTP/1.1" 200 14
+2026-11-30T03:56:45,186 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,186 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:12687.684|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,186 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:178.594|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,187 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 178594, Backend time ns: 13564159
+2026-11-30T03:56:45,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:45,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,674 [INFO ] epollEventLoopGroup-3-5 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011005674
+2026-11-30T03:56:45,674 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011005674
+2026-11-30T03:56:45,677 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011005
+2026-11-30T03:56:45,683 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.16|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011005,d9cbef92-b7be-4a63-af34-dfe103cdfb92, pattern=[METRICS]
+2026-11-30T03:56:45,683 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.16|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:d9cbef92-b7be-4a63-af34-dfe103cdfb92,timestamp:1796011005
+2026-11-30T03:56:45,686 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId d9cbef92-b7be-4a63-af34-dfe103cdfb92
+2026-11-30T03:56:45,687 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59174 "POST /predictions/vgg11 HTTP/1.1" 200 15
+2026-11-30T03:56:45,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:12549.773|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:289.027|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,687 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 289027, Backend time ns: 13268007
+2026-11-30T03:56:45,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:45,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 11
+2026-11-30T03:56:45,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011005
+2026-11-30T03:56:46,173 [INFO ] epollEventLoopGroup-3-6 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,173 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011006173
+2026-11-30T03:56:46,173 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011006173
+2026-11-30T03:56:46,177 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011006
+2026-11-30T03:56:46,183 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.72|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011006,92023517-8437-4412-8a3f-efc2fdd5c25f, pattern=[METRICS]
+2026-11-30T03:56:46,183 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.72|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:92023517-8437-4412-8a3f-efc2fdd5c25f,timestamp:1796011006
+2026-11-30T03:56:46,186 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 92023517-8437-4412-8a3f-efc2fdd5c25f
+2026-11-30T03:56:46,187 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59182 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:46,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13793.655|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:284.678|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,188 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 284678, Backend time ns: 14718449
+2026-11-30T03:56:46,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:46,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,674 [INFO ] epollEventLoopGroup-3-7 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011006674
+2026-11-30T03:56:46,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011006675
+2026-11-30T03:56:46,678 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011006
+2026-11-30T03:56:46,684 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.57|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011006,b11cdbc2-1a86-4ae2-be31-45a9cf147e0f, pattern=[METRICS]
+2026-11-30T03:56:46,685 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.57|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:b11cdbc2-1a86-4ae2-be31-45a9cf147e0f,timestamp:1796011006
+2026-11-30T03:56:46,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId b11cdbc2-1a86-4ae2-be31-45a9cf147e0f
+2026-11-30T03:56:46,688 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59194 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:46,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14291.137|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:322.682|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,689 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 322682, Backend time ns: 15076805
+2026-11-30T03:56:46,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:46,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:46,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011006
+2026-11-30T03:56:47,175 [INFO ] epollEventLoopGroup-3-8 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,175 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011007175
+2026-11-30T03:56:47,176 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011007175
+2026-11-30T03:56:47,179 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011007
+2026-11-30T03:56:47,186 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.97|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011007,58f6a598-6233-423a-adc2-f2d4c2317604, pattern=[METRICS]
+2026-11-30T03:56:47,187 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.97|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:58f6a598-6233-423a-adc2-f2d4c2317604,timestamp:1796011007
+2026-11-30T03:56:47,190 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 58f6a598-6233-423a-adc2-f2d4c2317604
+2026-11-30T03:56:47,190 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59202 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:47,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,191 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14940.391|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,191 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:205.276|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,191 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 205276, Backend time ns: 15901528
+2026-11-30T03:56:47,191 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,191 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 14
+2026-11-30T03:56:47,191 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,674 [INFO ] epollEventLoopGroup-3-1 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,675 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011007674
+2026-11-30T03:56:47,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011007675
+2026-11-30T03:56:47,678 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011007
+2026-11-30T03:56:47,684 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.61|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011007,dbc92ce2-669f-4361-9020-a6da3787baff, pattern=[METRICS]
+2026-11-30T03:56:47,684 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.61|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:dbc92ce2-669f-4361-9020-a6da3787baff,timestamp:1796011007
+2026-11-30T03:56:47,687 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId dbc92ce2-669f-4361-9020-a6da3787baff
+2026-11-30T03:56:47,688 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59212 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:47,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13150.743|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:208.76|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,689 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 208760, Backend time ns: 14042577
+2026-11-30T03:56:47,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:47,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:47,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011007
+2026-11-30T03:56:48,174 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,175 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011008175
+2026-11-30T03:56:48,175 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011008175
+2026-11-30T03:56:48,179 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011008
+2026-11-30T03:56:48,185 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.67|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011008,192e8455-d735-43cc-9a3e-2afb88183f0d, pattern=[METRICS]
+2026-11-30T03:56:48,185 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.67|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:192e8455-d735-43cc-9a3e-2afb88183f0d,timestamp:1796011008
+2026-11-30T03:56:48,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 192e8455-d735-43cc-9a3e-2afb88183f0d
+2026-11-30T03:56:48,189 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59218 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:48,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14176.613|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:311.648|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,190 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 311648, Backend time ns: 14999692
+2026-11-30T03:56:48,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,190 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:48,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,674 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011008674
+2026-11-30T03:56:48,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011008675
+2026-11-30T03:56:48,677 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011008
+2026-11-30T03:56:48,684 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.75|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011008,659b931c-15d2-4665-b1f5-7e0a79b5d4c9, pattern=[METRICS]
+2026-11-30T03:56:48,684 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.75|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:659b931c-15d2-4665-b1f5-7e0a79b5d4c9,timestamp:1796011008
+2026-11-30T03:56:48,687 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 659b931c-15d2-4665-b1f5-7e0a79b5d4c9
+2026-11-30T03:56:48,688 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59230 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:48,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13134.767|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:191.009|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,688 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 191009, Backend time ns: 13923304
+2026-11-30T03:56:48,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:48,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:48,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011008
+2026-11-30T03:56:49,174 [INFO ] epollEventLoopGroup-3-4 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,174 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011009174
+2026-11-30T03:56:49,174 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011009174
+2026-11-30T03:56:49,178 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011009
+2026-11-30T03:56:49,183 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.5|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011009,080857ba-3785-440f-8321-a89f74ea3f96, pattern=[METRICS]
+2026-11-30T03:56:49,184 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.5|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:080857ba-3785-440f-8321-a89f74ea3f96,timestamp:1796011009
+2026-11-30T03:56:49,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 080857ba-3785-440f-8321-a89f74ea3f96
+2026-11-30T03:56:49,188 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:59244 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:49,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13491.094|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:189.19|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,188 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 189190, Backend time ns: 14381149
+2026-11-30T03:56:49,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,189 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:49,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,674 [INFO ] epollEventLoopGroup-3-5 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011009674
+2026-11-30T03:56:49,674 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011009674
+2026-11-30T03:56:49,677 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011009
+2026-11-30T03:56:49,683 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.64|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011009,98648b23-570f-448d-b859-7756fe9292e5, pattern=[METRICS]
+2026-11-30T03:56:49,684 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.64|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:98648b23-570f-448d-b859-7756fe9292e5,timestamp:1796011009
+2026-11-30T03:56:49,687 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 98648b23-570f-448d-b859-7756fe9292e5
+2026-11-30T03:56:49,687 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:43964 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13212.169|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:174.971|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,688 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 174971, Backend time ns: 14109094
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:49,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011009
+2026-11-30T03:56:50,173 [INFO ] epollEventLoopGroup-3-6 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,174 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011010173
+2026-11-30T03:56:50,174 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011010174
+2026-11-30T03:56:50,177 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011010
+2026-11-30T03:56:50,183 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.69|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011010,3950e263-87ce-4ac6-a198-47fa9cc68e2f, pattern=[METRICS]
+2026-11-30T03:56:50,183 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.69|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:3950e263-87ce-4ac6-a198-47fa9cc68e2f,timestamp:1796011010
+2026-11-30T03:56:50,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 3950e263-87ce-4ac6-a198-47fa9cc68e2f
+2026-11-30T03:56:50,187 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:43970 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:50,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13423.386|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:174.775|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,188 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 174775, Backend time ns: 14241108
+2026-11-30T03:56:50,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:50,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,674 [INFO ] epollEventLoopGroup-3-7 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011010674
+2026-11-30T03:56:50,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011010675
+2026-11-30T03:56:50,678 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011010
+2026-11-30T03:56:50,685 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.97|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011010,e68fb4ed-0e13-422d-b76c-55555c740cd0, pattern=[METRICS]
+2026-11-30T03:56:50,685 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.97|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:e68fb4ed-0e13-422d-b76c-55555c740cd0,timestamp:1796011010
+2026-11-30T03:56:50,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId e68fb4ed-0e13-422d-b76c-55555c740cd0
+2026-11-30T03:56:50,689 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:43982 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:50,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14438.667|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:308.733|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,690 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 308733, Backend time ns: 15233583
+2026-11-30T03:56:50,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:50,690 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:50,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011010
+2026-11-30T03:56:51,174 [INFO ] epollEventLoopGroup-3-8 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,175 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011011175
+2026-11-30T03:56:51,175 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011011175
+2026-11-30T03:56:51,179 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011011
+2026-11-30T03:56:51,185 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.95|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011011,626c1038-9226-4750-b1fd-f80c97b68a26, pattern=[METRICS]
+2026-11-30T03:56:51,185 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.95|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:626c1038-9226-4750-b1fd-f80c97b68a26,timestamp:1796011011
+2026-11-30T03:56:51,189 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 626c1038-9226-4750-b1fd-f80c97b68a26
+2026-11-30T03:56:51,189 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:43992 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:51,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14535.137|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:316.598|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,190 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 316598, Backend time ns: 15261535
+2026-11-30T03:56:51,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,190 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:51,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,675 [INFO ] epollEventLoopGroup-3-1 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,675 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011011675
+2026-11-30T03:56:51,676 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011011676
+2026-11-30T03:56:51,680 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011011
+2026-11-30T03:56:51,686 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.92|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011011,61cc0663-be02-4ce7-ab2b-5ad9f35cfbed, pattern=[METRICS]
+2026-11-30T03:56:51,686 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.92|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:61cc0663-be02-4ce7-ab2b-5ad9f35cfbed,timestamp:1796011011
+2026-11-30T03:56:51,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 61cc0663-be02-4ce7-ab2b-5ad9f35cfbed
+2026-11-30T03:56:51,690 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44000 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:51,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,691 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14652.303|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,691 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:193.036|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,691 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 193036, Backend time ns: 15847526
+2026-11-30T03:56:51,691 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:51,691 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:51,691 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011011
+2026-11-30T03:56:52,174 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,175 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011012175
+2026-11-30T03:56:52,175 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011012175
+2026-11-30T03:56:52,179 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011012
+2026-11-30T03:56:52,185 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.78|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011012,987088fc-fa02-4bfa-898c-97566255efbc, pattern=[METRICS]
+2026-11-30T03:56:52,185 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.78|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:987088fc-fa02-4bfa-898c-97566255efbc,timestamp:1796011012
+2026-11-30T03:56:52,189 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 987088fc-fa02-4bfa-898c-97566255efbc
+2026-11-30T03:56:52,189 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44010 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:52,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14316.534|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:317.689|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,190 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 317689, Backend time ns: 15038354
+2026-11-30T03:56:52,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,190 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:52,190 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,674 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011012674
+2026-11-30T03:56:52,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011012675
+2026-11-30T03:56:52,678 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011012
+2026-11-30T03:56:52,685 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.74|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011012,7fe0cef6-00a6-4ca8-94c0-7718f86f2a46, pattern=[METRICS]
+2026-11-30T03:56:52,685 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.74|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:7fe0cef6-00a6-4ca8-94c0-7718f86f2a46,timestamp:1796011012
+2026-11-30T03:56:52,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 7fe0cef6-00a6-4ca8-94c0-7718f86f2a46
+2026-11-30T03:56:52,689 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44016 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:52,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:14371.859|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:308.633|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,689 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 308633, Backend time ns: 15077617
+2026-11-30T03:56:52,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:52,690 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:52,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:3.0|#Level:Host|#hostname:gpu-4,timestamp:1796011012
+2026-11-30T03:56:53,174 [INFO ] epollEventLoopGroup-3-4 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,175 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011013175
+2026-11-30T03:56:53,175 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011013175
+2026-11-30T03:56:53,178 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011013
+2026-11-30T03:56:53,184 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.13|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011013,cf7aad36-320f-4907-90fc-9aa621d89993, pattern=[METRICS]
+2026-11-30T03:56:53,185 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.13|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:cf7aad36-320f-4907-90fc-9aa621d89993,timestamp:1796011013
+2026-11-30T03:56:53,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId cf7aad36-320f-4907-90fc-9aa621d89993
+2026-11-30T03:56:53,188 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44032 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13835.511|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:382.695|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,189 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 382695, Backend time ns: 14434595
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:53,189 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,672 [INFO ] epollEventLoopGroup-3-5 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,672 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011013672
+2026-11-30T03:56:53,673 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011013673
+2026-11-30T03:56:53,676 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011013
+2026-11-30T03:56:53,682 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.07|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011013,6b17e63f-479f-407f-b340-945b4e6b5c16, pattern=[METRICS]
+2026-11-30T03:56:53,683 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.07|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:6b17e63f-479f-407f-b340-945b4e6b5c16,timestamp:1796011013
+2026-11-30T03:56:53,686 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 6b17e63f-479f-407f-b340-945b4e6b5c16
+2026-11-30T03:56:53,686 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44046 "POST /predictions/vgg11 HTTP/1.1" 200 15
+2026-11-30T03:56:53,686 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13926.691|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:290.161|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,687 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 290161, Backend time ns: 14636334
+2026-11-30T03:56:53,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:53,687 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:53,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011013
+2026-11-30T03:56:54,174 [INFO ] epollEventLoopGroup-3-6 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,174 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011014174
+2026-11-30T03:56:54,175 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011014175
+2026-11-30T03:56:54,178 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011014
+2026-11-30T03:56:54,184 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.64|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011014,943712c6-53c7-4157-a3f9-18df61e82104, pattern=[METRICS]
+2026-11-30T03:56:54,184 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.64|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:943712c6-53c7-4157-a3f9-18df61e82104,timestamp:1796011014
+2026-11-30T03:56:54,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 943712c6-53c7-4157-a3f9-18df61e82104
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44048 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13391.008|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:336.457|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,188 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 336457, Backend time ns: 13924193
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:54,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,673 [INFO ] epollEventLoopGroup-3-7 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011014674
+2026-11-30T03:56:54,674 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011014674
+2026-11-30T03:56:54,679 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011014
+2026-11-30T03:56:54,685 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.98|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011014,edb4fbb7-7210-4a7e-8ac4-4981b5ea18f7, pattern=[METRICS]
+2026-11-30T03:56:54,686 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.98|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:edb4fbb7-7210-4a7e-8ac4-4981b5ea18f7,timestamp:1796011014
+2026-11-30T03:56:54,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId edb4fbb7-7210-4a7e-8ac4-4981b5ea18f7
+2026-11-30T03:56:54,689 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44064 "POST /predictions/vgg11 HTTP/1.1" 200 18
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:15357.395|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:335.156|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,690 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 335156, Backend time ns: 15989932
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 15
+2026-11-30T03:56:54,690 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011014
+2026-11-30T03:56:55,174 [INFO ] epollEventLoopGroup-3-8 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,174 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011015174
+2026-11-30T03:56:55,174 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011015174
+2026-11-30T03:56:55,178 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011015
+2026-11-30T03:56:55,184 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.5|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011015,770ca49c-9398-4c97-a0c4-3209fab8efcc, pattern=[METRICS]
+2026-11-30T03:56:55,184 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.5|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:770ca49c-9398-4c97-a0c4-3209fab8efcc,timestamp:1796011015
+2026-11-30T03:56:55,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 770ca49c-9398-4c97-a0c4-3209fab8efcc
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44072 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13600.288|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:351.456|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,188 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 351456, Backend time ns: 14126184
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:55,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,673 [INFO ] epollEventLoopGroup-3-1 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011015674
+2026-11-30T03:56:55,674 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011015674
+2026-11-30T03:56:55,677 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011015
+2026-11-30T03:56:55,683 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.87|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011015,bcc06cf1-c635-4b2b-9357-7e4427c07490, pattern=[METRICS]
+2026-11-30T03:56:55,684 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.87|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:bcc06cf1-c635-4b2b-9357-7e4427c07490,timestamp:1796011015
+2026-11-30T03:56:55,687 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId bcc06cf1-c635-4b2b-9357-7e4427c07490
+2026-11-30T03:56:55,687 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44076 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:55,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,687 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13272.095|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:177.726|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,688 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 177726, Backend time ns: 14001118
+2026-11-30T03:56:55,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:55,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:55,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011015
+2026-11-30T03:56:56,173 [INFO ] epollEventLoopGroup-3-2 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,174 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011016174
+2026-11-30T03:56:56,174 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011016174
+2026-11-30T03:56:56,177 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011016
+2026-11-30T03:56:56,183 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:5.65|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011016,4f7d7007-d3d1-4f3c-af9a-96a7b5df20ff, pattern=[METRICS]
+2026-11-30T03:56:56,184 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:5.65|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:4f7d7007-d3d1-4f3c-af9a-96a7b5df20ff,timestamp:1796011016
+2026-11-30T03:56:56,186 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId 4f7d7007-d3d1-4f3c-af9a-96a7b5df20ff
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44084 "POST /predictions/vgg11 HTTP/1.1" 200 16
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13030.22|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:167.988|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,187 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 167988, Backend time ns: 13776683
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,187 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 12
+2026-11-30T03:56:56,188 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,674 [INFO ] epollEventLoopGroup-3-3 TS_METRICS - ts_inference_requests_total.Count:1.0|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,674 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Flushing req.cmd PREDICT repeats 1 to backend at: 1796011016674
+2026-11-30T03:56:56,675 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Looping backend response at: 1796011016675
+2026-11-30T03:56:56,678 [INFO ] W-9000-vgg11_1.0-stdout MODEL_LOG - Backend received inference at: 1796011016
+2026-11-30T03:56:56,684 [INFO ] W-9000-vgg11_1.0-stdout org.pytorch.serve.wlm.WorkerLifeCycle - result=[METRICS]PredictionTime.Milliseconds:6.1|#ModelName:vgg11,Level:Model|#type:GAUGE|#hostname:gpu-4,1796011016,a3b50f43-5c72-4732-b1ab-eab13e9ca053, pattern=[METRICS]
+2026-11-30T03:56:56,685 [INFO ] W-9000-vgg11_1.0-stdout MODEL_METRICS - PredictionTime.ms:6.1|#ModelName:vgg11,Level:Model|#hostname:gpu-4,requestID:a3b50f43-5c72-4732-b1ab-eab13e9ca053,timestamp:1796011016
+2026-11-30T03:56:56,688 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.BatchAggregator - Sending response for jobId a3b50f43-5c72-4732-b1ab-eab13e9ca053
+2026-11-30T03:56:56,688 [INFO ] W-9000-vgg11_1.0 ACCESS_LOG - /127.0.0.1:44096 "POST /predictions/vgg11 HTTP/1.1" 200 17
+2026-11-30T03:56:56,688 [INFO ] W-9000-vgg11_1.0 TS_METRICS - Requests2XX.Count:1.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_inference_latency_microseconds.Microseconds:13939.009|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - ts_queue_latency_microseconds.Microseconds:183.708|#model_name:vgg11,model_version:default|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,689 [DEBUG] W-9000-vgg11_1.0 org.pytorch.serve.job.RestJob - Waiting time ns: 183708, Backend time ns: 14631063
+2026-11-30T03:56:56,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - QueueTime.Milliseconds:0.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016
+2026-11-30T03:56:56,689 [INFO ] W-9000-vgg11_1.0 org.pytorch.serve.wlm.WorkerThread - Backend response time: 13
+2026-11-30T03:56:56,689 [INFO ] W-9000-vgg11_1.0 TS_METRICS - WorkerThreadTime.Milliseconds:2.0|#Level:Host|#hostname:gpu-4,timestamp:1796011016

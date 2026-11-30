@@ -1,0 +1,82 @@
+{
+  "updated_utc": "2026-11-30T17:06:53.574377+00:00",
+  "stage": "all_frozen_measurements_and_scientific_handoff_complete",
+  "running": false,
+  "gpu": {
+    "index": 3,
+    "uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "memory_used_MiB": 0,
+    "compute_processes": 0
+  },
+  "counts": {
+    "E1": {
+      "recorded": 120,
+      "valid": 120,
+      "initial_plan": 120
+    },
+    "E5b": {
+      "recorded": 80,
+      "valid": 80,
+      "initial_plan": 80
+    },
+    "E3": {
+      "recorded": 20,
+      "valid": 20,
+      "initial_plan": 20
+    },
+    "E4": {
+      "recorded": 90,
+      "valid": 90,
+      "initial_plan": 90
+    },
+    "E2": {
+      "recorded": 60,
+      "valid": 60,
+      "initial_plan": 60,
+      "requests": 4800,
+      "correct_successes": 4800,
+      "transport_errors": 0,
+      "incorrect_outputs": 0
+    },
+    "E5a": {
+      "recorded_reclaims": 10,
+      "initial_plan": 10,
+      "generation_smokes_including_initial": 11
+    },
+    "phase1_groups": 30
+  },
+  "stages": {
+    "preparation": "complete",
+    "correctness_qualification": "complete for frozen scope",
+    "pilot": "complete, excluded from main statistics",
+    "main_measurement": "complete",
+    "analysis": "complete",
+    "audit": "19/19 passed",
+    "figures_and_tables_review": "complete",
+    "failure_review": "64 command/model records linked to27 diagnosis groups",
+    "owned_Kubernetes_cleanup": "complete",
+    "owned_temporary_disks_and_runtime_cleanup": "complete"
+  },
+  "missing_frozen_cells": 0,
+  "handoff": {
+    "tables": 7,
+    "figures": 7,
+    "results": "thesis_handoff/results-ko.txt",
+    "methods_and_limits": "thesis_handoff/methods-and-scope.txt",
+    "claim_evidence": "thesis_handoff/claims-evidence.json"
+  },
+  "out_of_scope_or_unavailable": [
+    "BatchNorm models unavailable in selected common service scope; prior failures and final F revision not-retested distinction preserved",
+    "No ImageNet dataset accuracy, saturation curve, elastic quota, adversarial isolation or hardware simultaneous-residency proof",
+    "Full custom PyTorch patch and original rebuild recipe unavailable"
+  ],
+  "delivery": {
+    "archive_names": [
+      "20261130-gpu1-v1-report.tar.gz",
+      "20261130-gpu1-v1-raw.tar.gz"
+    ],
+    "verification": "This is the archive-creation snapshot. Final archive extraction/checksum and offline reproduction results are recorded alongside archives in verification.json and delivery-status.json.",
+    "external_upload": false
+  },
+  "historical_interruptions": "See methods-and-scope.txt, interruption-recovery.json and E4-F-resume.json; completed valid samples retained, preparation-only retries distinguished."
+}

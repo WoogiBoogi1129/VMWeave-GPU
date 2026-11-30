@@ -1,0 +1,29 @@
+{
+  "run_id": "20261130T024514Z-runtime-build-60b200",
+  "stage": "preparation",
+  "command": [
+    "podman",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "/home/ubuntu/taeuk/.worktrees/thesis-20261130:/repo:ro",
+    "-v",
+    "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/build:/out",
+    "--entrypoint",
+    "/bin/bash",
+    "localhost/vmweave-rnn-builder:validated",
+    "-ec",
+    "cmake -S /repo/runtime/shm -B /out/runtime -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/out/install && cmake --build /out/runtime --parallel 4 && cmake --install /out/runtime"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T02:45:14.206359+00:00",
+  "end_utc": "2026-11-30T02:45:19.588385+00:00",
+  "duration_ns": 5382055542,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-772181af-05a4-0c24-de59-8487bd37c142",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

@@ -1,0 +1,21 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+gcc -std=gnu11 -I../submodules/libtirpc/install/include/tirpc -I/usr/local/cuda/include -fcommon -O3 -DLOG_LEVEL=LOG_ERROR -c -fpic -o cpu-client-driver.o cpu-client-driver.c -L../submodules/libtirpc/install/lib -L/usr/local/cuda/lib64 -L/usr/local/cuda/lib64/stubs -ltirpc -ldl -lcrypto -lelf  
+gcc -std=gnu11 -I../submodules/libtirpc/install/include/tirpc -I/usr/local/cuda/include -fcommon -O3 -DLOG_LEVEL=LOG_ERROR -shared -o cricket-client.so cpu-client-entrypoint.o cpu_rpc_prot_xdr.o cpu_rpc_prot_clnt.o cpu-client.o cpu-utils.o cpu-client-runtime.o cpu-client-driver.o list.o log.o cpu-libwrap.o cpu-client-cusolver.o oob.o cpu-client-mt-memcpy.o cpu-elf2.o cpu-client-nvml.o cpu-client-cudnn.o cpu-client-cublas.o cpu-client-cublaslt.o cpu-client-mgr-handler.o cpu-client-ivshmem.o resource-mg.o msg-handler.o -Wl,-soname,libcudart.so.12 -L../submodules/libtirpc/install/lib -L/usr/local/cuda/lib64 -L/usr/local/cuda/lib64/stubs -ltirpc -ldl -lcrypto -lelf  -lrt

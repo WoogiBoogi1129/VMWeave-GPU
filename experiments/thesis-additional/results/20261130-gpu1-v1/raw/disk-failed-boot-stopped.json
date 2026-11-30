@@ -1,0 +1,71 @@
+{
+  "apiVersion": "vmweave.io/v1alpha1",
+  "kind": "SharedMemoryChannel",
+  "metadata": {
+    "creationTimestamp": "2026-11-30T02:55:48Z",
+    "finalizers": [
+      "vmweave.io/shm-detach"
+    ],
+    "generation": 1,
+    "labels": {
+      "vmweave.io/experiment": "thesis-20261130-gpu1-v1"
+    },
+    "name": "thesis-1130-p-a",
+    "namespace": "vmweave-test-a",
+    "ownerReferences": [
+      {
+        "apiVersion": "kubevirt.io/v1",
+        "controller": true,
+        "kind": "VirtualMachine",
+        "name": "thesis-1130-p-a",
+        "uid": "c00cf64a-2981-4bfa-9b64-595a593eacd5"
+      }
+    ],
+    "resourceVersion": "44014738",
+    "uid": "d9eb163b-dd66-45dd-99de-1c10cb7d7e33"
+  },
+  "spec": {
+    "drain": false,
+    "gid": 107,
+    "hookImage": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+    "image": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+    "lifecycle": "VM",
+    "pvcRef": {
+      "name": "thesis-1130-p-a-shm",
+      "uid": "d48e86bd-54a0-4604-be43-8ac3a48757b0"
+    },
+    "requestRef": {
+      "name": "thesis-1130-p-a",
+      "uid": "6f82c37a-6444-4628-8486-b1aa061721bb"
+    },
+    "sessions": 1,
+    "uid": 107,
+    "vmRef": {
+      "name": "thesis-1130-p-a",
+      "uid": "c00cf64a-2981-4bfa-9b64-595a593eacd5"
+    },
+    "workerImage": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556"
+  },
+  "status": {
+    "allocation": "",
+    "backend": "",
+    "claimName": "",
+    "claimUID": "",
+    "completion": null,
+    "compute": 100,
+    "everBound": false,
+    "generation": "",
+    "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "memoryMiB": 8192,
+    "nodeName": "gpu-4",
+    "phase": "Stopped",
+    "profileGeneration": 1,
+    "reason": "RuntimeReclaimed",
+    "reclamation": null,
+    "requestGeneration": 1,
+    "resourcePrefix": "",
+    "sessions": [],
+    "vmiUID": "",
+    "workerPodUID": ""
+  }
+}

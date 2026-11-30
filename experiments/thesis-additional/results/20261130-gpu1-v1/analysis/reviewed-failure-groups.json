@@ -1,0 +1,499 @@
+[
+  {
+    "diagnosis_id": "native-device-container",
+    "failed_run_ids": [
+      "20261130T024559Z-native-container-libraries-7e24bd"
+    ],
+    "category": "environment/device configuration",
+    "observed_cause_or_symptom": "Rootless Podman could not resolve the requested CDI UUID.",
+    "resolution_or_limit": "Selected GPU3 Native path uses explicitly exposed GPU3 device nodes; later ordinal UUID normalization verified the same device.",
+    "evidence": [
+      "environment.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T025402Z-gpu3-native-sgemm-a7efcf/run.json",
+      "raw/20261130T033744Z-native-service-ordinal-gpu-identity-normalized-5c0127/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "torch-import",
+    "failed_run_ids": [
+      "20261130T025024Z-torch-runtime-probe-547a9d",
+      "20261130T025209Z-torch-runtime-probe-v2-5b5516"
+    ],
+    "category": "build/ABI",
+    "observed_cause_or_symptom": "First import lacked libnuma; next probe executed CUDA but torchvision registration failed for absent torchvision::nms.",
+    "resolution_or_limit": "Dependencies supplied; original model definitions loaded through documented initializer bootstrap, without model/operator rewrite. This does not establish optional torchvision extension compatibility.",
+    "evidence": [
+      "scripts/model_qualification.py",
+      "artifacts.json"
+    ],
+    "followup_evidence": [
+      "raw/gpu3-native-model-densenet121/result.json",
+      "raw/gpu3-native-model-efficientnet_b0/result.json",
+      "raw/gpu3-native-model-resnet18/result.json",
+      "raw/gpu3-native-model-vgg11/result.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "immutable-profile",
+    "failed_run_ids": [
+      "20261130T025401Z-gpu3-profile-241101"
+    ],
+    "category": "environment/resource validation",
+    "observed_cause_or_symptom": "GPUProfile rejected mutation of immutable gpuUUID.",
+    "resolution_or_limit": "Own resources recreated for GPU3; global HAMi configuration unchanged.",
+    "evidence": [
+      "raw/main-generation-b00-P0/identity.json",
+      "environment.json"
+    ],
+    "followup_evidence": [],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "streamcluster-timeout",
+    "failed_run_ids": [
+      "20261130T030136Z-p0-rodinia-sc-a66d1b",
+      "20261130T030240Z-p0-rodinia-validate-f0f393"
+    ],
+    "category": "timeout",
+    "observed_cause_or_symptom": "Initial 120-second command ended before all three complete executions; dependent validator could not find the final output.",
+    "resolution_or_limit": "Retained incomplete run; fresh qualification used 600 seconds and validated all outputs. Main timeout fixed before measurement.",
+    "evidence": [
+      "protocol.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T030421Z-p0-rodinia-sc-retry-600s-49b54e/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "p-model-batchnorm",
+    "failed_run_ids": [
+      "20261130T031014Z-p0-model-qualification-4af905",
+      "20261130T031745Z-p0-isolated-resnet18-dbfc92",
+      "20261130T031800Z-p0-isolated-densenet121-f30fdc",
+      "20261130T031814Z-p0-isolated-efficientnet_b0-3dd93f"
+    ],
+    "category": "unsupported API/API-ABI crash",
+    "observed_cause_or_symptom": "VGG11 produced a passing output in the initial multi-model command; later BatchNorm models terminated with core dumps. Individual isolated runs preserved their stacks.",
+    "resolution_or_limit": "Only VGG11 adopted for service; no CPU fallback or model rewrite. Outer SSH code255 is not relabeled as a direct local process code139.",
+    "evidence": [
+      "artifacts/runtime-source-evidence/API_SUPPORT.md",
+      "analysis/model-support.json"
+    ],
+    "followup_evidence": [
+      "raw/p0-model-vgg11/result.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-rpc-connect",
+    "failed_run_ids": [
+      "20261130T031333Z-f-shm-rodinia-nw-30c111"
+    ],
+    "category": "transport/connection",
+    "observed_cause_or_symptom": "RPC port mapper refused the initial connection.",
+    "resolution_or_limit": "Later fresh F generations verify actual SHM path and full outputs; original failure retained.",
+    "evidence": [
+      "analysis/F-SHM-validation.json"
+    ],
+    "followup_evidence": [
+      "raw/pilot4-E1-b00-F-SHM-nw/result.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-sgemm-version-query",
+    "failed_run_ids": [
+      "20261130T031701Z-f-shm-sgemm-8cb0da"
+    ],
+    "category": "unsupported diagnostic API",
+    "observed_cause_or_symptom": "Initial SGEMM script failed during an auxiliary cuBLAS query with a nonzero status.",
+    "resolution_or_limit": "Revised diagnostic omitted that unsupported version query and validated actual SGEMM output; does not claim support for the omitted API.",
+    "evidence": [
+      "scripts/guest_sgemm.py"
+    ],
+    "followup_evidence": [
+      "raw/20261130T031735Z-f-shm-sgemm-no-version-query-234767/run.json",
+      "raw/20261130T035331Z-f-final-sgemm-58d3ac/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-probe-link",
+    "failed_run_ids": [
+      "20261130T032336Z-build-flyt-ptx-probe-47248c"
+    ],
+    "category": "build/ABI",
+    "observed_cause_or_symptom": "Linker could not resolve ELF utility symbols from the client shared library.",
+    "resolution_or_limit": "Later probe builds and file-module qualification succeeded; raw module-data loading remained a separate failed path.",
+    "evidence": [
+      "analysis/flyt-module-source-diagnosis.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-probe-files/c00.u64",
+      "raw/f-final-candidate-probe-files/c02.u64",
+      "raw/f-final-candidate-probe-files/c08.u64"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "native-service-launch",
+    "failed_run_ids": [
+      "20261130T032650Z-native-torchserve-qualification-28867a",
+      "20261130T032651Z-native-service-stop-f3740d",
+      "20261130T032712Z-native-torchserve-qualification-v2-a3214a",
+      "20261130T032714Z-native-service-stop-6d13f6"
+    ],
+    "category": "environment/process launch",
+    "observed_cause_or_symptom": "Initial server containers exited before readiness; cleanup reported that the named container did not exist.",
+    "resolution_or_limit": "Native v3 qualification succeeded; later main service groups use that corrected launch path.",
+    "evidence": [
+      "scripts/native_service_qual_v3.py"
+    ],
+    "followup_evidence": [
+      "raw/20261130T032757Z-native-torchserve-qualification-v3-7d36e8/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "native-uuid-format",
+    "failed_run_ids": [
+      "20261130T033649Z-native-service-ordinal-gpu-identity-937915"
+    ],
+    "category": "validation format",
+    "observed_cause_or_symptom": "Printed CUDA UUID was GPU3 but lacked the GPU- prefix used by the assertion.",
+    "resolution_or_limit": "Prefix-normalized comparison passed; no device substitution.",
+    "evidence": [
+      "raw/20261130T033649Z-native-service-ordinal-gpu-identity-937915/stdout.txt"
+    ],
+    "followup_evidence": [
+      "raw/20261130T033744Z-native-service-ordinal-gpu-identity-normalized-5c0127/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "raw-module-data",
+    "failed_run_ids": [
+      "20261130T034721Z-f-compat-ptx-copy-qualification-f0a58d",
+      "20261130T035330Z-f-final-cubin-copy-760caf"
+    ],
+    "category": "unsupported module loading path",
+    "observed_cause_or_symptom": "cuModuleLoadData returned CUDA status200 for raw PTX and candidate cubin input.",
+    "resolution_or_limit": "These paths are not claimed repaired. Separate file-based cuModuleLoad and cuModuleGetFunction local fixes were qualified.",
+    "evidence": [
+      "analysis/flyt-module-source-diagnosis.json",
+      "artifacts/flyt-cudnn-adoption.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-probe-files/c00.u64",
+      "raw/f-final-candidate-probe-files/c02.u64",
+      "raw/f-final-candidate-probe-files/c08.u64"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "pilot-readiness-staging",
+    "failed_run_ids": [
+      "20261130T035602Z-pilot-campaign-7d4589",
+      "20261130T040704Z-pilot-campaign-resume-readiness-fix-8fbf85",
+      "20261130T040749Z-pilot-E1-b00-P0-nw-a418ef",
+      "20261130T040750Z-pilot-E1-b00-P0-lu-1e3172",
+      "20261130T040751Z-pilot-E1-b00-P0-srad-532c75",
+      "20261130T040752Z-pilot-E1-b00-P0-sc-bd2de6"
+    ],
+    "category": "environment/readiness and missing staged files",
+    "observed_cause_or_symptom": "Original pilot timed out checking broker readiness; resumed pilot found /tmp/thesis-rodinia binaries missing after VM reboot.",
+    "resolution_or_limit": "Readiness check and per-generation staging corrected before a new three-block pilot2. Partial pilot remains excluded.",
+    "evidence": [
+      "analysis/pilot-readiness-failure.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T040929Z-pilot2-campaign-staged-generations-7407ab/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-cudnn-initialization",
+    "failed_run_ids": [
+      "20261130T044224Z-f-cudnn-original-minimal-189e92"
+    ],
+    "category": "implementation/API initialization",
+    "observed_cause_or_symptom": "Original selected F server failed a minimal cuDNN diagnostic.",
+    "resolution_or_limit": "Fresh-handle initialization flag corrected locally and separately requalified.",
+    "evidence": [
+      "analysis/flyt-cudnn-source-diagnosis.json",
+      "artifacts/flyt-cudnn-init-candidate.patch"
+    ],
+    "followup_evidence": [
+      "raw/20261130T044313Z-f-cudnn-candidate-minimal-a90360/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-library-alias",
+    "failed_run_ids": [
+      "20261130T044337Z-f-cudnn-candidate-model-vgg11-593279",
+      "20261130T044339Z-f-cudnn-candidate-model-resnet18-4b14c0",
+      "20261130T044341Z-f-cudnn-candidate-model-densenet121-c8f6c6",
+      "20261130T044342Z-f-cudnn-candidate-model-efficientnet_b0-9bb356"
+    ],
+    "category": "build/ABI",
+    "observed_cause_or_symptom": "Torch import found the F client shim under a libcudnn alias and lacked cudnnGetCTCLossWorkspaceSize.",
+    "resolution_or_limit": "Removed inappropriate cuDNN/cuBLAS aliases for Torch; real libraries provide unwrapped symbols. Combined/final VGG11 qualified; other models remain limited.",
+    "evidence": [
+      "analysis/f-combined-candidate-results.json",
+      "analysis/model-support.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-model-vgg11/result.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-file-module",
+    "failed_run_ids": [
+      "20261130T044226Z-f-file-module-copy-ptx-assembled-a43a35",
+      "20261130T044617Z-f-combined-module-file-fbcd2a"
+    ],
+    "category": "implementation/module handle",
+    "observed_cause_or_symptom": "File-module diagnostic first returned301, then GetFunction returned400 after the load-return fix.",
+    "resolution_or_limit": "Boolean return check and server module-handle forwarding repaired; fresh final file-module probe passed. Raw-data loading remains outside repaired scope.",
+    "evidence": [
+      "artifacts/flyt-module-file-return-candidate.patch",
+      "artifacts/flyt-module-handle-candidate.patch",
+      "analysis/flyt-module-build-attempt-note.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-probe-files/c00.u64",
+      "raw/f-final-candidate-probe-files/c02.u64",
+      "raw/f-final-candidate-probe-files/c08.u64"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "service-ready-before-warmup",
+    "failed_run_ids": [
+      "20261130T045850Z-pilot3-revised-f-campaign-10d988"
+    ],
+    "category": "timeout/readiness",
+    "observed_cause_or_symptom": "/ping became healthy before the model Worker was READY; first warmup request timed out during loading.",
+    "resolution_or_limit": "All groups wait for exactly one READY model Worker before warmup. Fresh pilot4 passed; request timeout remains60 seconds.",
+    "evidence": [
+      "analysis/service-readiness-diagnosis.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T050334Z-pilot4-revised-f-service-readiness-538728/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "guest-staging-manifest",
+    "failed_run_ids": [
+      "20261130T025837Z-vm-connect-stage-v2-ea5246"
+    ],
+    "category": "environment/missing artifact",
+    "observed_cause_or_symptom": "Guest installer reported missing SHA256SUMS and exited1.",
+    "resolution_or_limit": "Later per-generation staging verifies files and hashes before GPU smoke.",
+    "evidence": [
+      "scripts/stage_generation.py"
+    ],
+    "followup_evidence": [
+      "raw/main-followup-b1.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "interrupted-preparation",
+    "failed_run_ids": [
+      "20261130T025516Z-vm-connect-stage-c267f1",
+      "20261130T032111Z-p0-torchserve-qualification-e25182",
+      "20261130T033310Z-f-extra-qualification-3c4949",
+      "20261130T033319Z-flyt-generation-prepare_flyt_stack-4c40d8",
+      "20261130T033742Z-f-extra-qualification-networkfix-8f5699"
+    ],
+    "category": "preparation interruption",
+    "observed_cause_or_symptom": "Recorded SIGTERM or parent assertion after interrupted child; these outer logs alone do not prove a CUDA failure.",
+    "resolution_or_limit": "Interrupted attempts retained and excluded. Later fresh qualifications passed; a specific cause is not inferred solely from the termination code.",
+    "evidence": [
+      "analysis/extra-qualification-complete.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T032313Z-p0-torchserve-qualification-v2-e696b9/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "p-service-stop-command",
+    "failed_run_ids": [
+      "20261130T032406Z-p0-torchserve-stop-780283"
+    ],
+    "category": "cleanup command syntax",
+    "observed_cause_or_symptom": "Shell kill rejected a process-group argument as Illegal number.",
+    "resolution_or_limit": "Corrected service lifecycle used in later qualification and main groups; original failed cleanup command remains recorded.",
+    "evidence": [
+      "scripts/p_service_qual_v2.py"
+    ],
+    "followup_evidence": [
+      "raw/20261130T032313Z-p0-torchserve-qualification-v2-e696b9/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "initial-f-transport-diagnostic",
+    "failed_run_ids": [
+      "20261130T034246Z-f-shm-ptx-copy-qualification-052fff"
+    ],
+    "category": "diagnostic transport assertion",
+    "observed_cause_or_symptom": "Probe exited9 before CUDA API calls; log reported an ivshmem mapping while transport-global fields required further interpretation.",
+    "resolution_or_limit": "Later diagnostic checks the actual ivshmem context enabled field. Separate raw module-data failures remain recorded and are not presented as SHM absence.",
+    "evidence": [
+      "analysis/f-module-qualification.json",
+      "artifacts/flyt-paper-source-check.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-probe-files/c00.u64",
+      "raw/f-final-candidate-probe-files/c02.u64",
+      "raw/f-final-candidate-probe-files/c08.u64"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "f-base-model-results",
+    "failed_run_ids": [
+      "f-compat-model-densenet121",
+      "f-compat-model-efficientnet_b0",
+      "f-compat-model-resnet18",
+      "f-compat-model-vgg11"
+    ],
+    "category": "model API execution failure",
+    "observed_cause_or_symptom": "Per-model error and output recorded in result JSON.",
+    "resolution_or_limit": "Original compatibility runtime failed model execution. Final VGG11 was requalified after the three documented local repairs; these original failures remain separate.",
+    "evidence": [
+      "raw/f-compat-model-densenet121/result.json",
+      "raw/f-compat-model-efficientnet_b0/result.json",
+      "raw/f-compat-model-resnet18/result.json",
+      "raw/f-compat-model-vgg11/result.json",
+      "analysis/model-support.json",
+      "artifacts/flyt-batchnorm-diagnosis.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-model-vgg11/result.json"
+    ],
+    "main_statistics": "Failed models excluded from service scope before main freeze."
+  },
+  {
+    "diagnosis_id": "f-combined-batchnorm-results",
+    "failed_run_ids": [
+      "f-combined-model-densenet121",
+      "f-combined-model-efficientnet_b0",
+      "f-combined-model-resnet18"
+    ],
+    "category": "model API execution failure",
+    "observed_cause_or_symptom": "Per-model error and output recorded in result JSON.",
+    "resolution_or_limit": "Combined candidate BatchNorm models failed on the local-forwarding cuDNN path. Final module-handle repair does not add BatchNorm RPC, but these models were not retested on that final revision; report that distinction.",
+    "evidence": [
+      "raw/f-combined-model-densenet121/result.json",
+      "raw/f-combined-model-efficientnet_b0/result.json",
+      "raw/f-combined-model-resnet18/result.json",
+      "analysis/model-support.json",
+      "artifacts/flyt-batchnorm-diagnosis.json"
+    ],
+    "followup_evidence": [
+      "raw/f-final-candidate-model-vgg11/result.json"
+    ],
+    "main_statistics": "Failed models excluded from service scope before main freeze."
+  },
+  {
+    "diagnosis_id": "E3-reused-IP-readiness",
+    "failed_run_ids": [
+      "20261130T094953Z-systemd-recovery-phase1-e3-56bc02",
+      "20261130T110736Z-recovery-e3_campaign-19fed8"
+    ],
+    "category": "readiness timeout",
+    "observed_cause_or_symptom": "E3 preparation timed out after an IP reused a stale dedicated SSH host-key entry.",
+    "resolution_or_limit": "Pinned keys verified against the prior VM identity; restarted fresh E3 generations. All20 measured E3 cells passed.",
+    "evidence": [
+      "analysis/E3-ssh-ip-reuse-diagnosis.json",
+      "analysis/main/E3-cells.json"
+    ],
+    "followup_evidence": [],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "E4-static-runtime",
+    "failed_run_ids": [
+      "20261130T111349Z-supervised-remaining-e3-e4-7e8ca5",
+      "20261130T121126Z-remaining-e4_campaign-qualification-b3bf17"
+    ],
+    "category": "qualification/API interposition",
+    "observed_cause_or_symptom": "First E4 probe returned cudaMalloc error35 with statically linked cudart.",
+    "resolution_or_limit": "Same source rebuilt with --cudart shared before main freeze. Old executable preserved; P and F each passed9 fresh qualification cells.",
+    "evidence": [
+      "analysis/E4-preparation-repair.json",
+      "artifacts/e4-before-shared-runtime-fix",
+      "analysis/main/E4-cells.json"
+    ],
+    "followup_evidence": [],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "E4-offline-package-preparation",
+    "failed_run_ids": [
+      "20261130T131606Z-E4-repaired-qualification-56bc93",
+      "20261130T131606Z-supervised-E4-repaired-ef0d0c",
+      "20261130T132156Z-flyt-pair-a-prepare_flyt_pair_stack.py-673625"
+    ],
+    "category": "environment/network",
+    "observed_cause_or_symptom": "Ubuntu repositories were unreachable during F dependency installation.",
+    "resolution_or_limit": "Extracted dependency files from the existing local Jammy image; no old measurement values reused.",
+    "evidence": [
+      "analysis/E4-offline-preparation.json",
+      "artifacts/flyt-offline-dependencies-v2.json"
+    ],
+    "followup_evidence": [],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "E4-portmapper-lookup-data",
+    "failed_run_ids": [
+      "20261130T132723Z-E4-offline-qualification-a56bb8",
+      "20261130T132723Z-supervised-E4-offline-e6cb65",
+      "20261130T132759Z-flyt-start-diagnostic-bd291f",
+      "20261130T132840Z-flyt-start-diagnostic-dd6ebb",
+      "20261130T134650Z-F-offline-portmapper-without-netbase-data-8c9ff3"
+    ],
+    "category": "environment/RPC readiness",
+    "observed_cause_or_symptom": "Offline dependency set lacked network lookup data; initial diagnostic also lacked rpcinfo executable (127). Controlled without-data reproduction returned1.",
+    "resolution_or_limit": "Added provenance-recorded services/protocols/rpc lookup files and rpcinfo; controlled with-data check passed. F9 qualification cells passed before freeze.",
+    "evidence": [
+      "analysis/F-portmapper-offline-diagnosis.json",
+      "artifacts/flyt-offline-dependencies-v2.json"
+    ],
+    "followup_evidence": [],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  },
+  {
+    "diagnosis_id": "E4-F-b02-preparation-timeout",
+    "failed_run_ids": [
+      "20261130T134801Z-supervised-E4-F-after-P-c480fc",
+      "20261130T142038Z-E4-F-netbase-main-b796a4",
+      "20261130T142941Z-flyt-pair-b-prepare_flyt_pair_stack.py-88030b"
+    ],
+    "category": "readiness timeout",
+    "observed_cause_or_symptom": "F block2 VM B SSH preparation timed out before any timed trial. Outer failures represent the same interrupted attempt.",
+    "resolution_or_limit": "Preserved blocks0/1 and incomplete preparation. Verified known host keys during fresh preparation and resumed blocks2–4 with identical frozen helpers/probe. Earlier exact timeout cause is not proven solely by the final retry. All45 F main cells passed.",
+    "evidence": [
+      "analysis/E4-F-resume.json",
+      "analysis/E4-F-hostkey-pins.json",
+      "analysis/main/E4-cells.json"
+    ],
+    "followup_evidence": [
+      "raw/20261130T153131Z-supervised-E4-F-resume-ccfe84/run.json"
+    ],
+    "main_statistics": "Preparation and pilot attempts excluded; no historical replacement values."
+  }
+]

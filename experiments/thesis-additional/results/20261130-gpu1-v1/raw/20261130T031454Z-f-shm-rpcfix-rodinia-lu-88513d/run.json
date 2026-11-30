@@ -1,0 +1,28 @@
+{
+  "run_id": "20261130T031454Z-f-shm-rpcfix-rodinia-lu-88513d",
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.243",
+    "mkdir -p /tmp/flyt-test/rpcfix-qualification-lu && cd /tmp/flyt-test/rpcfix-qualification-lu && sudo timeout -k 5 600 env -u LD_PRELOAD EXPERIMENT_REPEATS=1 LD_LIBRARY_PATH=/tmp/flyt-test /tmp/flyt-test/lu -s 2064"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:14:54.914930+00:00",
+  "end_utc": "2026-11-30T03:14:56.334398+00:00",
+  "duration_ns": 1419490712,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

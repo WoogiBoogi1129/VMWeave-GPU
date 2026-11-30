@@ -1,0 +1,18 @@
+{
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.38",
+    "sudo sh -c 'cat /etc/vmweave/guest-broker.env; sha256sum /opt/vmweave/lib/libvmweave_guest.so; ps -eo pid,ppid,args | sed -n \"/[v]mweave/p\"'"
+  ],
+  "returncode": 0
+}

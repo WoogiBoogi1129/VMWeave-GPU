@@ -1,0 +1,8 @@
+Local repair candidates are layered on artifacts/flyt-compat-20261026/BUILD.md and its hashed source trees. No original repository or production runtime was edited.
+Host: cpu/cpu-server.c server_cudnn_init(restore) -> server_cudnn_init(!restore), restoring normal fresh-handle bypass semantics consistent with cuBLAS.
+Host: cpu/cpu-server-driver.c cuModuleGetFunction receives module_ptr->addr, not the addr_data_pair_t structure pointer.
+Guest: cpu/cpu-client-driver.c cuModuleLoad tests boolean cpu_utils_parameter_info correctly.
+Exact unified diffs: flyt-cudnn-init-candidate.patch; flyt-module-handle-candidate.patch; flyt-module-file-return-candidate.patch.
+Host build: make -j4 cricket-rpc-server TARGET_LIBCUDART_MAJOR_VERS=12 LOG=ERROR. Guest build command and container image are recorded in raw/*build-flyt-module-file-candidate*/run.json.
+Adoption is only established by artifacts/flyt-cudnn-adoption.json and protocol.json, not by build success. All earlier qualification failures remain raw evidence.
+These repairs do not implement BatchNorm RPC, cuModuleLoadData PTX support, PACKED batching, or new model operators.

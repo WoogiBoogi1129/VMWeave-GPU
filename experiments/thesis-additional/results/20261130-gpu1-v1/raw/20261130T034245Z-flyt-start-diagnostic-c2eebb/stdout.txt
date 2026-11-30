@@ -1,0 +1,24 @@
+[2026-11-30T03:42:40Z INFO  flyt_cluster_manager::servernode_handler] Server node handler started on port: 12401
+[2026-11-30T03:42:40Z INFO  flyt_cluster_manager::frontend_handler] Frontend handler listening on /tmp/flyt-frontend-socket
+[2026-11-30T03:42:42Z INFO  flyt_cluster_manager::servernode_handler] Server node connected: 10.85.0.138
+[2026-11-30T03:42:42Z INFO  flyt_cluster_manager::servernode_handler] Getting GPU details for servernode: 10.85.0.138
+[2026-11-30T03:42:42Z INFO  flyt_cluster_manager::servernode_handler] Server node gpus updated: 10.85.0.138
+[2026-11-30T03:42:42Z INFO  flyt_node_manager] Connected to resource manager
+[2026-11-30T03:42:42Z INFO  flyt_node_manager::resource_manager_handler] Got send gpu info command
+   program vers proto   port  service
+    100000    4   tcp    111  portmapper
+    100000    3   tcp    111  portmapper
+    100000    2   tcp    111  portmapper
+    100000    4   udp    111  portmapper
+    100000    3   udp    111  portmapper
+    100000    2   udp    111  portmapper
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 03:41 ?        00:00:00 sleep infinity
+_rpc         464       1  0 03:42 ?        00:00:00 rpcbind
+root         470       1  0 03:42 ?        00:00:00 [nvidia-cuda-mps] <defunct>
+root         471       1  0 03:42 ?        00:00:00 /opt/flyt-test/nvidia-cuda-mps-control -d
+root         474       1  1 03:42 ?        00:00:00 /opt/flyt-test/flyt-cluster-manager
+root         607       1  2 03:42 ?        00:00:00 /opt/flyt-test/flyt-node-manager
+root         610     471 10 03:42 ?        00:00:00 nvidia-cuda-mps-server
+root         614       0  0 03:42 ?        00:00:00 sh -ec cat /tmp/cluster.log /tmp/node.log; rpcinfo -p; ps -ef
+root         617     614  0 03:42 ?        00:00:00 ps -ef

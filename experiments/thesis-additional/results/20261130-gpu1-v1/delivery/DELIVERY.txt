@@ -1,0 +1,26 @@
+석사학위논문 추가 실험 v1.1 — 최종 인계 완료
+완료 시각: 2026-12-01T02:15:26.653588+09:00
+
+동결 범위: E1 120/120, E2 60/60 (정확한 성공 요청4800/4800), E3 20/20, E4 90/90, E5a10/10, E5b80/80.
+검산:19/19, 표7개, 그림7개, 국문 결과·방법/한계·주장/근거 대응 자료 포함.
+인계 검증: 압축파일2개와 내부파일8849개의 SHA-256 통과. 새 압축 해제 위치에서 오프라인 분석 재실행 성공, 수치·표·PNG·본문 등67개 파일이 바이트 단위로 동일. PDF 생성 시각은 비교 제외.
+소유 Kubernetes 자원 및 임시 VM 디스크/런타임 파일 정리 완료. GPU3 0MiB, GPU 프로세스 없음. 실행 중 rootless Podman 컨테이너 없음.
+
+최종 파일:
+/home/ubuntu/taeuk/thesis-experiments/deliverables/20261130-gpu1-v1/20261130-gpu1-v1-report.tar.gz
+크기(bytes): 33639523
+SHA256: 4f3911a09a11db1a579624f6a64fd8323deab781172c5ebb1d01bfbf262883ea
+
+/home/ubuntu/taeuk/thesis-experiments/deliverables/20261130-gpu1-v1/20261130-gpu1-v1-raw.tar.gz
+크기(bytes): 6208948956
+SHA256: 1f36b23ee84180195e774e68c5fa32316b1652e03c95e941f821c139134da0d5
+
+두 압축본을 같은 디렉터리에 풀고 캠페인 루트에서 sha256sum -c checksums.sha256를 실행한다.
+압축파일 자체는 이 디렉터리에서 sha256sum -c archives.sha256로 확인한다.
+읽기: README.txt → STATUS.json → thesis_handoff/results-ko.txt → methods-and-scope.txt → tables/figures/analysis.
+캠페인 STATUS.json은 포장 시점 스냅샷이며 최종 인계 완료 판정은 이 디렉터리 delivery-status.json과 verification.json이다.
+
+핵심 관측: E1 네 워크로드의 선택 F-SHM이 P0보다 빨랐다. typed 배치는 큰K에서 이득이 있으나 K1의 P1/P0시간비는 평균1.047이다. VGG11 실제 서비스4800건 정확성 통과. E3 논리적 한도·상대VM검산20셀 통과. 정상/작업중 회수시간 평균39.22/40.06초이며 후속 새 세대 검산10건 통과.
+한계: 동일GPU3의 현재 선택 구성, 고정 단일 입력 VGG11 서비스에 한정. BatchNorm 모델의 지원 실패·최종 F 재시험 미수행을 구별했다. custom PyTorch 전체 재빌드 계보 미확보. Native/VM CPU·네트워크 경로와 F/P 자원 정책 차이 및 중단/순차 실행 시간 간격을 보존했다. E4 처리량 유지율은 절대 성능 우위 또는 하드웨어 동시상주 증거가 아니다.
+제안 시스템 런타임·Operator 소스는 변경하지 않았다. FLYT 국소 호환성 패치와 실험·검산·분석 스크립트는 artifacts/scripts에 제공한다.
+개인키·인증정보·전체kubeconfig·VM/컨테이너 이미지·모델 가중치 제외. 외부 업로드/원 PC 전송 없음.

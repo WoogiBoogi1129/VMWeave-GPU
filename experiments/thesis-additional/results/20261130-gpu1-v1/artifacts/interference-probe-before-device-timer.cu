@@ -1,0 +1,13 @@
+#include <cuda_runtime.h>
+#include <cublas_v2.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstdint>
+#include <cmath>
+#include <cstring>
+#include <vector>
+#include <ctime>
+#define CK(x) do{int e=(int)(x);if(e){fprintf(stderr,"CUDA_FAILURE %s=%d\n",#x,e);return 10;}}while(0)
+static uint64_t ns(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;}
+int main(int argc,char**argv){if(argc!=4)return 2;setvbuf(stdout,0,_IOLBF,0);bool compute=!strcmp(argv[1],"compute"),h2d=!strcmp(argv[1],"H2D");double warm=atof(argv[2]),duration=atof(argv[3]);if(duration<=0||duration>120)return 2;int n=4096;size_t count=size_t(n)*n,bytes=count*4;std::vector<float>a(count),b(count),c(count);for(int j=0;j<n;j++)for(int i=0;i<n;i++){a[size_t(j)*n+i]=float(i%7-3)/8;b[size_t(j)*n+i]=float(j%11-5)/16;}float *da,*db=nullptr,*dc=nullptr;CK(cudaMalloc(&da,bytes));CK(cudaMemcpy(da,a.data(),bytes,cudaMemcpyHostToDevice));cublasHandle_t h;float one=1,zero=0;if(compute){CK(cudaMalloc(&db,bytes));CK(cudaMalloc(&dc,bytes));CK(cudaMemcpy(db,b.data(),bytes,cudaMemcpyHostToDevice));CK(cublasCreate(&h));CK(cublasSetMathMode(h,CUBLAS_DEFAULT_MATH));}
+auto op=[&](){int e=compute?int(cublasSgemm(h,CUBLAS_OP_N,CUBLAS_OP_N,n,n,n,&one,da,n,db,n,&zero,dc,n)):int(h2d?cudaMemcpy(da,a.data(),bytes,cudaMemcpyHostToDevice):cudaMemcpy(c.data(),da,bytes,cudaMemcpyDeviceToHost));return e?e:int(cudaDeviceSynchronize());};uint64_t t=ns(),iterations=0;do{CK(op());iterations++;}while(ns()-t<warm*1e9||iterations<10);printf("{\"event\":\"READY\",\"kind\":\"%s\",\"warmup_iterations\":%lu}\n",argv[1],iterations);if(getchar()!='G')return 3;printf("{\"event\":\"START\",\"kind\":\"%s\"}\n",argv[1]);t=ns();iterations=0;do{CK(op());iterations++;}while(ns()-t<duration*1e9);uint64_t end=ns();printf("{\"event\":\"MEASURE_END\",\"kind\":\"%s\",\"iterations\":%lu,\"elapsed_ns\":%lu}\n",argv[1],iterations,end-t);CK(cudaMemcpy(c.data(),compute?dc:da,bytes,cudaMemcpyDeviceToHost));CK(cudaDeviceSynchronize());double error=0;if(compute){for(int j=0;j<n;j++)for(int i=0;i<n;i++){double expected=double(n)*float(i%7-3)/8*float(j%11-5)/16;double e=fabs(c[size_t(j)*n+i]-expected);if(!std::isfinite(e))return 11;if(e>error)error=e;}}else if(memcmp(a.data(),c.data(),bytes))return 11;printf("{\"event\":\"RESULT\",\"kind\":\"%s\",\"iterations\":%lu,\"elapsed_ns\":%lu,\"bytes_per_transfer\":%zu,\"gemm_n\":%d,\"max_absolute_error\":%.9g,\"correct\":%s}\n",argv[1],iterations,end-t,bytes,n,error,error<=1e-4?"true":"false");if(compute){CK(cublasDestroy(h));CK(cudaFree(db));CK(cudaFree(dc));}CK(cudaFree(da));return error<=1e-4?0:11;}

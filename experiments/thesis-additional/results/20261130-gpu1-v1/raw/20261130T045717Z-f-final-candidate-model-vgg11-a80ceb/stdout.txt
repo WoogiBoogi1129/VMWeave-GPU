@@ -1,0 +1,42 @@
+{"group": "F-SHM", "stage": "qualification", "model": "vgg11", "weights_enum": "VGG11_Weights.IMAGENET1K_V1", "torch": "2.11.0+flyt.cu128", "torchvision": "0.22.1", "cuda": "12.8", "cudnn": 90800, "precision": "FP32", "batch": 1, "not_service_result": true, "not_formal_sample": true, "rtol": 0.0001, "atol": 0.0001, "fallback": false, "loader_limitation": "torchvision package initializer bypassed; model source and operators unmodified", "weights_url": "https://download.pytorch.org/models/vgg11-8a719046.pth", "model_source_sha256": "8d88c8a18da3b4a01cf9a511090b2f6e0071ba9d468787d5652b7637314b9596", "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)", "parameter_count": 132863336, "single_forward_ns": 1100422186, "max_absolute_error": 5.602836608886719e-06, "correct": true, "cpu_top1": 904, "gpu_top1": 904, "status": "PASS", "memory_allocated": 540968960, "memory_reserved": 1080033280, "weights_sha256": "8a7190461cb581dbcbd2c3b58f43cf12a0bca3ccf92898f867e4a9e9b898c464", "input_sha256": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c"}
+here, pid=1685
+here, send_id=0
+here, htonl pid=-1794768896
+here2
+From Control Plane: 10.85.0.106,1,1,/dev/shm/ivshmem-0-ub11.dat#
+sup
+server ip from cmgr: 10.85.0.106
+rpc_id from cmgr: 1
+shm_enable from cmgr: 1
+be from cmgr: /dev/shm/ivshmem-0-ub11.dat
+unix mq id from lib: 0
+shm enabled? 1
+Sending ivshmem req, size: 4
+proc_be_off from cmgr: 1073741824
+proc_be_sz from cmgr: 536870912
+check0
+len shm path: 27
+check
+clnt ivshmem ctx created. mmap VA: 0x7f023b7bb000
+clnttcp_create done.
++04:58:23.443640 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.485928 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.495618 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.752066 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.758368 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.827514 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.836675 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.889435 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.895956 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.944809 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:23.952176 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:24.004019 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
++04:58:24.011260 [1m[31mERROR[0m: cudnnConvolutionForward failed (result is 1)	in [4mcpu-client-cudnn.c:1792[0m
+[rpc] cuCtxGetCurrent(0x7ffe3a8a9d00) = 0, result 0x5d1bf3ad8310
+[rpc] cuCtxGetCurrent(0x7ffe3a8a9d00) = 0, result 0x5d1bf3ad8310
+[rpc] cuCtxGetCurrent(0x7ffe3a8a9d00) = 0, result 0x5d1bf3ad8310
+api-call-cnt: 1099
+memcpy-api-calls: 27
+Non-memcpy-api-calls: 1072
+ivshmem-memcpy-rpc-call-cnt: 1
+memcpy-sz: 532096224

@@ -1,0 +1,6 @@
+{
+  "evidence": "build/flyt-module-handle-candidate/cpu/cpu-client-cudnn.c:1431 plus cpu-libwrap.h:23",
+  "source_behavior": "cudnnBatchNormalizationForwardInference uses DEF_FN local dlsym forwarding rather than remote RPC handling. GPU model state/handles belong to server; local forwarding does not establish correct remote semantics.",
+  "observed": "All three BN models fail at BatchNorm with CUDNN_UNKNOWN_STATUS in combined candidate",
+  "scope": "Unsupported observed path; no new BatchNorm RPC implementation or CPU fallback attempted."
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "thesis-1130-f-b-backend",
+    "-c",
+    "server",
+    "--",
+    "sh",
+    "-c",
+    "ps -eo pid,ppid,args; for f in /proc/[0-9]*/maps; do if test -r \"$f\"; then sed -n \"/libvgpu\\|libcuda\\|libcublas\\|libcudnn\\|channel\\|ivshmem/p\" \"$f\"; fi; done; echo get_server_list | env CUDA_MPS_PIPE_DIRECTORY=/run/flyt-mps /opt/flyt-test/nvidia-cuda-mps-control"
+  ],
+  "returncode": 0
+}

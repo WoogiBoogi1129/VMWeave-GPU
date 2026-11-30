@@ -1,0 +1,405 @@
+[
+  {
+    "apiVersion": "kubevirt.io/v1",
+    "kind": "VirtualMachine",
+    "metadata": {
+      "annotations": {
+        "kubevirt.io/latest-observed-api-version": "v1",
+        "kubevirt.io/storage-observed-api-version": "v1"
+      },
+      "creationTimestamp": "2026-11-30T03:03:37Z",
+      "finalizers": [
+        "kubevirt.io/virtualMachineControllerFinalize"
+      ],
+      "generation": 48,
+      "labels": {
+        "vmweave.io/experiment": "thesis-20261130-gpu1-v1"
+      },
+      "name": "thesis-1130-f-vm",
+      "namespace": "vmweave-test-a",
+      "resourceVersion": "44165508",
+      "uid": "dd73c0ab-86ab-4032-a3ac-252c5255bca1"
+    },
+    "spec": {
+      "runStrategy": "Always",
+      "template": {
+        "metadata": {
+          "annotations": {
+            "hooks.kubevirt.io/hookSidecars": "[{\"args\": [\"--version\", \"v1alpha2\"], \"image\": \"ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0\", \"pvc\": {\"name\": \"thesis-1130-f-vm-shm\", \"sharedComputePath\": \"/var/run/flyt-channel\", \"volumePath\": \"/flyt-channel\"}}]",
+            "kubevirt.io/pci-topology-version": "v3",
+            "vmweave.io/shm-allocation": "eaa12c0cf94b4046a4ddd3d52a89a3e9",
+            "vmweave.io/shm-generation": "6ad485744d5a484a977008eb76eade02"
+          },
+          "labels": {
+            "vmweave.io/experiment": "thesis-20261130-gpu1-v1"
+          }
+        },
+        "spec": {
+          "architecture": "amd64",
+          "domain": {
+            "cpu": {
+              "cores": 8
+            },
+            "devices": {
+              "disks": [
+                {
+                  "disk": {
+                    "bus": "virtio"
+                  },
+                  "name": "root"
+                },
+                {
+                  "disk": {
+                    "bus": "virtio"
+                  },
+                  "name": "cloudinit"
+                }
+              ],
+              "interfaces": [
+                {
+                  "macAddress": "ae:37:39:71:12:80",
+                  "masquerade": {},
+                  "name": "default"
+                }
+              ]
+            },
+            "firmware": {
+              "serial": "fae57949-4685-4963-bb8f-d48038cde8a1",
+              "uuid": "2b5c12f2-0c69-42ce-a933-cd891483ce97"
+            },
+            "machine": {
+              "type": "q35"
+            },
+            "resources": {
+              "requests": {
+                "memory": "16Gi"
+              }
+            }
+          },
+          "networks": [
+            {
+              "name": "default",
+              "pod": {}
+            }
+          ],
+          "nodeSelector": {
+            "kubernetes.io/hostname": "gpu-4"
+          },
+          "volumes": [
+            {
+              "name": "root",
+              "persistentVolumeClaim": {
+                "claimName": "thesis-1130-f-vm-root"
+              }
+            },
+            {
+              "cloudInitNoCloud": {
+                "userData": "#cloud-config\nusers:\n  - name: ubuntu\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIGtH/6NE33uzuB7KsyfuJHmNlR8anM+QulI56rHCcjM ubuntu@gpu-4\nssh_pwauth: false\n"
+              },
+              "name": "cloudinit"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:21:26Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": null,
+          "message": "cannot migrate VMI: PVC thesis-1130-f-vm-root is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode)",
+          "reason": "DisksNotLiveMigratable",
+          "status": "False",
+          "type": "LiveMigratable"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": null,
+          "status": "True",
+          "type": "StorageLiveMigratable"
+        }
+      ],
+      "created": true,
+      "desiredGeneration": 48,
+      "observedGeneration": 48,
+      "printableStatus": "Running",
+      "ready": true,
+      "runStrategy": "Always",
+      "volumeSnapshotStatuses": [
+        {
+          "enabled": false,
+          "name": "root",
+          "reason": "No VolumeSnapshotClass: Volume snapshots are not configured for this StorageClass [] [root]"
+        },
+        {
+          "enabled": false,
+          "name": "cloudinit",
+          "reason": "Snapshot is not supported for this volumeSource type [cloudinit]"
+        }
+      ]
+    }
+  },
+  {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "creationTimestamp": "2026-11-30T07:20:45Z",
+      "generation": 1,
+      "labels": {
+        "vmweave.io/experiment": "thesis-20261130-gpu1-v1"
+      },
+      "name": "thesis-1130-f-backend",
+      "namespace": "vmweave-test-a",
+      "resourceVersion": "44166162",
+      "uid": "965c24b1-ecd0-417b-ad99-33ac88e6b9bf"
+    },
+    "spec": {
+      "automountServiceAccountToken": false,
+      "containers": [
+        {
+          "command": [
+            "bash",
+            "-ec",
+            "apt-get update && apt-get install -y --no-install-recommends rpcbind libelf1 libtirpc3 netbase && mkdir -p /opt/flyt-test && cp /runtime/cricket* /runtime/flyt-* /runtime/libtirpc* /runtime/nvidia-* /opt/flyt-test/ && touch /tmp/backend-ready && sleep infinity"
+          ],
+          "env": [
+            {
+              "name": "NVIDIA_VISIBLE_DEVICES",
+              "value": "k8s.device-plugin.nvidia.com/gpu=GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+            },
+            {
+              "name": "CUDA_VISIBLE_DEVICES",
+              "value": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+            }
+          ],
+          "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "server",
+          "resources": {
+            "requests": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "volumeMounts": [
+            {
+              "mountPath": "/runtime",
+              "name": "runtime"
+            }
+          ]
+        },
+        {
+          "command": [
+            "mongod",
+            "--bind_ip",
+            "127.0.0.1",
+            "--port",
+            "28025",
+            "--dbpath",
+            "/data/db"
+          ],
+          "image": "docker.io/library/mongo@sha256:c53852c00c23ca9f23fc39690350ffa9a80e3642fe8f96879726d8da0abe80a7",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "mongo",
+          "resources": {},
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "volumeMounts": [
+            {
+              "mountPath": "/data/db",
+              "name": "mongo"
+            }
+          ]
+        }
+      ],
+      "dnsPolicy": "ClusterFirst",
+      "enableServiceLinks": true,
+      "nodeName": "gpu-4",
+      "nodeSelector": {
+        "kubernetes.io/hostname": "gpu-4"
+      },
+      "preemptionPolicy": "PreemptLowerPriority",
+      "priority": 0,
+      "restartPolicy": "Never",
+      "runtimeClassName": "nvidia",
+      "schedulerName": "default-scheduler",
+      "securityContext": {},
+      "serviceAccount": "default",
+      "serviceAccountName": "default",
+      "terminationGracePeriodSeconds": 5,
+      "tolerations": [
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/not-ready",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        },
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/unreachable",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": {
+            "path": "/tmp/vmweave-thesis-20261130/flyt-runtime",
+            "type": "Directory"
+          },
+          "name": "runtime"
+        },
+        {
+          "emptyDir": {},
+          "name": "mongo"
+        }
+      ]
+    },
+    "status": {
+      "allocatedResources": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:20:46Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:20:45Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:21:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:21:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T07:20:45Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "containerID": "cri-o://0a4a0b991bb0bc59dee8b04c5bcf25ecff5aeb9c053d375b5325767739427d9a",
+          "image": "docker.io/library/mongo@sha256:c53852c00c23ca9f23fc39690350ffa9a80e3642fe8f96879726d8da0abe80a7",
+          "imageID": "docker.io/library/mongo@sha256:6dad6a5e2addb71d84eb417fcbcba0e11d096669917f8e8c26607cd7b52f9495",
+          "lastState": {},
+          "name": "mongo",
+          "ready": true,
+          "resources": {},
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-11-30T07:21:25Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0
+              ],
+              "uid": 0
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/data/db",
+              "name": "mongo"
+            }
+          ]
+        },
+        {
+          "allocatedResources": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "containerID": "cri-o://18e434a7b7cf09853d9ae17605dbeac245cba6bce3d8ac1c572fbae40cbf38f4",
+          "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+          "imageID": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-11-30T07:20:46Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0
+              ],
+              "uid": 0
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/runtime",
+              "name": "runtime"
+            }
+          ]
+        }
+      ],
+      "hostIP": "192.168.24.21",
+      "hostIPs": [
+        {
+          "ip": "192.168.24.21"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Running",
+      "podIP": "10.85.0.13",
+      "podIPs": [
+        {
+          "ip": "10.85.0.13"
+        }
+      ],
+      "qosClass": "Burstable",
+      "resources": {
+        "requests": {
+          "cpu": "975m",
+          "memory": "1Gi"
+        }
+      },
+      "startTime": "2026-11-30T07:20:45Z"
+    }
+  }
+]

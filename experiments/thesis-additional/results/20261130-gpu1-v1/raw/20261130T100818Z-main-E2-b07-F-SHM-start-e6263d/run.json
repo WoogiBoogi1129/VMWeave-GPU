@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T100818Z-main-E2-b07-F-SHM-start-e6263d",
+  "status": "finished",
+  "start_monotonic_ns": 1486635805851596,
+  "stage": "main_measurement",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.100",
+    "cd /opt/thesis-campaign/main-E2-b07-F-SHM && sudo sh -c 'nohup setsid env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test:/opt/thesis-campaign/build/model-extra/cudnn:/opt/flyt-cuda-libs PYTHONPATH=/opt/thesis-campaign/build/service-extra/python VISION_ROOT=/opt/thesis-campaign/build/service-extra/python/torchvision JAVA_HOME=/opt/thesis-campaign/build/service-extra/java-portable TORCH_CUDNN_V8_API_DISABLED=1 DISABLE_ADDMM_CUDA_LT=1 /opt/torch-venv/bin/python -m ts.model_server --start --foreground --ts-config /opt/thesis-campaign/main-E2-b07-F-SHM/config.properties --model-store /opt/thesis-campaign/build/model-store --models vgg11=vgg11.mar > server.log 2>&1 < /dev/null & echo $! > server.pid'"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T10:08:18.976899+00:00",
+  "end_utc": "2026-11-30T10:08:19.443856+00:00",
+  "duration_ns": 466963446,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "figure": "figure-4-1",
+    "caption_ko": "그림 4-1. 대응 독립 블록의 Native 대비 실행시간비. 기호는 블록 시간비 평균, 오차막대는 표본 표준편차이다. 1보다 클수록 Native보다 느리다.",
+    "sources": [
+      "analysis/main/E1-ratio-summary.json",
+      "analysis/main/E1-paired-ratios.json"
+    ]
+  },
+  {
+    "figure": "figure-4-2",
+    "caption_ko": "그림 4-2. typed 기본 스트림에서 K회 커널 호출과 마지막 동기화 비용 및 P1 배치 패킷/제출 호출 비율. 패킷 카운터에는 준비·워밍업 호출도 포함된다. 양 패널의 두 축은 로그 척도이며 시간 오차막대는 독립 블록 평균의 표본 표준편차이다.",
+    "sources": [
+      "analysis/main/E5b-summary.json",
+      "analysis/main/E5b-blocks.json"
+    ]
+  },
+  {
+    "figure": "figure-4-3",
+    "caption_ko": "그림 4-3. VGG11 FP32 batch 1의 실제 TorchServe 처리량과 성공 요청의 블록별 p95 지연. 오차막대는 독립 블록 간 표준편차이며 요청 수를 독립 반복 수로 세지 않는다. 실제 측정된 비교군만 표시한다.",
+    "sources": [
+      "analysis/main/E2-summary.json",
+      "analysis/main/E2-blocks.json"
+    ]
+  },
+  {
+    "figure": "figure-4-4",
+    "caption_ko": "그림 4-4. 같은 블록의 단독 실행 대비 동시 실행 처리량 유지율. 연산·전송 처리량의 단위는 다르므로 합산하지 않았다. F/P 자원 제어 정책의 차이는 본문에 명시한다.",
+    "sources": [
+      "analysis/main/E4-summary.json",
+      "analysis/main/E4-paired-ratios.json"
+    ]
+  },
+  {
+    "figure": "figure-4-5",
+    "caption_ko": "그림 4-5. 두 한도에서 첫 독립 블록의 실제 할당 단계별 Guest 총량·계상 사용량, HAMi exporter 관측과 PID–Pod UID가 확인된 Worker의 NVML 사용량. 논리적 계상량과 물리 사용량 및 비동기 exporter 관측을 구별한다. 모든 반복의 HAMi·NVML·검산 원자료는 대응 CSV/JSON에 제공한다.",
+    "sources": [
+      "analysis/main/E3-memory-observations.json",
+      "analysis/main/E3-cells.json"
+    ]
+  },
+  {
+    "figure": "figure-4-5-pairs",
+    "caption_ko": "그림 4-5 보조 패널. 방향별 첫 독립 블록의 A/B Guest 계상량, 장치 전체 NVML 사용량과 B 검산 응답시간. 계상 영역이 다른 값을 동일한 제한값으로 해석하지 않는다. 검산 시각은 실제 호스트 관측값이며 0.2초는 sleep 설정일 뿐 정확한 관측 주기가 아니다.",
+    "sources": [
+      "analysis/main/E3-memory-observations.json",
+      "analysis/main/E3-cells.json"
+    ]
+  },
+  {
+    "figure": "figure-4-6",
+    "caption_ko": "그림 4-6. 정상 종료·작업 중 종료의 첫 관측 사례. 선분은 연속 폴링 사이 사건 발생 가능 구간이며 단일 호스트 단조 시계를 사용했다. 겹친 구간으로 사건의 엄격한 선후관계를 주장하지 않는다.",
+    "sources": [
+      "analysis/main/E5a-event-intervals.json",
+      "analysis/main/E5a-cells.json"
+    ]
+  }
+]

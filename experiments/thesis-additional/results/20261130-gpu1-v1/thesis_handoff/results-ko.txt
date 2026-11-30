@@ -1,0 +1,66 @@
+제4장 결과 반영용 국문 초안 — 확보된 본 측정 자료에 한정
+원고 파일을 직접 수정한 것이 아니며 제목·확정 목차·제5장·초록을 새로 작성하지 않았다.
+
+4.2 벤치마크를 이용한 정확성과 실행 오버헤드 평가
+E1의 유효한 측정 셀은 120개이다. 정확성 실패·누락 셀은 analysis/main/E1-invalid.json 및 셀 인벤토리와 함께 확인한다. 내부 워밍업을 독립 표본으로 세지 않고 대응 블록 시간비를 계산했다.
+NW: F-SHM/N 시간비 평균 22.92, 표본 표준편차 10.89, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+NW: P0/N 시간비 평균 63.11, 표본 표준편차 19.43, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+NW: P0/F-SHM 시간비 평균 3.22, 표본 표준편차 1.764, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+LU: F-SHM/N 시간비 평균 16.6, 표본 표준편차 13.02, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+LU: P0/N 시간비 평균 39.22, 표본 표준편차 3.903, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+LU: P0/F-SHM 시간비 평균 3.81, 표본 표준편차 2.513, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SRAD: F-SHM/N 시간비 평균 3.087, 표본 표준편차 0.4705, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SRAD: P0/N 시간비 평균 16.05, 표본 표준편차 3.72, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SRAD: P0/F-SHM 시간비 평균 5.275, 표본 표준편차 1.334, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SC: F-SHM/N 시간비 평균 7.985, 표본 표준편차 1.455, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SC: P0/N 시간비 평균 14.08, 표본 표준편차 2.997, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+SC: P0/F-SHM 시간비 평균 1.759, 표본 표준편차 0.08426, 독립 대응 블록 10개. 근거: analysis/main/E1-paired-ratios.csv.
+E5b는 typed 기본 스트림 진단이며, 동결한 K별 순서 민감 검산과 실제 배치 카운터를 함께 확인한다. 아래 비율은 블록마다 P1/P0를 먼저 계산한 값이다. 1보다 크면 배치 ON의 실행시간이 더 길다. Rodinia 또는 PyTorch의 배치 효과로 해석하지 않는다.
+K=1: P1/P0 시간비 평균 1.047, 표본 표준편차 0.07269, 독립 대응 블록 10개. 근거: analysis/main/E5b-paired-ratios.csv; 패킷·submitted와 개별 실행시간은 E5b-blocks.csv.
+K=10: P1/P0 시간비 평균 0.2119, 표본 표준편차 0.01679, 독립 대응 블록 10개. 근거: analysis/main/E5b-paired-ratios.csv; 패킷·submitted와 개별 실행시간은 E5b-blocks.csv.
+K=100: P1/P0 시간비 평균 0.04159, 표본 표준편차 0.003816, 독립 대응 블록 10개. 근거: analysis/main/E5b-paired-ratios.csv; 패킷·submitted와 개별 실행시간은 E5b-blocks.csv.
+K=1000: P1/P0 시간비 평균 0.02929, 표본 표준편차 0.002561, 독립 대응 블록 10개. 근거: analysis/main/E5b-paired-ratios.csv; 패킷·submitted와 개별 실행시간은 E5b-blocks.csv.
+
+4.3 실제 워크로드의 실행 성능 평가
+단독 forward 호환성과 TorchServe 성능은 표 4-4 및 별도 서비스 원자료로 구분한다. 지원 실패는 CPU fallback이나 모델 구조 변경으로 회피하지 않았다.
+서비스는 VGG11 비-BN, FP32, batch=1, CUDA를 명시적으로 요구하는 단일 handler Worker에서 측정했다. VM의 TorchServe 관리 API는 GPU 자동 탐지 실패로 CPU 장치 메타데이터를 표시하지만 실제 모델 매개변수·입력·출력의 cuda:0와 전체 logits 검산을 별도로 확인했다. 일반 TorchServe GPU 자동 탐지 지원을 주장하지 않는다.
+0.5/2 rps의 공통 부하를 사용했으며, 2 rps는 P0 예비 응답시간에 근거한 높은 부하다. 모든 비교군의 포화 용량을 탐색한 결과가 아니다. 성공 처리량의 분모는 최초 실제 요청 시작부터 최종 응답 또는 오류 완료까지의 유한 요청 구간이므로 입력률보다 조금 높을 수 있다. 지연 분위수는 각 블록의 요청 표본에서 계산하며, 아래 수치는 블록별 분위수의 평균이다. 요청을 독립 반복으로 세지 않는다.
+F-SHM, 입력 0.5 rps: success_throughput_rps의 독립 블록 평균 0.5103, 표본 표준편차 0.000557; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+F-SHM, 입력 0.5 rps: latency_p95_ms의 독립 블록 평균 585.6, 표본 표준편차 49.98; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+F-SHM, 입력 2 rps: success_throughput_rps의 독립 블록 평균 1.996, 표본 표준편차 0.01682; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+F-SHM, 입력 2 rps: latency_p95_ms의 독립 블록 평균 920.4, 표본 표준편차 518.2; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+N, 입력 0.5 rps: success_throughput_rps의 독립 블록 평균 0.5127, 표본 표준편차 1.179e-05; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+N, 입력 0.5 rps: latency_p95_ms의 독립 블록 평균 27.74, 표본 표준편차 0.9665; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+N, 입력 2 rps: success_throughput_rps의 독립 블록 평균 2.016, 표본 표준편차 6.371e-05; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+N, 입력 2 rps: latency_p95_ms의 독립 블록 평균 24.57, 표본 표준편차 0.5354; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+P0, 입력 0.5 rps: success_throughput_rps의 독립 블록 평균 0.5098, 표본 표준편차 0.0001731; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+P0, 입력 0.5 rps: latency_p95_ms의 독립 블록 평균 513.2, 표본 표준편차 16.13; 블록 10개, 요청 400개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+P0, 입력 2 rps: success_throughput_rps의 독립 블록 평균 2.001, 표본 표준편차 0.001275; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+P0, 입력 2 rps: latency_p95_ms의 독립 블록 평균 504, 표본 표준편차 15.2; 블록 10개, 요청 1200개, 전송 오류 0개. 근거: analysis/main/E2-blocks.csv.
+각 블록의 요청 수는 0.5 rps에서 40건, 2 rps에서 120건이다. p95/p99는 성공 요청 지연에 NumPy linear 분위수 보간을 적용했다. 특히 40건의 p99는 표본 상단의 제한된 정보에 의존하므로 안정적인 꼬리 지연 보장으로 해석하지 않는다. p99를 포함한 개별 블록값은 analysis/main/E2-blocks.csv에 제공한다.
+
+4.4 다중 VM 공유 환경의 성능 간섭 평가
+실행한 비교군의 VM별 단독/동시 비율은 analysis/main/E4-paired-ratios.csv를 인용한다. 측정된 연산·전송 처리량은 단위가 달라 합산하지 않는다. 호스트 수신 메시지와 동일 GPU globaltimer 경계 시각으로 관측한 작업 구간 중첩을 제공한다. 경계 사이의 호출·스케줄링 대기까지 포함하므로 하드웨어 동시 커널 실행의 증명과 구별한다.
+F-SHM compute VM A: 처리량 유지율 평균 0.537, 표준편차 0.00292, 독립 블록 5개.
+F-SHM compute VM B: 처리량 유지율 평균 0.5366, 표준편차 0.001329, 독립 블록 5개.
+F-SHM H2D VM A: 처리량 유지율 평균 0.9902, 표준편차 0.1774, 독립 블록 5개.
+F-SHM H2D VM B: 처리량 유지율 평균 0.9899, 표준편차 0.3843, 독립 블록 5개.
+F-SHM D2H VM A: 처리량 유지율 평균 1.006, 표준편차 0.06617, 독립 블록 5개.
+F-SHM D2H VM B: 처리량 유지율 평균 1, 표준편차 0.04598, 독립 블록 5개.
+P0 compute VM A: 처리량 유지율 평균 0.7685, 표준편차 0.05438, 독립 블록 5개.
+P0 compute VM B: 처리량 유지율 평균 0.7952, 표준편차 0.03686, 독립 블록 5개.
+P0 H2D VM A: 처리량 유지율 평균 1.079, 표준편차 0.07608, 독립 블록 5개.
+P0 H2D VM B: 처리량 유지율 평균 1.13, 표준편차 0.1702, 독립 블록 5개.
+P0 D2H VM A: 처리량 유지율 평균 1.115, 표준편차 0.1849, 독립 블록 5개.
+P0 D2H VM B: 처리량 유지율 평균 1.146, 표준편차 0.1271, 독립 블록 5개.
+
+4.5 VM 간 GPU 메모리 사용량 격리 평가
+단일/두 VM 시험 중 원자료가 확보된 셀은 20개이고, 조건의 검산 규칙을 통과한 셀은 20개이다. 의도된 OOM은 실행 실패와 구별한다. 실제 quota, Guest 계상값, HAMi와 NVML 관측을 표 4-5 및 analysis/main/E3-memory-observations.csv에서 대조한다. 논리적 한도의 관측을 물리적 VRAM 분할 보장으로 해석하지 않는다.
+
+4.6 VM 실행 종료와 자원 회수 평가
+normal: 회수와 후속 검산을 통과한 독립 세대 5개, 관측된 회수 완료 시간 평균 39.22초, 표준편차 0.7445초. 실제 폴링 구간 불확실성은 E5a-event-intervals.csv에 별도 제공한다.
+active: 회수와 후속 검산을 통과한 독립 세대 5개, 관측된 회수 완료 시간 평균 40.06초, 표준편차 2.44초. 실제 폴링 구간 불확실성은 E5a-event-intervals.csv에 별도 제공한다.
+
+4.7 결과 종합과 한계
+확인 가능한 주장과 미확보 근거는 표 4-7을 따른다. 수치 우위는 확보한 대응 블록만으로 판단하며 과거 FLYT TCP 기록이나 논문 수치를 빈 셀에 대입하지 않는다. custom PyTorch 빌드의 전체 패치/재빌드 계보가 확보되지 않은 점, Native/VM CPU 배치 및 네트워크 경로 차이, 공유 호스트의 배경 부하, 수집기 자체 비용을 명시한다.
+공유 호스트의 기존 Prometheus 기록에서 CPU 사용률·load·가용 RAM·파일시스템 여유를 수집했다(analysis/background-timeseries.csv). 이는 실험 자체와 다른 작업이 합쳐진 호스트 관측이며 배경 부하만의 인과 효과를 분리하지 않는다. 이 기록으로 표본을 제외하거나 측정 조건을 사후 변경하지 않았다.

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/e4_campaign.py", line 17, in <module>
+    ca=flyt.start('a',out/'A');cb=flyt.start('b',out/'B')
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/flyt_pair_lifecycle.py", line 15, in start
+    script('prepare_flyt_pair_stack.py');script('start_flyt_pair.py');c=json.loads((ROOT/'build'/state).read_text());(out/'identity.json').write_text(json.dumps(c,indent=2))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/flyt_pair_lifecycle.py", line 8, in script
+    p,rc=run('flyt-pair-'+instance+'-'+name,['env','FLYT_INSTANCE='+instance,'python3',str(ROOT/'scripts'/name)],timeout=300);assert rc==0
+                                                                                                                                     ^^^^^
+AssertionError

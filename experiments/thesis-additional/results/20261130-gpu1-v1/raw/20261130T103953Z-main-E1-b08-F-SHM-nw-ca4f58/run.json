@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T103953Z-main-E1-b08-F-SHM-nw-ca4f58",
+  "status": "finished",
+  "start_monotonic_ns": 1488530672118538,
+  "stage": "main_measurement",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.222",
+    "mkdir -p /tmp/flyt-test/main-E1-b08-F-SHM-nw && cd /tmp/flyt-test/main-E1-b08-F-SHM-nw && sudo timeout -k 5 600 env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test EXPERIMENT_REPEATS=4 /tmp/flyt-test/nw 2048 10"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T10:39:53.843173+00:00",
+  "end_utc": "2026-11-30T10:39:56.316218+00:00",
+  "duration_ns": 2473072110,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

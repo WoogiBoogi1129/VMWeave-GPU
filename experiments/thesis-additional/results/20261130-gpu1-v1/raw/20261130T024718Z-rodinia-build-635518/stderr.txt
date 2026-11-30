@@ -1,0 +1,21 @@
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/lud/common/common.c: In function ‘create_matrix_from_file’:
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/lud/common/common.c:51:3: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   51 |   fscanf(fp, "%d\n", &size);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/lud/common/common.c:61:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   61 |           fscanf(fp, "%f ", m+i*size+j);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/streamcluster/streamcluster_cuda_cpu.cpp: In function ‘void outcenterIDs(Points*, long int*, char*)’:
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/streamcluster/streamcluster_cuda_cpu.cpp:746:21: warning: format ‘%u’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long int’ [-Wformat=]
+  746 |       fprintf(fp, "%u\n", centerIDs[i]);
+      |                    ~^     ~~~~~~~~~~~~
+      |                     |                |
+      |                     unsigned int     long int
+      |                    %lu
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/streamcluster/streamcluster_cuda_cpu.cpp: In function ‘void streamCluster(PStream*, long int, long int, int, long int, long int, char*)’:
+/repo/experiments/ai-passthrough/results/20261026-rodinia-steady/src/streamcluster/streamcluster_cuda_cpu.cpp:796:27: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘size_t’ {aka ‘long unsigned int’} [-Wformat=]
+  796 |     fprintf(stderr,"read %d points\n",numRead);
+      |                          ~^           ~~~~~~~
+      |                           |           |
+      |                           int         size_t {aka long unsigned int}
+      |                          %ld

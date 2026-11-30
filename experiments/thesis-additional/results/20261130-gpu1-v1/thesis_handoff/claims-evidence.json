@@ -1,0 +1,38 @@
+[
+  {
+    "claim": "제안 시스템의 실제 VM–SHM–GPU 경로에서 Rodinia 전체 출력 정확성을 검증했다.",
+    "evidence": "analysis/main/E1-blocks.csv 및 raw/main-E1-*/validation.json",
+    "limit": "해당 네 입력·GPU·라이브러리 구성에 한정; 일반 CUDA 완전 지원 주장이 아니다.",
+    "evidence_available": true
+  },
+  {
+    "claim": "typed 기본 스트림에서 배치 패킷과 순서 민감 검산을 함께 확인했다.",
+    "evidence": "analysis/main/E5b-blocks.csv",
+    "limit": "PACKED/Rodinia/PyTorch 배치 효과로 확대하지 않는다.",
+    "evidence_available": true
+  },
+  {
+    "claim": "실제 TorchServe의 성공 처리량·지연·오류와 전체 logits를 기록했다.",
+    "evidence": "analysis/main/E2-blocks.csv",
+    "limit": "채택 모델·고정 단일 입력·FP32 batch1에 한정; 서비스 미지원 비교군은 제외 사유를 명시한다.",
+    "evidence_available": true
+  },
+  {
+    "claim": "HAMi 논리적 할당 한도의 경계·해제·재사용과 다른 VM 검산을 관측했다.",
+    "evidence": "analysis/main/E3-cells.csv, E3-memory-observations.csv",
+    "limit": "물리 VRAM 하드웨어 분할 또는 악의적 접근 방어를 증명하지 않는다.",
+    "evidence_available": true
+  },
+  {
+    "claim": "같은 블록의 단독 대비 두 VM 동시 실행 성능을 비교했다.",
+    "evidence": "analysis/main/E4-paired-ratios.csv",
+    "limit": "실제 측정된 비교군만 해당; F/P 정책 차이와 중첩 관측 수준의 제한이 남는다.",
+    "evidence_available": true
+  },
+  {
+    "claim": "정상/작업 중 VM 종료에서 회수와 후속 새 세대 실행을 연결했다.",
+    "evidence": "analysis/main/E5a-cells.csv, E5a-event-intervals.csv",
+    "limit": "폴링 구간보다 세밀한 사건 순서와 모든 장애 유형에 대한 보장을 주장하지 않는다.",
+    "evidence_available": true
+  }
+]

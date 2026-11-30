@@ -1,0 +1,36 @@
+{
+  "baseline_run": "20261130T134624Z-F-offline-portmapper-baseline-delayed-check-6a78ac",
+  "baseline_returncode": 0,
+  "corrected_run": "20261130T134627Z-F-offline-portmapper-netbase-data-check-af943d",
+  "corrected_returncode": 0,
+  "missing_files": "Initial cached source image lacked netbase data; only /etc/netconfig was extracted. Added protocol/service/RPC lookup data and rpcinfo for actual readiness validation.",
+  "added_netbase_data": [
+    {
+      "file": "protocols",
+      "source": "/etc/protocols",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46",
+      "purpose": "Architecture-independent network service/protocol lookup data; not CUDA or FLYT executable code."
+    },
+    {
+      "file": "services",
+      "source": "/etc/services",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48",
+      "purpose": "Architecture-independent network service/protocol lookup data; not CUDA or FLYT executable code."
+    },
+    {
+      "file": "rpc",
+      "source": "/etc/rpc",
+      "sha256": "21947aae2ea47a87606a95250a973e4a19414bab928c88765d2972d5a49d310e",
+      "purpose": "Architecture-independent network service/protocol lookup data; not CUDA or FLYT executable code."
+    }
+  ],
+  "rpcinfo_source": "localhost/flyt-threeway-server:20261025",
+  "prior_qualification": "raw/20261130T132723Z-E4-offline-qualification-a56bb8",
+  "F_E4_requalification_required": true,
+  "controlled_without_netbase_probe": {
+    "run": "20261130T134650Z-F-offline-portmapper-without-netbase-data-8c9ff3",
+    "returncode": 1
+  },
+  "cause_confirmed_by_controlled_check": true,
+  "baseline_ps_only_limitation": "Process existence alone did not establish reachable TCP/UDP RPC mappings."
+}

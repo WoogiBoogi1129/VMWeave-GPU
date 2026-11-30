@@ -1,0 +1,15 @@
+import subprocess,json,time
+from record import ROOT,run
+s=json.loads((ROOT/'build/flyt-state.json').read_text());ns=s['namespace'];pod='thesis-1130-f-backend'
+base=['kubectl','exec','-n',ns,pod,'-c','server','--','sh','-ec']
+env='env -u LD_PRELOAD CUDA_VISIBLE_DEVICES='+s['gpu_uuid']+' CUDA_MPS_PIPE_DIRECTORY=/run/flyt-mps CUDA_MPS_LOG_DIRECTORY=/tmp/flyt-mps-log LD_LIBRARY_PATH=/opt/flyt-test:/usr/local/cuda/lib64 RUST_LOG=debug '
+steps=[('flyt-library-links','ln -sf /usr/lib/x86_64-linux-gnu/libcuda.so.1 /opt/flyt-test/libcuda.so; ln -sf /usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1 /opt/flyt-test/libnvidia-ml.so'),('flyt-mps-start',env+'/opt/flyt-test/nvidia-cuda-mps-control -d')]
+for name,cmd in steps:
+ p,rc=run(name,base+[cmd],timeout=30)
+ if rc:raise RuntimeError(name)
+for name in ['cluster','node']:
+ p,rc=run('flyt-'+name+'-start',base+['nohup '+env+'/opt/flyt-test/flyt-'+name+'-manager > /tmp/'+name+'.log 2>&1 < /dev/null &'],timeout=20)
+ time.sleep(2)
+p,rc=run('flyt-client-start',s['ssh']+['sudo sh -c "nohup env RUST_LOG=debug /tmp/flyt-test/flyt-client-manager > /tmp/flyt-test/manager.log 2>&1 < /dev/null &"'],timeout=20)
+run('flyt-start-diagnostic',base+['cat /tmp/cluster.log /tmp/node.log; rpcinfo -p; ps -ef'],timeout=20)
+subprocess.run(s['scp']+[str(ROOT/'build/rodinia'/x) for x in ['nw','lu','srad','sc']]+['ubuntu@'+s['ip']+':/tmp/flyt-test/'],check=True)

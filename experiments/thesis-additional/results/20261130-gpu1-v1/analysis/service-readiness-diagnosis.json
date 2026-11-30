@@ -1,0 +1,6 @@
+{
+  "failed_run": "raw/pilot3-E2-b00-F-SHM",
+  "cause": "Ping healthy at05:01:04 before Python worker started05:02:02; first request began05:01:04 and timed out05:02:04 during model loading. This does not demonstrate inference API unsupported.",
+  "fix": "Wait /models/vgg11 exactly1 READY worker up to600s before warmup, all groups same check; keep request timeout60s.",
+  "retry_stage": "pilot4, fresh F generations, prior attempt excluded"
+}

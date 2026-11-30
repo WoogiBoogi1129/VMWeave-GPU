@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/pilot_campaign.py", line 11, in <module>
+    c=start(out);subprocess.run(c['scp']+[str(ROOT/'build/guest'/x) for x in ['batch-probe-v2','sequence-v2.ptx','activity-probe']]+['ubuntu@'+c['ip']+':/tmp/thesis-guest/'],check=True)
+      ^^^^^^^^^^
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/vm_lifecycle.py", line 30, in start
+    else:raise TimeoutError('Own VM start/broker readiness timeout')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: Own VM start/broker readiness timeout

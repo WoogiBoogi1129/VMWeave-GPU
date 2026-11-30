@@ -1,0 +1,11 @@
+{
+  "status": "candidate not executed/adopted",
+  "evidence": "server_cudnn_init takes bypass flag but caller passes restore=0. cudnnCreate stores handle in new_res only; resource_mg_get_or_null reads empty map when bypass=0 and returns NULL. Runtime cuBLAS correctly passes bypass=1 for non-restore.",
+  "candidate": "invert restore argument only; no new API or model changes",
+  "qualification_required": true,
+  "original_selected_server_sha256": "3533300d4d7eef18aa55fdf2b7a01d2e892282422d7d0c264f4588538a4410c6",
+  "original_source_tree_binary_matches_selected": true,
+  "candidate_server_sha256": "7e1fc6a21600a44ba2bddb864c1eef4aea2e345d20b2d75dbbc451d174fa2df1",
+  "change": "server_cudnn_init(restore) -> server_cudnn_init(!restore)",
+  "build_run": "20261130T041921Z-build-flyt-cudnn-handle-candidate-721f8a"
+}

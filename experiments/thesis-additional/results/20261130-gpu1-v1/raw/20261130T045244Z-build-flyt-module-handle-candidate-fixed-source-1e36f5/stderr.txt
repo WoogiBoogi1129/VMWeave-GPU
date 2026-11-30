@@ -1,0 +1,16 @@
+cpu-server-driver.c: In function 'rpc_cudevicegetproperties_1_svc':
+cpu-server-driver.c:860:5: warning: 'cuDeviceGetProperties' is deprecated [-Wdeprecated-declarations]
+  860 |     result->err = cuDeviceGetProperties((CUdevprop*)result->mem_result_u.data.mem_data_val, dev);
+      |     ^~~~~~
+In file included from cpu-server-driver.c:4:
+/usr/local/cuda/include/cuda.h:5821:36: note: declared here
+ 5821 | __CUDA_DEPRECATED CUresult CUDAAPI cuDeviceGetProperties(CUdevprop *prop, CUdevice dev);
+      |                                    ^~~~~~~~~~~~~~~~~~~~~
+cpu-server-driver.c: In function 'rpc_cudevicecomputecapability_1_svc':
+cpu-server-driver.c:870:5: warning: 'cuDeviceComputeCapability' is deprecated [-Wdeprecated-declarations]
+  870 |     result->err = cuDeviceComputeCapability(&(result->dint_result_u.data.i1),
+      |     ^~~~~~
+In file included from cpu-server-driver.c:4:
+/usr/local/cuda/include/cuda.h:5855:36: note: declared here
+ 5855 | __CUDA_DEPRECATED CUresult CUDAAPI cuDeviceComputeCapability(int *major, int *minor, CUdevice dev);
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~

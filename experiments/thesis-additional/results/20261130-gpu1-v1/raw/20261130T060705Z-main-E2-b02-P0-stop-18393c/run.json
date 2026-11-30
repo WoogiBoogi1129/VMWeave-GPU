@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T060705Z-main-E2-b02-P0-stop-18393c",
+  "status": "finished",
+  "start_monotonic_ns": 1472162039017470,
+  "stage": "main_measurement",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.249",
+    "sudo bash -c '/bin/kill -TERM -- -$(cat /opt/thesis-campaign/main-E2-b02-P0/server.pid)'"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T06:07:05.210063+00:00",
+  "end_utc": "2026-11-30T06:07:05.726999+00:00",
+  "duration_ns": 516940067,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

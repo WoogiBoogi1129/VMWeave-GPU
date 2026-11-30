@@ -1,0 +1,21 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+gcc -std=gnu11 -I../submodules/libtirpc/install/include/tirpc -I/usr/local/cuda/include -fcommon -O3 -DLOG_LEVEL=LOG_ERROR -c -fpic -o cpu-server-driver.o cpu-server-driver.c -L../submodules/libtirpc/install/lib -L/usr/local/cuda/lib64 -L/usr/local/cuda/lib64/stubs -ltirpc -ldl -lcrypto -lelf  
+gcc -std=gnu11 -I../submodules/libtirpc/install/include/tirpc -I/usr/local/cuda/include -fcommon -O3 -DLOG_LEVEL=LOG_ERROR -o cricket-rpc-server cpu_rpc_prot_xdr.o cpu_rpc_prot_svc_mod.o cpu-server.o cpu-utils.o cpu-server-runtime.o cpu-server-driver.o cpu-server-driver-hidden.o log.o cpu-libwrap.o cpu-server-cusolver.o cpu-server-cublas.o list.o api-recorder.o resource-mg.o cr.o gsched_none.o oob.o cpu-server-mt-memcpy.o cpu-elf2.o cpu-server-nvml.o cpu-server-cudnn.o cpu-server-cublaslt.o cpu-server-mgr-listener.o cpu-server-resource-controller.o gsched_fixed.o device-management.o resource-map.o cpu-server-client-mgr.o cpu-server-ivshmem.o flyt-cr.o server-exe.o -L../submodules/libtirpc/install/lib -L/usr/local/cuda/lib64 -L/usr/local/cuda/lib64/stubs -ltirpc -ldl -lcrypto -lelf  -lcudart -lcusolver -lcuda -lcublas -lrt -lpthread -lnvidia-ml -lcudnn -lcublasLt -Wl,--unresolved-symbols=ignore-in-object-files

@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T041432Z-pilot2-E1-b00-P0-nw-0edea5",
+  "status": "finished",
+  "start_monotonic_ns": 1465409414337142,
+  "stage": "pilot",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.82",
+    "mkdir -p /tmp/thesis-rodinia/pilot2-E1-b00-P0-nw && cd /tmp/thesis-rodinia/pilot2-E1-b00-P0-nw && sudo timeout -k 5 600 env VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 LD_PRELOAD=/opt/vmweave/lib/libvmweave_guest.so LD_LIBRARY_PATH=/opt/vmweave/lib:/tmp/thesis-rodinia EXPERIMENT_REPEATS=1 /tmp/thesis-rodinia/nw 2048 10"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T04:14:32.585390+00:00",
+  "end_utc": "2026-11-30T04:14:36.512532+00:00",
+  "duration_ns": 3927176530,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

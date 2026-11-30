@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-30T17:13:15.278173+00:00",
+  "stage": "delivery validation wrapper, after all measurement/analysis",
+  "initial_archive_checksums_passed": 2,
+  "initial_extracted_file_checksums_passed": 8848,
+  "error": "ModuleNotFoundError: No module named numpy",
+  "cause": "verify_delivery.py resolved the venv Python symlink to /usr/bin/python3, losing venv package context. reproduce_analysis.sh itself preserves the supplied executable path.",
+  "fix": "Use absolute() rather than resolve() for the analysis Python executable. Preserve venv symlink.",
+  "previous_verifier_sha256": "5f868c79990471acc3277ed3c3e3f102c64780f1bbbca6c7e2d9f77485de9932",
+  "new_verifier_sha256": "364a4999bb336b8976d9fede426d5b01fd9e7925d75bf90f4ce200e39c21fa22",
+  "measurement_data_changed": false,
+  "statistical_algorithms_changed": false,
+  "followup": "Rebuild report manifest/archive only, verify raw file manifest unchanged, then fresh extraction and offline reproduction."
+}

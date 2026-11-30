@@ -1,0 +1,27 @@
+{"group": "F-SHM", "stage": "qualification", "model": "densenet121", "weights_enum": "DenseNet121_Weights.IMAGENET1K_V1", "torch": "2.11.0+flyt.cu128", "torchvision": "0.22.1", "cuda": "12.8", "cudnn": 90800, "precision": "FP32", "batch": 1, "not_service_result": true, "not_formal_sample": true, "rtol": 0.0001, "atol": 0.0001, "fallback": false, "loader_limitation": "torchvision package initializer bypassed; model source and operators unmodified", "weights_url": "https://download.pytorch.org/models/densenet121-a639ec97.pth", "model_source_sha256": "39912c1c9c3bea4392446e132a12f2ee53c6b06122c72ea59479290bcb2748ea", "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)", "parameter_count": 7978856, "status": "FAILED", "error": "cuDNN error: CUDNN_STATUS_BAD_PARAM", "traceback": "Traceback (most recent call last):\n  File \"/opt/thesis-campaign/scripts/model_qualification.py\", line 30, in <module>\n    cpu=model(x);model=model.cuda();assert all(p.device.type=='cuda' for p in model.parameters());gpu_x=x.cuda();torch.cuda.synchronize();t=time.monotonic_ns();gpu=model(gpu_x);torch.cuda.synchronize();rec['single_forward_ns']=time.monotonic_ns()-t;assert gpu.device.type=='cuda';gpu=gpu.cpu()\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/thesis-campaign/build/model-extra/python/torchvision/models/densenet.py\", line 213, in forward\n    features = self.features(x)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 253, in forward\n    input = module(input)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/conv.py\", line 553, in forward\n    return self._conv_forward(input, self.weight, self.bias)\n  File \"/opt/torch-venv/lib/python3.10/site-packages/torch/nn/modules/conv.py\", line 548, in _conv_forward\n    return F.conv2d(\nRuntimeError: cuDNN error: CUDNN_STATUS_BAD_PARAM\n"}
+here, pid=1997
+here, send_id=0
+here, htonl pid=-855179264
+here2
+From Control Plane: 10.85.0.195,1,1,/dev/shm/ivshmem-0-ub11.dat#
+sup
+server ip from cmgr: 10.85.0.195
+rpc_id from cmgr: 1
+shm_enable from cmgr: 1
+be from cmgr: /dev/shm/ivshmem-0-ub11.dat
+unix mq id from lib: 0
+shm enabled? 1
+Sending ivshmem req, size: 4
+proc_be_off from cmgr: 1610612736
+proc_be_sz from cmgr: 536870912
+check0
+len shm path: 27
+check
+clnt ivshmem ctx created. mmap VA: 0x7f6dff18b000
+clnttcp_create done.
++03:50:38.405317 [1m[31mERROR[0m: cudnnSetStream failed (result is 2000)	in [4mcpu-client-cudnn.c:189[0m
+api-call-cnt: 11016
+memcpy-api-calls: 728
+Non-memcpy-api-calls: 10288
+ivshmem-memcpy-rpc-call-cnt: 0
+memcpy-sz: 32853096

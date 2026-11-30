@@ -1,0 +1,28 @@
+{
+  "run_id": "20261130T030036Z-guest-inventory-df3532",
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.6",
+    "ls /opt; /opt/torch-venv/bin/python -c \"import torch; print(torch.__version__)\"; uname -a; sha256sum /opt/vmweave/lib/libvmweave_guest.so; sudo journalctl -u vmweave-guest-broker.service --no-pager -n 15"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:00:36.542569+00:00",
+  "end_utc": "2026-11-30T03:00:37.059015+00:00",
+  "duration_ns": 516451494,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

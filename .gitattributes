@@ -41,3 +41,12 @@ experiments/cnn-forward/results/** -text -whitespace
 experiments/cnn-training/results/** -text -whitespace
 experiments/cnn-model/results/** -text -whitespace
 deploy/releases/evidence/v0.5.10/** -text -whitespace
+
+# Thesis additional campaign: copied evidence and checksummed source stay byte-identical.
+experiments/thesis-additional/results/** -text
+experiments/thesis-additional/results/**/raw/** -whitespace
+experiments/thesis-additional/results/**/artifacts/** -whitespace
+experiments/thesis-additional/results/**/scripts/** -whitespace
+# csv.writer used CRLF in these checksummed statistical tables.
+experiments/thesis-additional/results/**/analysis/**/*.csv whitespace=cr-at-eol
+experiments/thesis-additional/results/**/tables/*.csv whitespace=cr-at-eol

@@ -4,6 +4,7 @@
 
 | 결과 묶음 | 내용 |
 |---|---|
+| [2026-11-30~12-01 석사 추가 실험](../../experiments/thesis-additional/README.md) | E1–E5 전체 결과·국문 해석·독립 블록·실패/중단·재현 입력. VGG11 4,800건 정확성 통과; F-SHM/P0 성능 차이와 한계 포함 |
 | [2026-11-13 작은 CNN](../../experiments/cnn-model/README.md) | 두 Conv 블록·ReLU·MaxPool·Linear, MNIST80개 샘플, GPU80 step/1,040개 텐서·독립 검산; 기능 검사 |
 | [2026-11-13 Conv2d backward](../../experiments/cnn-training/README.md) | 입력/가중치 gradient·bias·SGD·누적, GPU216 step/1,302개 텐서 |
 | [2026-11-13 Conv2d forward](../../experiments/cnn-forward/README.md) | legacy forward198개 결과·기본 graph 실패·회귀·복원 |

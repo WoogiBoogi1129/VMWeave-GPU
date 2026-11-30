@@ -1,0 +1,16 @@
+[2026-11-30T06:22:47Z INFO  flyt_node_manager] Connected to resource manager
+[2026-11-30T06:22:47Z INFO  flyt_node_manager::resource_manager_handler] Got send gpu info command
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::resource_manager_handler] Got allocate virt server command
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::resource_manager_handler] Allocating virt server: gpu_id: 0, num_cores: 188, memory: 8589934592
+[2026-11-30T06:22:51Z DEBUG flyt_node_manager::virt_server_manager] create_virt_server: gpu_id: 0, gpu_memory: 8589934592, num_sm_cores: 188
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::virt_server_manager] Starting virt server with rpc_id: 1
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::virt_server_manager] Executing command: CUDA_MPS_ENABLE_PER_CTX_DEVICE_MULTIPROCESSOR_PARTITIONING="1" CUDA_VISIBLE_DEVICES="0" "/opt/flyt-test/cricket-rpc-server" "1" "0" "188" "8589934592" "0"
+COMPAT affinity requested_sm=188 query_status=0 effective_sm=188 memory_limit=8589934592
+prg 99 cricker 1 gpu 0 sm 188 mem 0 mode 0
+welcome to cricket!
+send_type -= 0
++06:22:51.858661 [1m[31mERROR[0m: accessing list out of bounds	in [4mlist.c:209[0m
++06:22:51.858682 [1m[31mERROR[0m: accessing list out of bounds	in [4mlist.c:209[0m
+[2026-11-30T06:22:51Z DEBUG flyt_node_manager::virt_server_manager] Received message from virt server: Some(200)
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::virt_server_manager] Virt server initialized with rpc_id: 1
+[2026-11-30T06:22:51Z INFO  flyt_node_manager::resource_manager_handler] Virt server created: 1

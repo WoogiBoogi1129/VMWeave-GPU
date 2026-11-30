@@ -1,0 +1,24 @@
+batch-probe: OK
+guest-gpu-smoke: OK
+guest_bootstrap.py: OK
+guest_broker.py: OK
+guest_status.py: OK
+install_guest_broker.sh: OK
+libvmweave_guest.so: OK
+sequence.ptx: OK
+source-revision.txt: OK
+vmweave-guest-broker.service: OK
+vmweave_env.py: OK
+vram-probe: OK
+Broker installed for next boot. Add authorized users to group vmweave.
+● vmweave-guest-broker.service - VMWeave persistent GPU session broker
+     Loaded: loaded (/etc/systemd/system/vmweave-guest-broker.service; enabled; vendor preset: enabled)
+     Active: active (running) since Mon 2026-11-30 03:00:36 UTC; 37ms ago
+   Main PID: 1864 (python3)
+      Tasks: 1 (limit: 19135)
+     Memory: 2.7M
+        CPU: 30ms
+     CGroup: /system.slice/vmweave-guest-broker.service
+             └─1864 /usr/bin/python3 /opt/vmweave/control/guest_bootstrap.py
+
+Nov 30 03:00:36 thesis-1130-p-a systemd[1]: Started VMWeave persistent GPU session broker.

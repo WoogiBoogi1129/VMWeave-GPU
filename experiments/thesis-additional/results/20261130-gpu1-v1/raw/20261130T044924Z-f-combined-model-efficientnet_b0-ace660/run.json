@@ -1,0 +1,30 @@
+{
+  "run_id": "20261130T044924Z-f-combined-model-efficientnet_b0-ace660",
+  "status": "finished",
+  "start_monotonic_ns": 1467501573968958,
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.228",
+    "sudo timeout -k 5 180 env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test:/opt/thesis-campaign/build/model-extra/cudnn:/opt/flyt-cuda-libs PYTHONPATH=/opt/thesis-campaign/build/model-extra/python CAMPAIGN_ROOT=/opt/thesis-campaign VISION_ROOT=/opt/thesis-campaign/build/model-extra/python/torchvision RESULT_PREFIX=f-combined-model- GROUP=F-SHM TORCH_CUDNN_V8_API_DISABLED=1 DISABLE_ADDMM_CUDA_LT=1 MODEL_ONLY=efficientnet_b0 /opt/torch-venv/bin/python /opt/thesis-campaign/scripts/model_qualification.py"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T04:49:24.745017+00:00",
+  "end_utc": "2026-11-30T04:50:23.947882+00:00",
+  "duration_ns": 59202879766,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

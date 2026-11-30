@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/run_remaining_e3_e4.py", line 15, in <module>
+    if rc:raise RuntimeError('Stopped without silent retry: '+p.name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Stopped without silent retry: 20261130T121126Z-remaining-e4_campaign-qualification-b3bf17
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/run_remaining_e3_e4.py", line 16, in <module>
+    finally:watch.close()
+            ^^^^^^^^^^^^^
+  File "/home/ubuntu/taeuk/thesis-experiments/20261130-gpu1-v1/scripts/quota_hostkey_watch.py", line 34, in close
+    if self.error:raise RuntimeError(self.error)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: AssertionError('Persistent VM host key differs from verified key: thesis-1130-q-a')

@@ -1,0 +1,3 @@
+E4 candidate uses two owned backend Pods, each with a private MPS pipe directory and the same authorized GPU3. No host-wide MPS daemon or global driver setting is changed.
+NVIDIA official Quick Start, Legacy MPS v2 section, documents multiple control/server pairs using distinct MPS directories: https://docs.nvidia.com/deploy/mps/latest/quick-start.html
+This documentation motivates the candidate only. Actual coexistence, correctness and GPU work-window overlap must pass the E4 qualification before main. Distinct MPS servers may have different scheduling behavior from clients sharing one server; no simultaneous hardware kernel residency or equivalence to HAMi cores50 is assumed. Current driver is580.173.02; no MPS v3 interface is selected.

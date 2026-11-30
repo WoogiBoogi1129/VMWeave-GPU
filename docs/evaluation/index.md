@@ -22,6 +22,10 @@
 정확성 25건·변경 입력 전송 24건과 설정 복구를 확인했다. 제한된 합성 MLP 결과이며
 두 PCIe 사건, 중단 블록 교체, 검산 환경 재구성 및 짧은 Passthrough 측정 구간을 보고서에 공개한다.
 
+[2026-11-30~12-01 추가 실험 E1–E5](thesis-additional-20261130.md)는 같은 GPU3에서 Native·F-SHM·제안 시스템을 비교했다.
+Rodinia 120셀, VGG11 서비스60셀/4,800요청, 메모리20셀, 간섭90셀, 회수10세대, typed 배치80셀을 완료했다.
+응용 성능에서 P0가 불리한 결과와 모델 지원 한계·중단 이력을 함께 공개한다.
+
 ## 재현과 판정
 
 [2026-10-30 내부 Kubernetes 전송·애플리케이션 처리량](../../experiments/nested-k8s-gpu/results/20261030-transfer-app-throughput/REPORT.md)은

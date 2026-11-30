@@ -1,0 +1,132 @@
+{
+  "command": [
+    "ssh",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+    "ubuntu@10.85.0.82",
+    "sudo timeout -k 5 240 env VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 LD_PRELOAD=/opt/vmweave/lib/libvmweave_guest.so LD_LIBRARY_PATH=/opt/vmweave/lib:/tmp/thesis-guest /tmp/thesis-guest/interference-probe D2H 2 5"
+  ],
+  "identity": {
+    "ip": "10.85.0.82",
+    "vm": "thesis-1130-q-a",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "eae1da74-1125-4586-9e0b-91be6c13a55c",
+    "vm_uid": "269f0782-1106-4915-8b85-c8985f2c53fa",
+    "channel_uid": "91abeb84-2be3-4382-8310-75c06221f471",
+    "channel_status": {
+      "allocation": "9c339a2636609ecf5a8bf661527aa8a6",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "ecad70dac8d8c6e906ed62dd24b85b39",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 8192,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "thesis-1130-q-a-91abeb842be3-9c339a26",
+      "sessions": [
+        "69cc1e17be3f9d0dfe7db8ed738be441"
+      ],
+      "vmiUID": "eae1da74-1125-4586-9e0b-91be6c13a55c",
+      "workerPodUID": "aabc8ac5-9fe3-4cfa-ab73-9f31dd92790e"
+    },
+    "worker_uid": "aabc8ac5-9fe3-4cfa-ab73-9f31dd92790e",
+    "worker": "thesis-1130-q-a-91abeb842be3-9c339a26-worker",
+    "ssh": [
+      "ssh",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts",
+      "ubuntu@10.85.0.82"
+    ],
+    "scp": [
+      "scp",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261130-gpu1-v1/known-hosts"
+    ],
+    "ready_ns": 1497955462727399,
+    "start_ns": 1497903245629600
+  },
+  "events": [
+    {
+      "event": "READY",
+      "kind": "D2H",
+      "warmup_iterations": 14,
+      "host_received_ns": 1498128186549163
+    },
+    {
+      "event": "START",
+      "kind": "D2H",
+      "host_received_ns": 1498128188823760
+    },
+    {
+      "event": "MEASURE_END",
+      "kind": "D2H",
+      "iterations": 35,
+      "elapsed_ns": 5069714848,
+      "host_received_ns": 1498133268075504
+    },
+    {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796044793621885152,
+      "end_ns": 1796044798692954176,
+      "host_received_ns": 1498133415802989
+    },
+    {
+      "event": "RESULT",
+      "kind": "D2H",
+      "iterations": 35,
+      "elapsed_ns": 5069714848,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1498133435667963
+    }
+  ],
+  "host_start_send_ns": 1498128186955335,
+  "host_start_sent_ns": 1498128186997893,
+  "returncode": 0,
+  "result": {
+    "event": "RESULT",
+    "kind": "D2H",
+    "iterations": 35,
+    "elapsed_ns": 5069714848,
+    "bytes_per_transfer": 67108864,
+    "gemm_n": 4096,
+    "max_absolute_error": 0,
+    "correct": true,
+    "host_received_ns": 1498133435667963
+  },
+  "valid": true
+}

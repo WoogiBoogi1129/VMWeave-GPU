@@ -1,0 +1,26 @@
+{
+  "run_id": "20261130T031412Z-flyt-owned-stack-stop-ea41bb",
+  "stage": "preparation",
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "thesis-1130-f-backend",
+    "-c",
+    "server",
+    "--",
+    "sh",
+    "-c",
+    "pkill -f \"^/opt/flyt-test/cricket-rpc-server \"; pkill -f \"^/opt/flyt-test/flyt-node-manager$\"; pkill -f \"^/opt/flyt-test/flyt-cluster-manager$\"; kill 422; ipcrm --all; rm -f /tmp/flyt-frontend-socket; rpcbind"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:14:12.494817+00:00",
+  "end_utc": "2026-11-30T03:14:12.760740+00:00",
+  "duration_ns": 265949256,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

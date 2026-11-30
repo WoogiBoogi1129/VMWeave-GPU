@@ -1,0 +1,11 @@
+--- a/cpu/cpu-server-driver.c
++++ b/cpu/cpu-server-driver.c
+@@ -677,7 +677,7 @@
+     }
+ 
+     result->err = cuModuleGetFunction((CUfunction*)&result->ptr_result_u.ptr,
+-                    (CUmodule)module_ptr,
++                    (CUmodule)module_ptr->addr,
+                     name);
+ 
+     if (result->err == 0) {

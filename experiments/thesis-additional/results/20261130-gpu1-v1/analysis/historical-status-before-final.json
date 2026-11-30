@@ -1,0 +1,128 @@
+{
+  "note": "Superseded progress snapshot; stale stage labels do not describe current state.",
+  "snapshot": {
+    "updated_utc": "2026-11-30T17:00:22.349907+00:00",
+    "stage": "main phase1 running; E3 queued sequentially",
+    "formal_measurement_started": true,
+    "E1": "Main120 cells planned; Native/F/P10 independent matched blocks; NW5warmups, others2",
+    "E2": "Main60 cells planned:3groups xVGG11 xbatch1 x2loads x10blocks; all pilot qualifications passed",
+    "E3": "1024/4096 MiB single boundary passed; pair A1024/B4096 pressure passed with B32 checks; main repetitions pending",
+    "E4": "compute/transfer runners built, qualification and main pending",
+    "E5a": "Validated active GPU progress, full reclaim38.948864059s, fresh VMI/Worker followup smoke passed; main repetitions pending",
+    "E5b": "24/24 pilot2 cells correct with actual P1 counters",
+    "resource_state": "GPU3 exclusive sequential campaign; existing workloads preserved",
+    "known_preparation_issues": [
+      "GPU1 excluded by HAMi, switched GPU3 by user approval",
+      "raw guest disk required",
+      "VM MAC pinned to persisted network config for repeat boots",
+      "DiskPressure cleared after deleting owned temporary disk copy; no taint override",
+      "FLYT global LD_PRELOAD caused subprocess initialization recursion; owned VM/backend stopped; use documented library-alias loader and compatibility patch",
+      "readiness test needed sudo to traverse socket directory",
+      "ephemeral /tmp benchmark files restored and SHA verified every fresh P VM generation"
+    ],
+    "resume": "Monitor raw/*main-sequential-phase1-e3*/ and raw/*main-main_campaign*/. run_phase1_then_e3.py runs main phase1 then E3, no overlap. E4 remains unqualified; prepare pair and qualify/freeze after E3.",
+    "protocol_sha256": "1c383cfdf7b232c7b59f98246540780b2a482ac8a691f2588726a0c0930ff9ba",
+    "live_progress": {
+      "utc": "2026-11-30T17:00:22.349907+00:00",
+      "counts": {
+        "E1": {
+          "recorded": 120,
+          "valid": 120,
+          "initial_plan": 120
+        },
+        "E5b": {
+          "recorded": 80,
+          "valid": 80,
+          "initial_plan": 80
+        },
+        "E3": {
+          "recorded": 20,
+          "valid": 20,
+          "initial_plan": 20
+        },
+        "E4": {
+          "recorded": 90,
+          "valid": 90,
+          "initial_plan": 90
+        },
+        "E2": {
+          "recorded": 60,
+          "valid": 60,
+          "initial_plan": 60,
+          "requests": 4800,
+          "correct_successes": 4800,
+          "transport_errors": 0,
+          "incorrect_outputs": 0
+        },
+        "E5a": {
+          "recorded_reclaims": 10,
+          "initial_plan": 10,
+          "generation_smokes_including_initial": 11
+        },
+        "phase1_groups": 30
+      },
+      "recent_running_commands": [],
+      "phase1_execution_finished": true,
+      "E3_execution_finished": true,
+      "completion_requires_final_audit_and_cleanup": true
+    },
+    "storage_guard": {
+      "controller": "scripts/resume_interrupted_campaign.py under user systemd",
+      "sequence": [
+        "finish phase1 and final followup",
+        "retire completed main VM",
+        "restore both idle quota disks with SHA verification",
+        "run E3"
+      ],
+      "old_sequencer_and_guardian_absent": true,
+      "do_not_signal_original_pids": true
+    },
+    "execution_supervision": {
+      "active_measurement_service": "thesis-20261130-e4-f-resume.service",
+      "postmeasurement_service": "thesis-20261130-final-analysis.service",
+      "scope": "user systemd",
+      "sequence": "Resume only F-SHM blocks2\u20134; after all90 E4 cells exist and pass, generate analysis/figures/tables and perform UID-guarded Kubernetes cleanup; delivery review/archives follow."
+    },
+    "E3_readiness_recovery": {
+      "cause": "Reused Pod IP collided with previous dedicated known_hosts entry; original VM key verified before update. Initial E3 readiness timed out; no measured cell existed.",
+      "evidence": "analysis/E3-ssh-ip-reuse-diagnosis.json",
+      "guard": "scripts/quota_hostkey_watch.py, 5s read-only Kubernetes polling; key replacement only after match to previously verified persistent VM key. Measurement harness unchanged."
+    },
+    "estimate": {
+      "as_of_kst": "2026-12-01T00:33:27.252404+09:00",
+      "remaining_F_blocks": 3,
+      "observed_F_block_interval_s": 256.564083,
+      "all_GPU_measurements_expected_finish_kst": "2026-12-01 00:50\u201301:00",
+      "final_verified_delivery_expected_kst": "2026-12-01 01:20\u201302:00",
+      "conditional": "No further SSH/preparation or accuracy failures; previous estimate superseded after F block2 preparation timeout."
+    },
+    "E4_preparation_recovery": {
+      "previous_service_exit": 1,
+      "failed_before_first_probe_READY": true,
+      "measured_main_cells": 0,
+      "cause": "Static CUDA runtime prevented guest API interposition; first cudaMalloc status35. Rebuilt same source with --cudart shared.",
+      "evidence": "analysis/E4-preparation-repair.json",
+      "additional_hostkey_pin_update": "analysis/E4-recreated-VM-hostkeys.json",
+      "status": "P0 main running; F-SHM TCP RPC failure reproduced without netbase lookup data and fixed in controlled CPU-only container check. F fresh qualification scheduled only after P main completes.",
+      "P0_qualification_valid_cells": 9,
+      "static_CUDA_runtime_fix_validated_in_P0": true,
+      "F_S\u041c_network_failure": "Ubuntu repositories unreachable during apt preparation; replaced with dependencies extracted from existing Jammy image and tested in selected Worker image.",
+      "offline_evidence": "analysis/E4-offline-preparation.json",
+      "F_RPC_evidence": "analysis/F-portmapper-offline-diagnosis.json"
+    },
+    "postmeasurement_processing": {
+      "completed_utc": "2026-11-30T15:44:30.183801+00:00",
+      "all_measurement_cells_recorded": true,
+      "offline_analysis_generated": true,
+      "identity_design_audit_passed": true,
+      "owned_Kubernetes_objects_cleanup_finished": true,
+      "remaining": [
+        "Inspect generated figures and final scientific summaries",
+        "Remove only remaining owned temporary files after preserving required artifacts",
+        "Privacy review and final status",
+        "Build archives and verify extraction checksums and offline analysis reproduction"
+      ]
+    },
+    "overall_stage": "measurements_and_analysis_done_delivery_review_pending"
+  }
+}

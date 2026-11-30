@@ -1,0 +1,53 @@
+cpu-client-driver.c: In function 'cuDeviceTotalMem':
+cpu-client-driver.c:37:36: warning: format '%u' expects argument of type 'unsigned int', but argument 4 has type 'u_quad_t' {aka 'long unsigned int'} [-Wformat=]
+   37 |     printf("[rpc] %s = %d, result %u\n", __FUNCTION__, result.err,
+      |                                   ~^
+      |                                    |
+      |                                    unsigned int
+      |                                   %lu
+   38 |                                         result.u64_result_u.u64);
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                            |
+      |                                                            u_quad_t {aka long unsigned int}
+cpu-client-driver.c: In function 'cuMemAlloc':
+cpu-client-driver.c:69:41: warning: format '%p' expects argument of type 'void *', but argument 5 has type 'ptr' {aka 'long unsigned int'} [-Wformat=]
+   69 |     printf("[rpc] %s(%lu) = %d, result %p\n", __FUNCTION__, bytesize, result.err, result.ptr_result_u.ptr);
+      |                                        ~^                                         ~~~~~~~~~~~~~~~~~~~~~~~
+      |                                         |                                                            |
+      |                                         void *                                                       ptr {aka long unsigned int}
+      |                                        %ld
+cpu-client-driver.c: In function 'cuDevicePrimaryCtxRetain':
+cpu-client-driver.c:329:36: warning: format '%p' expects argument of type 'void *', but argument 4 has type 'ptr' {aka 'long unsigned int'} [-Wformat=]
+  329 |     printf("[rpc] %s = %d, result %p\n", __FUNCTION__, result.err,
+      |                                   ~^
+      |                                    |
+      |                                    void *
+      |                                   %ld
+  330 |                                         result.ptr_result_u.ptr);
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                            |
+      |                                                            ptr {aka long unsigned int}
+cpu-client-driver.c: In function 'cuCtxSetCurrent':
+cpu-client-driver.c:371:36: warning: format '%d' expects a matching 'int' argument [-Wformat=]
+  371 |     printf("[rpc] %s = %d, result %d\n", __FUNCTION__, result);
+      |                                   ~^
+      |                                    |
+      |                                    int
+cpu-client-driver.c: In function 'cuCtxGetCurrent':
+cpu-client-driver.c:384:40: warning: format '%p' expects argument of type 'void *', but argument 5 has type 'ptr' {aka 'long unsigned int'} [-Wformat=]
+  384 |     printf("[rpc] %s(%p) = %d, result %p\n", __FUNCTION__, pctx, result.err,
+      |                                       ~^
+      |                                        |
+      |                                        void *
+      |                                       %ld
+  385 |                                         result.ptr_result_u.ptr);
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                            |
+      |                                                            ptr {aka long unsigned int}
+cpu-client-driver.c: In function 'cuModuleGetFunction':
+cpu-client-driver.c:508:44: warning: format '%p' expects argument of type 'void *', but argument 6 has type 'ptr' {aka 'long unsigned int'} [-Wformat=]
+  508 |     printf("[rpc] %s(%p, %s) = %d, result %p\n", __FUNCTION__, hmod, name, result.err, result.ptr_result_u.ptr);
+      |                                           ~^                                           ~~~~~~~~~~~~~~~~~~~~~~~
+      |                                            |                                                              |
+      |                                            void *                                                         ptr {aka long unsigned int}
+      |                                           %ld

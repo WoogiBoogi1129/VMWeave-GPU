@@ -1,0 +1,24 @@
+{
+  "run_id": "20261130T031053Z-p0-loaded-runtime-26dccb",
+  "stage": "preparation",
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "thesis-1130-p-a-d9eb163bdd66-ba392271-worker",
+    "--",
+    "sh",
+    "-c",
+    "for p in /proc/[0-9]*; do if grep -aq vmweave-shm-session-worker \"$p/cmdline\"; then cat \"$p/maps\"; fi; done; cat /etc/ld.so.preload; ls -l /usr/local/vgpu; env | sort"
+  ],
+  "cwd": "/home/ubuntu/taeuk",
+  "start_utc": "2026-11-30T03:10:53.127633+00:00",
+  "end_utc": "2026-11-30T03:10:53.443273+00:00",
+  "duration_ns": 315667198,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

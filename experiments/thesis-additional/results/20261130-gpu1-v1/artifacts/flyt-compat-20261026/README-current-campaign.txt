@@ -1,0 +1,2 @@
+This folder preserves recovered historical compatibility-package provenance and BUILD.md. Its historical test results, quotas, SSH/VM paths and local image tags are not this campaign measurements or portable access settings. Do not run historical qualify.py unchanged.
+Current selected runtime is compatibility package plus three local repairs: ../flyt-cudnn-adoption.json, ../flyt-local-repairs-build.txt, ../flyt-*-candidate.patch. Current measurements are raw/main-* only. Runtime source checksums and available image digests are in artifacts.json.
