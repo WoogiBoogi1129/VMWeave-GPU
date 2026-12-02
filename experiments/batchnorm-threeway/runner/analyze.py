@@ -39,6 +39,7 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     refs={m:np.load(args.refs/('gpu3-native-model-'+m)/'cpu.npy').reshape(1000) for m in MODELS}
     blocks=[]
+    serial={}
     for file in sorted(args.raw.glob(args.stage+'-E2-*/load-*/requests.jsonl.gz')):
         generation=file.parents[1].name
         stage,_,b,tail=generation.split('-',3)
@@ -52,6 +53,11 @@ def main():
         assert len(rows)==load_ctx['offered_requests'] and rate==load_ctx['offered_rate_rps']
         warmup=read_lines(file.parents[1]/'warmup.jsonl.gz')
         assert len(warmup)>=10 and all(correct(r,model,refs[model]) for r in warmup)
+        if generation not in serial:
+            assert all(r['warmup'] for r in warmup)
+            assert all(a['end_ns']<=b['start_ns'] for a,b in zip(warmup,warmup[1:]))
+            serial[generation]=dict(block=int(b[1:]),model=model,group=group,requests=len(warmup),
+                                    median_ms=float(np.median([r['latency_ns']/1e6 for r in warmup])))
         good=[r for r in rows if correct(r,model,refs[model])]
         recorded=json.loads((file.parent/'validation.json').read_text())
         assert len(good)==recorded['success_correct'] and len(rows)==recorded['requests']
@@ -68,6 +74,7 @@ def main():
     if not blocks:
         parser.error('no request data')
     write_csv(args.out/'blocks.csv',blocks)
+    write_csv(args.out/'serial-warmup.csv',list(serial.values()))
     summary=[]
     ratios=[]
     for model in MODELS:

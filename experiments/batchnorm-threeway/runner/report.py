@@ -55,6 +55,24 @@ lines += ['', '시간비가 1보다 작으면 같은 블록과 부하에서 P0�
           '재시도 없이 원래 요청을 집계했다. 개별 요청의 스케줄 대비 전송 지연, '
           '오류 문자열과 HTTP 결과는 원자료에 있다. '
           '[조건별 요약](tables/summary.csv) · [블록별 분포](tables/blocks.csv) · [대응 시간비](tables/paired-ratios.csv)', '']
+with (root/'tables/serial-warmup.csv').open() as f:
+    serial=list(csv.DictReader(f))
+lines += ['', '### 큐가 비어 있을 때의 보조 관측', '',
+          'READY 직후 순차 워밍업에서는 이전 응답을 받은 뒤 다음 요청을 전송했다. '
+          '표는 블록별 워밍업 중앙값의 평균이다. 초기화 직후의 요청도 포함하며, '
+          '본 측정의 지연이나 지속 처리율을 대신하지 않는다. '
+          '[워밍업 블록별 관측](tables/serial-warmup.csv)', '',
+          '| 모델 | Native (ms) | F-SHM (ms) | P0 (ms) |',
+          '|---|---:|---:|---:|']
+for model in dict.fromkeys(row['model'] for row in serial):
+    vals=[]
+    for group in ('N','F-SHM','P0'):
+        medians=[float(row['median_ms']) for row in serial if row['model']==model and row['group']==group]
+        vals.append(fmt(statistics.mean(medians)) if medians else '—')
+    lines.append('| '+model+' | '+' | '.join(vals)+' |')
+lines += ['', '두 본 부하는 같은 서버에서 0.5→2건/s 순서로 실행했다. '
+          '클라이언트가 타임아웃된 요청은 서버에서 처리가 계속될 수 있으므로 '
+          '2건/s 조건에는 앞 부하에서 남은 작업의 영향이 포함될 수 있다.', '']
 # A measurement can fail before producing a request log. Preserve that distinction.
 lines.extend(['![Block-level latency and success fraction](comparison.png)', ''])
 missing = root/'failures.csv'
