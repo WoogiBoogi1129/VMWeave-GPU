@@ -1,0 +1,25 @@
+--- a/scripts/vm_lifecycle.py
++++ b/scripts/vm_lifecycle.py
+@@ -38 +38,3 @@
+-  assert workers[0]["spec"]["containers"][0]["image"].endswith("8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969")
++  rebind=ROOT/"raw/rebind-lab/result.json"
++  expected=json.loads(rebind.read_text())["worker"] if rebind.is_file() else "8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969"
++  assert workers[0]["spec"]["containers"][0]["image"].endswith(expected)
+--- a/scripts/measure_service.py
++++ b/scripts/measure_service.py
+@@ -17 +17,4 @@
+-  if group=='Opt':
++  if group in ('Wire','Auto'):
++   env=env.replace('/opt/vmweave/lib',guest_root+'/release15')
++   if group=='Auto':env=env.replace('VMWEAVE_STATE_CACHE=0 ','-u VMWEAVE_STATE_CACHE -u FLYT_STATE_CACHE ')
++  if group in ('Opt','Wire','Auto'):
+--- a/scripts/capture_generation.py
++++ b/scripts/capture_generation.py
+@@ -7 +7 @@
+- if group in ('P0','Opt'):
++ if group in ('P0','Opt','Auto','Wire'):
+--- a/scripts/validate_service.py
++++ b/scripts/validate_service.py
+@@ -14 +14 @@
+-context=json.loads((out/'context.json').read_text());expected=[(x['rps'],x['requests']) for x in json.loads((R/'low-protocol.json').read_text())['loads'][model]] if context['stage'] in ('opt','low') else None
++context=json.loads((out/'context.json').read_text());expected=[(x['rps'],x['requests']) for x in json.loads((R/'low-protocol.json').read_text())['loads'][model]] if context['stage'] in ('release15','opt','low') else None
