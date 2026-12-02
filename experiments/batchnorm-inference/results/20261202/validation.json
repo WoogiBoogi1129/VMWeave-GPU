@@ -1,0 +1,136 @@
+{
+  "scope": "GPU correctness, local bridge to HAMi session worker",
+  "driver": "580.173.02",
+  "cuda_toolkit": "12.8.93",
+  "cudnn": 90800,
+  "torch": "2.11.0+flyt.cu128",
+  "torchvision": "0.22.1",
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "hami_gpu_memory_MiB": 8192,
+  "hami_gpu_cores_percent": 50,
+  "base_commit": "059dcc1fc6a8e89dc3522b7e6cacbffbfaa76fac",
+  "worker_container": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+  "sha256": {
+    "libvmweave_guest.so": "f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d",
+    "vmweave-shm-session-worker": "6177d3c437e3ef0cbf9a03e3e12a21e4232646a2587ce38ab19e2d0ee33f49cd",
+    "model_qualification.py": "d2234d698862d419425a82489f691dfb70c1cd6ce3b0f2abcedd73927cb34b0a"
+  },
+  "bn_probes": [
+    {
+      "device": "cuda",
+      "shape": [
+        1,
+        64,
+        112,
+        112
+      ],
+      "epsilon": 1e-05,
+      "max_abs_error": 9.5367431640625e-07,
+      "status": "PASS",
+      "seed": 1130,
+      "explicit_stream": false
+    },
+    {
+      "device": "cuda",
+      "shape": [
+        1,
+        32,
+        112,
+        112
+      ],
+      "epsilon": 1e-05,
+      "seed": 1130,
+      "explicit_stream": false,
+      "max_abs_error": 9.5367431640625e-07,
+      "status": "PASS"
+    },
+    {
+      "device": "cuda",
+      "shape": [
+        1,
+        32,
+        112,
+        112
+      ],
+      "epsilon": 1e-05,
+      "seed": 1131,
+      "explicit_stream": true,
+      "max_abs_error": 9.5367431640625e-07,
+      "status": "PASS"
+    }
+  ],
+  "model_checks": [
+    {
+      "model": "resnet18",
+      "worker_bn_success": 20,
+      "logits_checked": 1000,
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "maximum_absolute_error": 4.76837158203125e-06,
+      "cpu_top1": 107,
+      "gpu_top1": 107,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "model_source_sha256": "7499a5059ad7b1a1f8f7543c04b4a13795140fad837c38530b48ff5d9610bf6e",
+      "npy_sha256": {
+        "cpu.npy": "1123d3315341b15408a166a92388c8d03bcf701040bb2d144fe8b29daee0a5fb",
+        "gpu.npy": "2323f38ddd57d816f260393df7376ebea682db12ff9c2e261a9819dbabe4b92e",
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c"
+      },
+      "native_reference_dir": "experiments/thesis-additional/results/20261130-gpu1-v1/raw/gpu3-native-model-resnet18"
+    },
+    {
+      "model": "densenet121",
+      "worker_bn_success": 121,
+      "logits_checked": 1000,
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "maximum_absolute_error": 6.67572021484375e-06,
+      "cpu_top1": 539,
+      "gpu_top1": 539,
+      "weights_sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+      "model_source_sha256": "39912c1c9c3bea4392446e132a12f2ee53c6b06122c72ea59479290bcb2748ea",
+      "npy_sha256": {
+        "cpu.npy": "1ead64a5979ff0ec2e88461bcf97a431db1f733f8135c26d773a754d494ddaa0",
+        "gpu.npy": "a8a67aeb742055ef50d8f7b989caaf3a5ca5154a6b300cd8ff36d96a8dbca5bb",
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c"
+      },
+      "native_reference_dir": "experiments/thesis-additional/results/20261130-gpu1-v1/raw/gpu3-native-model-densenet121"
+    },
+    {
+      "model": "efficientnet_b0",
+      "worker_bn_success": 49,
+      "logits_checked": 1000,
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "maximum_absolute_error": 2.1010637283325195e-06,
+      "cpu_top1": 21,
+      "gpu_top1": 21,
+      "weights_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "model_source_sha256": "e2ac9ea17918185c94b010edf13ca00d8c9c30cb75ce11b007f9783e6a0fbf88",
+      "npy_sha256": {
+        "cpu.npy": "c4aae16ea268cbc3b194abf6b95a2b2f610218be6a25263a7b1454f8c0fb7401",
+        "gpu.npy": "0013c73cf815bf4d14ca7bf305178e9c7eec585578783e9595403da2eeec121b",
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c"
+      },
+      "native_reference_dir": "experiments/thesis-additional/results/20261130-gpu1-v1/raw/gpu3-native-model-efficientnet_b0"
+    },
+    {
+      "model": "vgg11",
+      "worker_bn_success": 0,
+      "logits_checked": 1000,
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "maximum_absolute_error": 4.0531158447265625e-06,
+      "cpu_top1": 904,
+      "gpu_top1": 904,
+      "weights_sha256": "8a7190461cb581dbcbd2c3b58f43cf12a0bca3ccf92898f867e4a9e9b898c464",
+      "model_source_sha256": "8d88c8a18da3b4a01cf9a511090b2f6e0071ba9d468787d5652b7637314b9596",
+      "npy_sha256": {
+        "cpu.npy": "a97e83468436a4fbd291567ef5cc82bb4e93254d7407a103b19cac6c906aba97",
+        "gpu.npy": "da019fc2be64ed7763793c171d5f7021dac6fa2fc5d8605fe2f8612fa7aae5b8",
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c"
+      },
+      "native_reference_dir": "experiments/thesis-additional/results/20261130-gpu1-v1/raw/gpu3-native-model-vgg11"
+    }
+  ]
+}

@@ -193,3 +193,28 @@ Flatten, Linear 분류기의 cross-entropy·backward·SGD 학습을 확인했다
 - legacy FP32 경로만 검증했다. 기본 graph, BatchNorm, AMP, ResNet/YOLO 지원은
   여전히 범위 밖이며 공개 v0.5.9의 지원 범위가 변경된 것은 아니다.
   [CNN 조합 학습 증거](../../experiments/cnn-model/results/20261113/REPORT.md)를 따른다.
+
+## BatchNorm2d 추론 후보 (2026-12-02)
+
+`cudnnBatchNormalizationForwardInference`를 schema1 연산 `0x333c`로
+전달한다. 같은 소스에서 빌드한 Guest shim과 Worker를 함께 사용한다.
+구현은 `scripts/codegen/library_batchnorm.py`에 있다.
+
+- 지원 조합은 `CUDNN_BATCHNORM_SPATIAL`, FP32 packed NCHW, 같은 모양의
+  입력·출력, 채널별 `[1,C,1,1]` 파라미터와 저장된 평균·분산이다.
+  Worker는 세 descriptor와 여섯 GPU 버퍼의 전체 범위를 확인한다.
+- alpha와 beta는 FP32 값으로, epsilon은 FP64 값으로 전송한다.
+  Worker는 호출자가 지정한 cuDNN handle과 여기에 연결된 stream을 사용한다.
+  Worker의 cuDNN 상태를 Guest에 돌려준다.
+- 검증은 PyTorch `eval()`과 `inference_mode()`, legacy cuDNN convolution
+  설정에서 수행한다. BatchNorm 학습·역전파, AMP, NHWC는 별도 지원 과제다.
+- 빌드 후 `bash tests/library_rpc/run.sh <build-directory>`로 RPC 검사를
+  실행한다. 새 shim과 Worker가 구성된 환경에서 다음 명령으로 전체 출력과
+  FP64 CPU 수식의 일치를 검사한다.
+
+```sh
+TORCH_CUDNN_V8_API_DISABLED=1 python3 tests/integration/batchnorm_inference.py --device cuda --channels 64
+TORCH_CUDNN_V8_API_DISABLED=1 python3 tests/integration/batchnorm_inference.py --device cuda --channels 32 --explicit-stream --seed 1131
+```
+
+[세 모델과 VGG11 회귀 검증 결과](../../experiments/batchnorm-inference/results/20261202/REPORT.md)

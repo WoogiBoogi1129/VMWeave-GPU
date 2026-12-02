@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 enum {TENSOR=1,DROPOUT,RNN,RNNDATA,LT,LAYOUT,MATMUL,PREF,FILTER,CONV};
 static struct {uint64_t id;int kind;void *ptr;size_t bytes;struct vmweave_device_ref ref;} objects[4096];
 static uint64_t next_object=UINT64_C(0x5000000000000001);
@@ -74,3 +75,19 @@ static int layout_bytes(uint64_t rows,uint64_t cols,uint64_t ld,size_t *bytes){i
 static int lt_attribute(int attr,size_t bytes,const uint8_t *v){if(bytes!=4)return 0;uint32_t x=vmweave_get(v,4);switch(attr){case CUBLASLT_MATMUL_DESC_TRANSA:case CUBLASLT_MATMUL_DESC_TRANSB:return x<=2;case CUBLASLT_MATMUL_DESC_EPILOGUE:return x==CUBLASLT_EPILOGUE_DEFAULT||x==CUBLASLT_EPILOGUE_BIAS;case CUBLASLT_MATMUL_DESC_POINTER_MODE:return x==CUBLASLT_POINTER_MODE_HOST;case CUBLASLT_MATMUL_DESC_BIAS_DATA_TYPE:return x==CUDA_R_32F;default:return 0;}}
 static int lt_preference(int attr,size_t bytes){switch(attr){case CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES:return bytes==8;case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_A_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_B_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_C_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_D_BYTES:return bytes==4;default:return 0;}}
 static int check_bias(struct vmweave_cuda_session *s,uint64_t id,void *layout){int i=object_index(id);if(i<0)return 0;uint32_t epilogue;size_t got;if(cublasLtMatmulDescGetAttribute(objects[i].ptr,CUBLASLT_MATMUL_DESC_EPILOGUE,&epilogue,sizeof(epilogue),&got))return 0;if(epilogue==CUBLASLT_EPILOGUE_DEFAULT)return 1;uint64_t rows;if(cublasLtMatrixLayoutGetAttribute(layout,CUBLASLT_MATRIX_LAYOUT_ROWS,&rows,sizeof(rows),&got)||rows>SIZE_MAX/4)return 0;void *bias;if(!vmweave_cuda_exec_resolve(s->exec,objects[i].ref,rows*4,&bias))return 0;return cublasLtMatmulDescSetAttribute(objects[i].ptr,CUBLASLT_MATMUL_DESC_BIAS_POINTER,&bias,sizeof(bias))==CUBLAS_STATUS_SUCCESS;}
+/* A singleton axis never advances its pointer. PyTorch can use a different
+ * positive stride on such axes while still describing packed NCHW storage. */
+static size_t packed_bn_bytes(cudnnTensorDescriptor_t desc, int dims[4]){
+    int rank, strides[4];
+    cudnnDataType_t type;
+    if(cudnnGetTensorNdDescriptor(desc,4,&type,&rank,dims,strides) ||
+       rank!=4 || type!=CUDNN_DATA_FLOAT) return 0;
+    size_t elements=1;
+    for(int i=3;i>=0;--i){
+        if(dims[i]<=0 || strides[i]<=0 ||
+           (dims[i]>1 && (size_t)strides[i]!=elements) ||
+           (size_t)dims[i]>SIZE_MAX/elements) return 0;
+        elements *= (size_t)dims[i];
+    }
+    return elements<=SIZE_MAX/sizeof(float) ? elements*sizeof(float) : 0;
+}

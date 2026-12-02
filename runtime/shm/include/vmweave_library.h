@@ -69,5 +69,6 @@ VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterAlgorithmMaxCount=0x3338,
 VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterAlgorithm_v7=0x3339,
 VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterWorkspaceSize=0x333a,
 VMWEAVE_LIB_cudnnConvolutionBackwardFilter=0x333b,
+VMWEAVE_LIB_cudnnBatchNormalizationForwardInference=0x333c,
 };
 #endif

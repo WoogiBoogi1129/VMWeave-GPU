@@ -493,3 +493,22 @@ cudnnStatus_t cudnnConvolutionBackwardFilter(cudnnHandle_t handle,const void *al
  if(!rc){if(got!=sizeof(out)){rc=bad;goto done;}}
  done:pthread_mutex_unlock(&vmweave_guest_lock);return rc;
 }
+cudnnStatus_t cudnnBatchNormalizationForwardInference(cudnnHandle_t handle, cudnnBatchNormMode_t mode,
+    const void *alpha, const void *beta,
+    const cudnnTensorDescriptor_t xd, const void *x,
+    const cudnnTensorDescriptor_t yd, void *y,
+    const cudnnTensorDescriptor_t params, const void *scale, const void *bias,
+    const void *mean, const void *variance, double epsilon){
+ uint8_t p[VMWEAVE_LIBRARY_REQUEST]={0},out[VMWEAVE_LIBRARY_RESPONSE];size_t got=0;int rc=0,bad=CUDNN_STATUS_BAD_PARAM,unsupported=CUDNN_STATUS_NOT_SUPPORTED;pthread_mutex_lock(&vmweave_guest_lock);
+ if (!alpha || !beta || !x || !y || !scale || !bias || !mean || !variance) BAD;
+    if (mode != CUDNN_BATCHNORM_SPATIAL) UNSUP;
+    PUT(0,handle); PUT(1,mode); PUT(2,xd); PUT(3,yd); PUT(4,params);
+    memcpy(p+40,alpha,sizeof(float)); memcpy(p+48,beta,sizeof(float));
+    memcpy(p+56,&epsilon,sizeof(epsilon));
+    REF(8,x,1); REF(10,y,1); REF(12,scale,1); REF(14,bias,1);
+    REF(16,mean,1); REF(18,variance,1);
+ rc=vmweave_guest_exchange(VMWEAVE_LIB_cudnnBatchNormalizationForwardInference,p,sizeof(p),out,sizeof(out),&got);
+ if(rc==999)rc=CUDNN_STATUS_INTERNAL_ERROR;else if(rc==801)rc=unsupported;
+ if(!rc){if(got!=sizeof(out)){rc=bad;goto done;}}
+ done:pthread_mutex_unlock(&vmweave_guest_lock);return rc;
+}

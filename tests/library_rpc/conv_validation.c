@@ -3,6 +3,7 @@
 #include "vmweave_library.h"
 #include <cudnn.h>
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -54,7 +55,75 @@ static uint64_t tensor(int channels){
     SET(3,2);SET(4,channels);SET(5,8);SET(6,8);SET(11,channels*64);SET(12,64);SET(13,8);SET(14,1);
     assert(CALL(cudnnSetTensorNdDescriptor)==0);return id;
 }
+static int bn_calls;
+cudnnStatus_t cudnnBatchNormalizationForwardInference(
+    cudnnHandle_t handle, cudnnBatchNormMode_t mode, const void *alpha,
+    const void *beta, const cudnnTensorDescriptor_t xd, const void *x,
+    const cudnnTensorDescriptor_t yd, void *y, const cudnnTensorDescriptor_t params,
+    const void *scale, const void *bias, const void *mean, const void *variance, double epsilon){
+    assert(handle==(void*)42 && mode==CUDNN_BATCHNORM_SPATIAL && xd && yd && params);
+    assert(*(const float*)alpha==1.25f && *(const float*)beta==.5f && epsilon==.000234);
+    assert(x==input && y==output+4 && scale==weight && bias==weight+12);
+    assert(mean==weight+24 && variance==weight+36);
+    bn_calls++;
+    return CUDNN_STATUS_EXECUTION_FAILED;
+}
+
+static void check_batchnorm(void){
+    uint64_t x=tensor(3), wrong_shape=tensor(4);
+    assert(CALL(cudnnCreateTensorDescriptor)==0);
+    uint64_t params=GET(0);
+    memset(p,0,sizeof(p));
+    SET(0,params); SET(1,CUDNN_DATA_FLOAT); SET(2,4);
+    SET(3,1); SET(4,3); SET(5,1); SET(6,1);
+    SET(11,3); SET(12,1); SET(13,1); SET(14,1);
+    assert(CALL(cudnnSetTensorNdDescriptor)==0);
+    assert(CALL(cudnnCreateTensorDescriptor)==0);
+    uint64_t non_packed=GET(0);
+    SET(0,non_packed); SET(12,2);
+    assert(CALL(cudnnSetTensorNdDescriptor)==0);
+    assert(CALL(cudnnCreateTensorDescriptor)==0);
+    uint64_t half=GET(0);
+    SET(0,half); SET(1,CUDNN_DATA_HALF); SET(12,1);
+    assert(CALL(cudnnSetTensorNdDescriptor)==0);
+    memset(p,0,sizeof(p));
+    SET(0,42); SET(1,CUDNN_BATCHNORM_SPATIAL); SET(2,x); SET(3,x); SET(4,params);
+    float alpha=1.25f, beta=.5f;
+    double epsilon=.000234;
+    memcpy(p+40,&alpha,sizeof(alpha)); memcpy(p+48,&beta,sizeof(beta));
+    memcpy(p+56,&epsilon,sizeof(epsilon));
+    SET(8,10); SET(10,12); SET(11,4);
+    for(int i=0;i<4;i++){SET(12+2*i,11); SET(13+2*i,12*i);}
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_EXECUTION_FAILED);
+    for(int slot=8;slot<=18;slot+=2){
+        uint64_t offset=vmweave_get(p+(slot+1)*8,8);
+        size_t capacity=slot==8?sizeof(input):slot==10?sizeof(output):sizeof(weight);
+        size_t span=slot<=10?sizeof(input):3*sizeof(float);
+        SET(slot+1,capacity-span+1);
+        assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_BAD_PARAM);
+        SET(slot+1,offset);
+    }
+    SET(3,wrong_shape);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_BAD_PARAM);
+    SET(3,x); SET(4,x);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_BAD_PARAM);
+    SET(4,non_packed);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_NOT_SUPPORTED);
+    SET(4,half);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_NOT_SUPPORTED);
+    SET(4,params); SET(0,0);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_BAD_PARAM);
+    SET(0,42); SET(1,CUDNN_BATCHNORM_PER_ACTIVATION);
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_NOT_SUPPORTED);
+    SET(1,CUDNN_BATCHNORM_SPATIAL);
+    epsilon=NAN; memcpy(p+56,&epsilon,sizeof(epsilon));
+    assert(CALL(cudnnBatchNormalizationForwardInference)==CUDNN_STATUS_BAD_PARAM);
+    assert(bn_calls==1);
+    assert(vmweave_library_close()==0);
+    puts("PASS: BatchNorm inference argument roles, FP32 scalars, double epsilon, offsets, full spans, mode, shape and backend status");
+}
 int main(void){
+    check_batchnorm();
     uint64_t x=tensor(3),y=tensor(4);
     assert(CALL(cudnnCreateFilterDescriptor)==0);uint64_t w=GET(0);
     memset(p,0,sizeof(p));SET(0,w);SET(1,CUDNN_DATA_FLOAT);SET(2,CUDNN_TENSOR_NCHW);SET(3,4);SET(4,4);SET(5,3);SET(6,3);SET(7,3);

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 enum {TENSOR=1,DROPOUT,RNN,RNNDATA,LT,LAYOUT,MATMUL,PREF,FILTER,CONV};
 static struct {uint64_t id;int kind;void *ptr;size_t bytes;struct vmweave_device_ref ref;} objects[4096];
 static uint64_t next_object=UINT64_C(0x5000000000000001);
@@ -74,6 +75,22 @@ static int layout_bytes(uint64_t rows,uint64_t cols,uint64_t ld,size_t *bytes){i
 static int lt_attribute(int attr,size_t bytes,const uint8_t *v){if(bytes!=4)return 0;uint32_t x=vmweave_get(v,4);switch(attr){case CUBLASLT_MATMUL_DESC_TRANSA:case CUBLASLT_MATMUL_DESC_TRANSB:return x<=2;case CUBLASLT_MATMUL_DESC_EPILOGUE:return x==CUBLASLT_EPILOGUE_DEFAULT||x==CUBLASLT_EPILOGUE_BIAS;case CUBLASLT_MATMUL_DESC_POINTER_MODE:return x==CUBLASLT_POINTER_MODE_HOST;case CUBLASLT_MATMUL_DESC_BIAS_DATA_TYPE:return x==CUDA_R_32F;default:return 0;}}
 static int lt_preference(int attr,size_t bytes){switch(attr){case CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES:return bytes==8;case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_A_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_B_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_C_BYTES:case CUBLASLT_MATMUL_PREF_MIN_ALIGNMENT_D_BYTES:return bytes==4;default:return 0;}}
 static int check_bias(struct vmweave_cuda_session *s,uint64_t id,void *layout){int i=object_index(id);if(i<0)return 0;uint32_t epilogue;size_t got;if(cublasLtMatmulDescGetAttribute(objects[i].ptr,CUBLASLT_MATMUL_DESC_EPILOGUE,&epilogue,sizeof(epilogue),&got))return 0;if(epilogue==CUBLASLT_EPILOGUE_DEFAULT)return 1;uint64_t rows;if(cublasLtMatrixLayoutGetAttribute(layout,CUBLASLT_MATRIX_LAYOUT_ROWS,&rows,sizeof(rows),&got)||rows>SIZE_MAX/4)return 0;void *bias;if(!vmweave_cuda_exec_resolve(s->exec,objects[i].ref,rows*4,&bias))return 0;return cublasLtMatmulDescSetAttribute(objects[i].ptr,CUBLASLT_MATMUL_DESC_BIAS_POINTER,&bias,sizeof(bias))==CUBLAS_STATUS_SUCCESS;}
+/* A singleton axis never advances its pointer. PyTorch can use a different
+ * positive stride on such axes while still describing packed NCHW storage. */
+static size_t packed_bn_bytes(cudnnTensorDescriptor_t desc, int dims[4]){
+    int rank, strides[4];
+    cudnnDataType_t type;
+    if(cudnnGetTensorNdDescriptor(desc,4,&type,&rank,dims,strides) ||
+       rank!=4 || type!=CUDNN_DATA_FLOAT) return 0;
+    size_t elements=1;
+    for(int i=3;i>=0;--i){
+        if(dims[i]<=0 || strides[i]<=0 ||
+           (dims[i]>1 && (size_t)strides[i]!=elements) ||
+           (size_t)dims[i]>SIZE_MAX/elements) return 0;
+        elements *= (size_t)dims[i];
+    }
+    return elements<=SIZE_MAX/sizeof(float) ? elements*sizeof(float) : 0;
+}
 int vmweave_library_dispatch(struct vmweave_cuda_session *s,const struct vmweave_shm_request *q,struct vmweave_shm_response *response){
 const uint8_t *p=q->input;uint8_t *out=response->output;int rc=CUDNN_STATUS_BAD_PARAM,bad_value=CUDNN_STATUS_BAD_PARAM,unsupported_value=CUDNN_STATUS_NOT_SUPPORTED;
 response->output_bytes=0;response->transport_status=0;response->result_domain=VMWEAVE_RESULT_LIBRARY;
@@ -140,6 +157,26 @@ case VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterAlgorithmMaxCount:{bad_value=C
 case VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterAlgorithm_v7:{bad_value=CUDNN_STATUS_BAD_PARAM;unsupported_value=CUDNN_STATUS_NOT_SUPPORTED;DNN(0,h);OBJ(1,TENSOR,x);OBJ(2,FILTER,w);OBJ(3,CONV,c);OBJ(4,TENSOR,y);if(!conv_valid(x,w,c,y)) UNSUP;if(A(5)<1||A(5)>8) BAD;int n=0;cudnnConvolutionBwdFilterAlgoPerf_t perf[8]={0};rc=cudnnGetConvolutionBackwardFilterAlgorithm_v7(h,x,y,c,w,A(5),&n,perf);if(!rc){if(n<0||n>A(5)) BAD;OUT(0,n);for(int i=0;i<n;i++){OUT(1+6*i,perf[i].algo);OUT(2+6*i,perf[i].status);memcpy(out+8*(3+6*i),&perf[i].time,4);OUT(4+6*i,perf[i].memory);OUT(5+6*i,perf[i].determinism);OUT(6+6*i,perf[i].mathType);}} break;}
 case VMWEAVE_LIB_cudnnGetConvolutionBackwardFilterWorkspaceSize:{bad_value=CUDNN_STATUS_BAD_PARAM;unsupported_value=CUDNN_STATUS_NOT_SUPPORTED;DNN(0,h);OBJ(1,TENSOR,x);OBJ(2,FILTER,w);OBJ(3,CONV,c);OBJ(4,TENSOR,y);if(!conv_valid(x,w,c,y)) UNSUP;if(A(5)>=CUDNN_CONVOLUTION_BWD_FILTER_ALGO_COUNT) BAD;size_t bytes;rc=cudnnGetConvolutionBackwardFilterWorkspaceSize(h,x,y,c,w,A(5),&bytes);if(!rc)OUT(0,bytes); break;}
 case VMWEAVE_LIB_cudnnConvolutionBackwardFilter:{bad_value=CUDNN_STATUS_BAD_PARAM;unsupported_value=CUDNN_STATUS_NOT_SUPPORTED;DNN(0,h);OBJ(1,TENSOR,x);OBJ(2,FILTER,w);OBJ(3,CONV,c);OBJ(4,TENSOR,y);if(!conv_valid(x,w,c,y)) UNSUP;if(A(5)>=CUDNN_CONVOLUTION_BWD_FILTER_ALGO_COUNT) BAD;size_t required=0;rc=cudnnGetConvolutionBackwardFilterWorkspaceSize(h,x,y,c,w,A(5),&required);if(rc)break;if(A(6)<required) BAD;DEV(9,tensor_bytes(x),0,input);DEV(11,filter_bytes(w),0,dw);DEV(13,tensor_bytes(y),0,dy);DEV(15,A(6),A(6)==0,workspace);float alpha,beta;memcpy(&alpha,p+56,4);memcpy(&beta,p+64,4);rc=cudnnConvolutionBackwardFilter(h,&alpha,x,input,y,dy,c,A(5),workspace,A(6),&beta,w,dw); break;}
+case VMWEAVE_LIB_cudnnBatchNormalizationForwardInference:{bad_value=CUDNN_STATUS_BAD_PARAM;unsupported_value=CUDNN_STATUS_NOT_SUPPORTED;
+    DNN(0,handle); OBJ(2,TENSOR,xd); OBJ(3,TENSOR,yd); OBJ(4,TENSOR,params);
+    if (A(1) != CUDNN_BATCHNORM_SPATIAL) UNSUP;
+    int xdims[4], ydims[4], pdims[4];
+    size_t xbytes = packed_bn_bytes(xd,xdims);
+    size_t ybytes = packed_bn_bytes(yd,ydims);
+    size_t pbytes = packed_bn_bytes(params,pdims);
+    if (!xbytes || !ybytes || !pbytes) UNSUP;
+    if (memcmp(xdims,ydims,sizeof(xdims)) || pdims[0]!=1 ||
+        pdims[1]!=xdims[1] || pdims[2]!=1 || pdims[3]!=1) BAD;
+    float alpha,beta;
+    double epsilon;
+    memcpy(&alpha,p+40,sizeof(alpha)); memcpy(&beta,p+48,sizeof(beta));
+    memcpy(&epsilon,p+56,sizeof(epsilon));
+    if (!isfinite(epsilon) || epsilon < CUDNN_BN_MIN_EPSILON) BAD;
+    DEV(8,xbytes,0,x); DEV(10,ybytes,0,y);
+    DEV(12,pbytes,0,scale); DEV(14,pbytes,0,bias);
+    DEV(16,pbytes,0,mean); DEV(18,pbytes,0,variance);
+    rc = cudnnBatchNormalizationForwardInference(handle,CUDNN_BATCHNORM_SPATIAL,
+        &alpha,&beta,xd,x,yd,y,params,scale,bias,mean,variance,epsilon); break;}
 default: response->transport_status=VMWEAVE_SHM_UNSUPPORTED_API;return 0;
 } goto done;
 bad:rc=bad_value;goto done;
