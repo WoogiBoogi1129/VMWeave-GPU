@@ -13,3 +13,5 @@ Broker를 사용하는 Guest 프로세스는 장치 번호와 primary context �
 [캐시 범위와 세션 검증](../runtime/state-cache.md)
 
 [운영 VM 적용 결과 및 검산](../../deploy/releases/evidence/v0.5.15/README.md) · [릴리스 이미지와 Helm digest](../../deploy/releases/v0.5.15.json)
+
+[세 모델의 TorchServe 서비스 지연과 블록별 FLYT 비교](../../experiments/batchnorm-threeway/results/v0.5.15-state-cache/REPORT.md)
