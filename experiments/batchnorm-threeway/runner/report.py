@@ -55,6 +55,20 @@ lines += ['', '시간비가 1보다 작으면 같은 블록과 부하에서 P0�
           '재시도 없이 원래 요청을 집계했다. 개별 요청의 스케줄 대비 전송 지연, '
           '오류 문자열과 HTTP 결과는 원자료에 있다. '
           '[조건별 요약](tables/summary.csv) · [블록별 분포](tables/blocks.csv) · [대응 시간비](tables/paired-ratios.csv)', '']
+lines += ['', '### 모델별 해석', '']
+for model in dict.fromkeys(r['model'] for r in summary):
+    rows={r['group']:r for r in summary if r['model']==model and float(r['rate_rps'])==2.0}
+    if set(rows)!={'N','P0','F-SHM'}:
+        continue
+    rates=', '.join(f"{name} {int(rows[group]['correct'])/int(rows[group]['requests']):.1%}"
+                    for group,name in [('N','Native'),('F-SHM','F-SHM'),('P0','P0')])
+    comparison=''
+    low=paired[model,'0.5']
+    if low:
+        comparison=f' 0.5건/s에서 전건 성공한 {len(low)}개 대응 블록의 P0/F-SHM p95 시간비 평균은 {statistics.mean(low):.3f}였다.'
+    else:
+        comparison=' 0.5건/s에서도 두 VM이 모두 전건 성공한 대응 블록이 없어 이 부하에서 p95 시간비를 추정하지 않았다.'
+    lines.append(f'- **{model}**. 2건/s의 정확 응답률은 {rates}였다.'+comparison)
 with (root/'tables/serial-warmup.csv').open() as f:
     serial=list(csv.DictReader(f))
 lines += ['', '### 큐가 비어 있을 때의 보조 관측', '',
