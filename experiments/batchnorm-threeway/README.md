@@ -2,7 +2,8 @@
 
 ResNet18·DenseNet121·EfficientNet-B0의 같은 FP32 사전학습 가중치와 전처리 입력을 GPU 3에서 Native, FLYT 공유 메모리(F-SHM), VMWeave 0.5.14 기본 구성(P0)으로 서비스했다. 2026-11-30 E2에서 서비스 측정 전에 배제됐던 세 모델을 대상으로 한다. P0의 bulk와 호출 배치는 모두 OFF다.
 
-- [검산·측정 보고서](results/20261202/REPORT.md)
+- [모델별 저부하 3블록 명세](results/20261202-low/protocol.json)
+- [기존 E2 부하의 검산·측정 보고서](results/20261202/REPORT.md)
 - [FLYT RPC 수정과 빌드 방법](patches/README.md)
 - [측정 전 확정한 조건과 실행물 해시](results/20261202/protocol.json)
 - [기존 E2 보고서](../thesis-additional/results/20261130-gpu1-v1/REPORT.md)
@@ -43,4 +44,28 @@ r="$x/results/20261202"
 python3 "$x/runner/analyze.py" --raw "$r/raw" --out /tmp/bn-threeway-main/tables
 diff -r "$r/tables" /tmp/bn-threeway-main/tables
 python3 "$x/runner/plot.py" /tmp/bn-threeway-main
+```
+
+## 모델별 저부하 3블록 재실행
+
+같은 노드 실행 환경에서 아래 패치를 위 스냅샷에 적용한다. 부하를 바꾼 뒤에는 새 stage 이름 `low`로 기록한다. 독립 블록 생성·워밍업·HTTP 전송·출력 검사는 같은 실행기를 사용한다.
+
+```sh
+# x는 저장소의 experiments/batchnorm-threeway 절대 경로, 현재 위치는 준비된 campaign 디렉터리
+patch -p1 < "$x/runner/low-load/runner.patch"
+cp "$x/runner/low-load/low_campaign.py" scripts/
+cp "$x/results/20261202-low/protocol.json" low-protocol.json
+python3 -u scripts/low_campaign.py
+```
+
+원자료를 별도 결과 디렉터리로 export한 뒤 NumPy와 Matplotlib로 집계·그림·보고서를 재생성할 수 있다.
+
+```sh
+r=/tmp/bn-low-results
+mkdir -p "$r"
+cp low-protocol.json "$r/protocol.json"
+python3 "$x/runner/export.py" "$PWD" "$r" --stage low
+python3 "$x/runner/analyze.py" --stage low --raw "$r/raw" --out "$r/tables"
+python3 "$x/runner/low-load/summarize.py" "$r"
+(cd "$r" && sha256sum --quiet -c SHA256SUMS)
 ```

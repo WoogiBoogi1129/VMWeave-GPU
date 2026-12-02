@@ -1,0 +1,102 @@
+{
+  "gpu": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "stack": {
+    "torch": "2.11.0+flyt.cu128",
+    "torchvision": "0.22.1",
+    "torchserve": "0.12.0",
+    "runtime": "v0.5.14",
+    "worker": "sha256:8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969"
+  },
+  "resources": "Native direct single GPU unrestricted, taskset 32-39. Both VMs 8 vCPU, 16GiB, unpinned. F 94 SM/8192MiB via MPS, P0 HAMi 50/8192MiB; P0 bulk and batch disabled. Default FLYT ERROR build; detailed BN trace only during preflight.",
+  "input": "seed 1130, original preprocessed FP32 [1,3,224,224] from E2, one worker, batch one",
+  "precision": "torch.inference_mode, cuDNN enabled, TORCH_CUDNN_V8_API_DISABLED=1, TF32 disabled",
+  "timeout_s": 60,
+  "acceptance": "device cuda:0, matching model name, all 1000 logits vs per-model CPU reference rtol=atol=1e-4. Report timeouts, wrong values and successes separately; no measurement retries to replace failed requests.",
+  "warmup": "Model READY, then >=10 requests and >=2s; separately validate all warmup and measured logits",
+  "statistics": "p95/p99 linear interpolation over correct responses per block. Mean, sample SD across blocks. Correct throughput over first dispatch to last completion. P95 ratios paired only between all-correct blocks.",
+  "order": "Groups and model order rotate by block. On each group generation, newly start each model service. No concurrent GPU service.",
+  "groups": [
+    "N",
+    "F-SHM",
+    "P0"
+  ],
+  "models": [
+    "resnet18",
+    "densenet121",
+    "efficientnet_b0"
+  ],
+  "artifacts": {
+    "build/client/cpu/cricket-client.so": "476f04a3c18f3cf316cbd3cb9351e1308b571d7e567f7094e36aa15dade0e38a",
+    "build/server/cpu/cricket-rpc-server": "83651c6385bdf908946be569ea1ba6b00935f0f643a8e193692a6de8c7911d7c",
+    "build/guest0514/libvmweave_guest.so": "f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d",
+    "build/model-store/densenet121.mar": "20b17b5861c159745c477042466b59fc614d31968f3b41a23f0f86fc6b5e3812",
+    "build/model-store/efficientnet_b0.mar": "4fd4caf2f3b1f008479d3da1cdf8ca0bd77afb80f600da68b9c25f8c55334411",
+    "build/model-store/resnet18.mar": "3fb7e6f774fd59ae7d9176d85d6044688876cb2c4ed9ddfe82f1e103d9eb7ca1",
+    "scripts/campaign_bn.py": "44b60f858dffcc5bbf29bc0bb24813acaa98a61b13936b016ba56bd2837ceb56",
+    "scripts/measure_service.py": "a7aa352dd56e06bea7ddc9054cd288c1a3ea5a3c6b65552aae9b76797eaac66f",
+    "scripts/service_handler.py": "6c42b8189536df15072c1a8d14c111c2368df05d0c1e6741fd04c9f0c012ef83",
+    "scripts/service_load.py": "43fe1637006450c8730f88649a475dabe44513b29a3ed9abd75f61be802eab31",
+    "scripts/validate_service.py": "ea693056549343195281b5f8aa7d6cc840138d765a166bc1315912d8f663c0cb",
+    "scripts/low_campaign.py": "6dfe5216864d888c3890f881bbaf262baf6681981cf03faf4d793da86ca77ee1"
+  },
+  "utc": "2026-12-02T09:54:16.649986+00:00",
+  "stage": "low",
+  "frozen": true,
+  "blocks": 3,
+  "loads": {
+    "resnet18": [
+      {
+        "rps": 0.25,
+        "requests": 8
+      }
+    ],
+    "densenet121": [
+      {
+        "rps": 0.05,
+        "requests": 8
+      }
+    ],
+    "efficientnet_b0": [
+      {
+        "rps": 0.1,
+        "requests": 8
+      }
+    ]
+  },
+  "group_orders": [
+    [
+      "N",
+      "F-SHM",
+      "P0"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "N"
+    ],
+    [
+      "P0",
+      "N",
+      "F-SHM"
+    ]
+  ],
+  "model_orders": [
+    [
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    [
+      "densenet121",
+      "efficientnet_b0",
+      "resnet18"
+    ],
+    [
+      "efficientnet_b0",
+      "resnet18",
+      "densenet121"
+    ]
+  ],
+  "selection": "User prioritized 3 lower-load blocks. Fixed intervals 4, 20, 10 s respectively exceed observed slower VM sequential medians ~1.3, 7.5, 4.2 s. One common offered rate per model across backends. Eight measured requests per model, group and block, 216 total. Timings in ms (host HTTP).",
+  "interpretation": "Primary p95 for continuity with E2; record p50 as a less tail-sensitive companion. Success fraction and actual inter-dispatch spacing/overlapping requests must be reported. Open-loop load; no assumption that all requests complete before next dispatch. Do not pool previous high-load or pilot rows."
+}

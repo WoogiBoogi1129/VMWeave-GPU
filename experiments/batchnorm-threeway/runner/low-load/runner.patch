@@ -1,0 +1,22 @@
+--- a/scripts/campaign_bn.py
++++ b/scripts/campaign_bn.py
+@@ -37,7 +37,8 @@
+    try:
+     if out.exists():raise FileExistsError(out)
+     if group=='F-SHM':reset(c,root/(stem+'-'+model+'-manager'))
+-    results[model]=measure(group,b,stage,model,c,loads)
++    model_loads=loads[model] if isinstance(loads,dict) else loads
++    results[model]=measure(group,b,stage,model,c,model_loads)
+    except Exception as exc:
+     save(root/(stem+'-'+model+'-failure.json'),dict(error=str(exc),trace=traceback.format_exc()));results[model]=False
+    for path in out.glob('load-*/requests.jsonl'):archive(path)
+--- a/scripts/validate_service.py
++++ b/scripts/validate_service.py
+@@ -11,4 +11,6 @@
+   else:incorrect.append(x['request_id'])
+  span=(max(x['end_ns'] for x in rows)-min(x['start_ns'] for x in rows))/1e9;lat=[x['latency_ns']/1e6 for x in good];context=json.loads((folder/'context.json').read_text())
+  cell={'load_rps':context['offered_rate_rps'],'requests':len(rows),'success_correct':len(good),'transport_errors':len(fail),'incorrect_outputs':len(incorrect),'error_request_ids':fail,'incorrect_request_ids':incorrect,'valid_accuracy':len(good)==len(rows) and not incorrect,'completion_span_s':span,'success_throughput_rps':len(good)/span,'latency_mean_ms':float(np.mean(lat)) if lat else None,'latency_p95_ms':float(np.quantile(lat,.95,method='linear')) if lat else None,'latency_p99_ms':float(np.quantile(lat,.99,method='linear')) if lat else None,'quantile_method':'numpy linear; within-block successful requests, not independent samples','max_absolute_output_error':maximum,'dispatch_lateness_max_ms':max(x['dispatch_lateness_ns'] for x in rows)/1e6};cells.append(cell);(folder/'validation.json').write_text(json.dumps(cell,indent=2))
+-context=json.loads((out/'context.json').read_text());result={'experiment':'E2','group':context['group'],'block':context['block'],'stage':context['stage'],'cells':cells,'valid':len(cells)==2 and all(x['valid_accuracy'] for x in cells)};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result));raise SystemExit(0 if result['valid'] else 1)
++context=json.loads((out/'context.json').read_text());expected=[(x['rps'],x['requests']) for x in json.loads((R/'low-protocol.json').read_text())['loads'][model]] if context['stage']=='low' else None
++complete=(sorted((x['load_rps'],x['requests']) for x in cells)==sorted(expected)) if expected else len(cells)==2
++result={'experiment':'E2','group':context['group'],'block':context['block'],'stage':context['stage'],'cells':cells,'valid':complete and all(x['valid_accuracy'] for x in cells)};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result));raise SystemExit(0 if result['valid'] else 1)

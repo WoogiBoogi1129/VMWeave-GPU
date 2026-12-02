@@ -7,7 +7,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('campaign', type=Path)
 parser.add_argument('dest', type=Path)
-parser.add_argument('--stage', choices=['pilot', 'main'], required=True)
+parser.add_argument('--stage', choices=['pilot', 'main', 'low'], required=True)
 args = parser.parse_args()
 raw = args.campaign/'raw'
 for result in sorted(raw.glob(f'{args.stage}-E2-*/result.json')):

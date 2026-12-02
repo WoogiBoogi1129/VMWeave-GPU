@@ -34,7 +34,7 @@ def main():
     parser.add_argument('--raw',type=Path,default=exp/'results/20261202/raw')
     parser.add_argument('--out',type=Path,default=exp/'results/20261202/tables')
     parser.add_argument('--refs',type=Path,default=exp.parent/'thesis-additional/results/20261130-gpu1-v1/raw')
-    parser.add_argument('--stage',choices=['pilot','main'],default='main')
+    parser.add_argument('--stage',choices=['pilot','main','low'],default='main')
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     refs={m:np.load(args.refs/('gpu3-native-model-'+m)/'cpu.npy').reshape(1000) for m in MODELS}
@@ -71,6 +71,16 @@ def main():
                            throughput_rps=len(good)/span,p95_ms=float(np.quantile(lat,.95)) if lat else None,
                            p99_ms=float(np.quantile(lat,.99)) if lat else None,
                            max_dispatch_lateness_ms=max(r['dispatch_lateness_ns'] for r in rows)/1e6))
+        if args.stage=='low':
+            ordered=sorted(rows,key=lambda r:r['start_ns'])
+            overlap=0
+            previous_end=0
+            for r in ordered:
+                overlap+=r['start_ns']<previous_end
+                previous_end=max(previous_end,r['end_ns'])
+            elapsed=(ordered[-1]['start_ns']-ordered[0]['start_ns'])/1e9
+            blocks[-1].update(p50_ms=float(np.median(lat)) if lat else None,
+                              overlap_requests=overlap,actual_dispatch_rps=(len(rows)-1)/elapsed)
     if not blocks:
         parser.error('no request data')
     write_csv(args.out/'blocks.csv',blocks)
@@ -78,7 +88,7 @@ def main():
     summary=[]
     ratios=[]
     for model in MODELS:
-        for rate in (.5,2.):
+        for rate in sorted({r['rate_rps'] for r in blocks if r['model']==model}):
             bygroup={}
             for group in GROUPS:
                 entries=[x for x in blocks if (x['model'],x['group'],x['rate_rps'])==(model,group,rate)]
@@ -91,6 +101,12 @@ def main():
                     values=[x[key] for x in entries if x[key] is not None]
                     entry[key+'_mean']=float(np.mean(values)) if values else None
                     entry[key+'_sd']=float(np.std(values,ddof=1)) if len(values)>1 else None
+                if args.stage=='low':
+                    medians=[x['p50_ms'] for x in entries if x['p50_ms'] is not None]
+                    entry.update(p50_ms_mean=float(np.mean(medians)) if medians else None,
+                                 p50_ms_sd=float(np.std(medians,ddof=1)) if len(medians)>1 else None,
+                                 overlap_requests=sum(x['overlap_requests'] for x in entries),
+                                 actual_dispatch_rps_mean=float(np.mean([x['actual_dispatch_rps'] for x in entries])))
                 summary.append(entry)
             for numerator,denominator in [('F-SHM','N'),('P0','N'),('P0','F-SHM')]:
                 for b in sorted(bygroup[numerator].keys() & bygroup[denominator].keys()):
