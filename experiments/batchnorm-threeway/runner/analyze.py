@@ -56,11 +56,12 @@ def main():
         recorded=json.loads((file.parent/'validation.json').read_text())
         assert len(good)==recorded['success_correct'] and len(rows)==recorded['requests']
         errors=sum(r.get('status')!=200 for r in rows)
+        timeouts=sum('timed out' in str(r.get('error','')).lower() for r in rows)
         wrong=len(rows)-len(good)-errors
         lat=[r['latency_ns']/1e6 for r in good]
         span=(max(r['end_ns'] for r in rows)-min(r['start_ns'] for r in rows))/1e9
         blocks.append(dict(block=int(b[1:]),model=model,group=group,rate_rps=rate,
-                           requests=len(rows),correct=len(good),http_errors=errors,incorrect=wrong,
+                           requests=len(rows),correct=len(good),http_errors=errors,client_timeouts=timeouts,incorrect=wrong,
                            throughput_rps=len(good)/span,p95_ms=float(np.quantile(lat,.95)) if lat else None,
                            p99_ms=float(np.quantile(lat,.99)) if lat else None,
                            max_dispatch_lateness_ms=max(r['dispatch_lateness_ns'] for r in rows)/1e6))
@@ -77,7 +78,7 @@ def main():
                 bygroup[group]={x['block']:x for x in entries}
                 if not entries:continue
                 entry=dict(model=model,rate_rps=rate,group=group,blocks=len(entries))
-                for key in ('requests','correct','http_errors','incorrect'):
+                for key in ('requests','correct','http_errors','client_timeouts','incorrect'):
                     entry[key]=sum(x[key] for x in entries)
                 for key in ('throughput_rps','p95_ms','p99_ms'):
                     values=[x[key] for x in entries if x[key] is not None]

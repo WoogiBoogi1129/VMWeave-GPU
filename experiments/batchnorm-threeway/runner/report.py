@@ -36,7 +36,7 @@ lines = [header, '',
     f"세 구성의 실행이 모두 끝난 블록은 {args.completed_blocks}/10개다. "
     f"현재 보존된 부하 조건 {len(blocks)}개에서 총 {total('requests'):,}건 중 "
     f"{total('correct'):,}건이 전체 logits 검사를 통과했다. "
-    f"HTTP·전송 실패 {total('http_errors'):,}건, 반환된 출력의 검산 실패 {total('incorrect'):,}건이다.",
+    f"HTTP·전송 실패 {total('http_errors'):,}건(클라이언트 timeout {total('client_timeouts'):,}건 포함), 반환된 출력의 검산 실패 {total('incorrect'):,}건이다.",
     '',
     '| 모델 | 목표 요청/s | 구성 | 관측 블록 | 정확 응답/요청 | 성공 응답 p95 (ms, 평균 ± SD) | 성공 처리량 (건/s) |',
     '|---|---:|---|---:|---:|---:|---:|']
