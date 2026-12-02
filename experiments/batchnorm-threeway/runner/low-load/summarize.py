@@ -95,13 +95,20 @@ for m in models:
     fn,_=average_ratio(m,'F-SHM','N')
     pn,_=average_ratio(m,'P0','N')
     pf,n=average_ratio(m,'P0','F-SHM')
-    lines.append(f'| {labels[m]} | {num(fn)} | {num(pn)} | {num(pf)} | {n}/3 |')
+    ratio='—' if pf is None else f'{pf:.3f}'
+    lines.append(f'| {labels[m]} | {num(fn)} | {num(pn)} | {ratio} | {n}/3 |')
 lines += ['', '표는 양쪽이 모두 전건 성공한 블록에서 먼저 시간비를 계산한 후 평균했다.', '']
 for m in models:
     pf,n=average_ratio(m,'P0','F-SHM')
     if pf is not None:
         trend='짧았다' if pf<1 else '길었다'
         lines.append(f"- **{labels[m]}**에서 P0의 p95는 F-SHM 대비 대응 블록 평균 {abs(pf-1)*100:.1f}% {trend}.")
+by={(r['model'],r['group']):r for r in summary}
+if all(float(by[m,'F-SHM']['p50_ms_mean'])<float(by[m,'P0']['p50_ms_mean']) for m in models):
+    lines.extend(['', '세 모델 모두 중앙값(p50)은 F-SHM이 P0보다 짧았다. '
+                  'p95 대응 시간비는 세 모델 모두 1에 가까웠다. '
+                  '블록당 8건, 독립 블록 3개에서 관측한 차이이므로 두 VM의 일관된 꼬리 지연 우위는 판정하기 어렵다. '
+                  'Native의 p95는 모든 모델과 블록에서 두 VM보다 짧았다.'])
 lines += ['', '## 부하와 해석 범위', '',
     '초당 0.5건과 2건을 비교한 기존 부하에서 DenseNet121의 두 VM 모두 시간초과가 발생해 '
     '사용자가 요청한 저부하를 별도 사전 명세로 확정했다. ResNet18은 4초, DenseNet121은 20초, '
