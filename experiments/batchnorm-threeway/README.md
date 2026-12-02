@@ -34,3 +34,13 @@ python3 -u scripts/campaign_bn.py main
 ```
 
 위 단일 추론은 수정 전 FLYT 서비스를 이미 기동하고 패치된 binary를 build에 준비한 상태에서 수행한다. 예비 F-SHM은 그 서버를 재사용했다. 본 측정은 블록·구성별로 서비스를 새로 시작한다. 클러스터 접근 정보는 해당 노드에서 공급한다.
+
+본 측정 원자료가 포함된 버전에서는 아래와 같이 표와 그림을 다시 생성한다. 블록별 응답 오류도 집계에 포함한다.
+
+```sh
+x=experiments/batchnorm-threeway
+r="$x/results/20261202"
+python3 "$x/runner/analyze.py" --raw "$r/raw" --out /tmp/bn-threeway-main/tables
+diff -r "$r/tables" /tmp/bn-threeway-main/tables
+python3 "$x/runner/plot.py" /tmp/bn-threeway-main
+```
