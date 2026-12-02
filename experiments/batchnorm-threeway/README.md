@@ -2,7 +2,7 @@
 
 ResNet18·DenseNet121·EfficientNet-B0의 같은 FP32 사전학습 가중치와 전처리 입력을 GPU 3에서 Native, FLYT 공유 메모리(F-SHM), VMWeave 0.5.14 기본 구성(P0)으로 서비스했다. 2026-11-30 E2에서 서비스 측정 전에 배제됐던 세 모델을 대상으로 한다. P0의 bulk와 호출 배치는 모두 OFF다.
 
-- [모델별 저부하 3블록 명세](results/20261202-low/protocol.json)
+- [모델별 저부하 3블록 결과·해석](results/20261202-low/REPORT.md) · [실험 명세](results/20261202-low/protocol.json)
 - [기존 E2 부하의 검산·측정 보고서](results/20261202/REPORT.md)
 - [FLYT RPC 수정과 빌드 방법](patches/README.md)
 - [측정 전 확정한 조건과 실행물 해시](results/20261202/protocol.json)
@@ -17,6 +17,20 @@ x=experiments/batchnorm-threeway
 python3 "$x/runner/analyze.py" --stage pilot --out /tmp/bn-threeway-pilot
 diff -r "$x/results/20261202/pilot-tables" /tmp/bn-threeway-pilot
 (cd "$x/results/20261202" && sha256sum -c SHA256SUMS)
+```
+
+저부하 측정 자료가 있는 checkout에서는 GPU 없이 같은 표와 그림을 새 경로에서 검산한다. 저장소 루트에서 실행한다.
+
+```sh
+x=experiments/batchnorm-threeway
+r="$x/results/20261202-low"
+t=$(mktemp -d)
+cp -r "$r/raw" "$r/preparation" "$r/protocol.json" "$t/"
+python3 "$x/runner/analyze.py" --stage low --raw "$t/raw" --out "$t/tables"
+python3 "$x/runner/low-load/summarize.py" "$t"
+diff -r "$r/tables" "$t/tables"
+cmp "$r/REPORT.md" "$t/REPORT.md"
+(cd "$r" && sha256sum --quiet -c SHA256SUMS)
 ```
 
 ## 노드에서 서비스 재실행
@@ -64,6 +78,7 @@ python3 -u scripts/low_campaign.py
 r=/tmp/bn-low-results
 mkdir -p "$r"
 cp low-protocol.json "$r/protocol.json"
+cp -r "$x/results/20261202-low/preparation" "$r/"
 python3 "$x/runner/export.py" "$PWD" "$r" --stage low
 python3 "$x/runner/analyze.py" --stage low --raw "$r/raw" --out "$r/tables"
 python3 "$x/runner/low-load/summarize.py" "$r"
