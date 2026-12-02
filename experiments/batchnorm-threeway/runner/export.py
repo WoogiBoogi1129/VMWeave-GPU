@@ -25,6 +25,9 @@ for result in sorted(raw.glob(f'{args.stage}-E2-*/result.json')):
     generation = {k: identity[k] for k in fields if k in identity}
     generation.update({k: context[k] for k in ('group', 'model', 'block', 'stage', 'started_ns')})
     if args.stage=='low' and identity:
+        channel=identity.get('channel_status') or {}
+        if channel:
+            generation['allocation']={k:channel[k] for k in ('gpuUUID','compute','memoryMiB','phase') if k in channel}
         prefix=f"low-b{context['block']:02d}-{context['group']}"
         guest=raw/(prefix+'-guest.json')
         if guest.is_file():

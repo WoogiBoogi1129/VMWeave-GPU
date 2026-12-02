@@ -33,6 +33,21 @@ for row in blocks:
     assert int(row['correct'])+int(row['http_errors'])+int(row['incorrect'])==int(row['requests'])
     gen = root/'raw'/f"low-E2-b{int(row['block']):02d}-{row['group']}-{row['model']}"/'generation.json'
     assert json.loads(gen.read_text())['stage']=='low'
+kernels={g:set() for g in ('F-SHM','P0')}
+for p in (root/'raw').glob('low-E2-*/generation.json'):
+    generation=json.loads(p.read_text())
+    g=generation['group']
+    if g=='N':
+        continue
+    assert generation['guest_verification']['rc']==0 and generation['guest_sync']['rc']==0
+    guest=generation['guest_verification']['output'].splitlines()
+    kernels[g].add(guest[0])
+    artifact='build/client/cpu/cricket-client.so' if g=='F-SHM' else 'build/guest0514/libvmweave_guest.so'
+    assert any(line.startswith(spec['artifacts'][artifact]+'  ') for line in guest)
+    if g=='P0':
+        assert generation['allocation']['gpuUUID']==spec['gpu']
+    else:
+        assert generation['gpu_uuid']==spec['gpu']
 for group, key in [('F-SHM','backend_uid'),('P0','worker_uid')]:
     for ident in ('vmi_uid',key):
         values=[]
@@ -99,6 +114,8 @@ lines += ['', '## 부하와 해석 범위', '',
     'FLYT는 MPS 94 SM·8 GiB, P0는 HAMi 50%·8 GiB다. Native는 loopback, VM은 호스트에서 VM IP로 접근했다. '
     '구성 간 지연 차이에는 이 조건들과 전체 서비스 경로의 비용이 들어간다.',
     '',
+    'Guest 커널도 세대별로 확인했다. F-SHM은 '+', '.join(sorted(kernels['F-SHM']))+
+    ', P0는 '+', '.join(sorted(kernels['P0']))+'였다. 커널 버전 차이가 지연에 미친 영향은 분리하지 않았다.', '',
     '저부하 첫 F-SHM 세대에서는 SSH 연결 전에 Guest가 GRUB에서 정지해 두 번의 준비 실패가 있었다. '
     '원본 디스크를 보존하고 별도 복사본에서 ext4 저널을 복구한 뒤 측정을 시작했다. '
     '시작·종료 시 커널과 실행물 해시 확인, 디스크 동기화는 측정 구간 밖에서 수행했다. '
