@@ -20,3 +20,6 @@ Device Plugin의 allocatable, 실제 GPU 계산 결과를 확인한다.
 롤백 시 중앙 및 Guest Helm의 이전 revision, 이전 Guest 패키지와
 이전 Profile·Request로 복원한다. BatchNorm 추론 검증 범위는 legacy cuDNN,
 FP32 평가 모드이며 학습·역전파와 혼합정밀도는 별도 범위다.
+
+공개 이미지·chart의 [digest 목록](../../deploy/releases/v0.5.14.json)과
+[운영 VM 적용 결과 및 롤백 대상](../../deploy/releases/evidence/v0.5.14/README.md)을 함께 확인한다.

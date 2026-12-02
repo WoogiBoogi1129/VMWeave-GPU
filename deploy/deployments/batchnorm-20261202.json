@@ -1,0 +1,35 @@
+{
+  "dateKST": "2026-12-02",
+  "runtimeRelease": "v0.5.14",
+  "record": "deploy/releases/v0.5.14.json",
+  "guide": "docs/getting-started/release-v0.5.14.md",
+  "previousRecord": "deploy/deployments/default-policy-20261124.json",
+  "node": "gpu-4",
+  "vm": "vmweave-test-b/dp-dev-20261105",
+  "profile": "dp-dev-20261105-v0514",
+  "request": "dp-dev-20261105-v0514",
+  "resources": {
+    "gpuUUID": "GPU-7d708c42-8d4a-16d5-0746-474567157aa3",
+    "memoryMiB": 1024,
+    "compute": 25
+  },
+  "helmReleases": [
+    {
+      "name": "vmweave",
+      "namespace": "vmweave-system",
+      "revision": "24",
+      "status": "deployed",
+      "chart": "vmweave-operator-0.5.14",
+      "app_version": "0.5.14"
+    },
+    {
+      "name": "vmweave-device-plugin",
+      "namespace": "vmweave-device-plugin",
+      "revision": "6",
+      "status": "deployed",
+      "chart": "vmweave-device-plugin-0.1.5",
+      "app_version": "0.1.5"
+    }
+  ],
+  "validation": "deploy/releases/evidence/v0.5.14/validation.json"
+}

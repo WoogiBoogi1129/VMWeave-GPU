@@ -1,0 +1,49 @@
+{
+  "tag": "v0.5.14",
+  "sourceRevision": "fad7788239fa0a2b1620e8ecee7e837d4879862c",
+  "publishedDateKST": "2026-12-02",
+  "releaseURL": "https://github.com/WoogiBoogi1129/VMWeave-GPU/releases/tag/v0.5.14",
+  "images": {
+    "operator": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:3cbec21081eb500d9f87379a1edae10796cc5998123bba6748512f333eb4162d",
+    "helper": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:6c9186c15fb38be89bb0764cb89aef32030c84d385024ac8c87cc0dff42264f3",
+    "worker": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969",
+    "hook": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:7eeb2117d78fd420846768bb91670d451f5ed79825dbd528191ace2885b01255",
+    "guest-artifacts": "ghcr.io/woogiboogi1129/vmweave-guest-artifacts@sha256:dc0189bc210761fd61967e29bb1372968fee8bf44201dcd5af2966546a179ecd",
+    "hami": "ghcr.io/woogiboogi1129/vmweave-hami@sha256:0c5e2089b3b1fe1badd707abbbb9b146aafaf3c379eb2b5284849c61aafa4961",
+    "hami-dra": "ghcr.io/woogiboogi1129/vmweave-hami-dra@sha256:9fd125c7d177e7d84c31ec1419da03ab5f6cbb088a87d544d372b35f9a2b8896"
+  },
+  "chart": {
+    "reference": "oci://ghcr.io/woogiboogi1129/charts/vmweave-operator",
+    "version": "0.5.14",
+    "digest": "sha256:928eaf250551667ce58c4ecc7cce222fcabdf648fe1d5ff76ef83756441db8e2",
+    "packageSHA256": "4c97b97442a890545719a9c6382d9d38b68444046339e98b054fae9c94adff0d"
+  },
+  "guestLibrarySHA256": "f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d",
+  "devicePluginRebuilt": true,
+  "devicePluginRecord": "deploy/releases/device-plugin-v0.1.5.json",
+  "helmReleases": [
+    {
+      "name": "vmweave",
+      "namespace": "vmweave-system",
+      "revision": "24",
+      "status": "deployed",
+      "chart": "vmweave-operator-0.5.14",
+      "app_version": "0.5.14"
+    },
+    {
+      "name": "vmweave-device-plugin",
+      "namespace": "vmweave-device-plugin",
+      "revision": "6",
+      "status": "deployed",
+      "chart": "vmweave-device-plugin-0.1.5",
+      "app_version": "0.1.5"
+    }
+  ],
+  "scope": "FP32 spatial BatchNorm inference in the paired Guest and Worker. Central operator and guest Kubernetes device plugin upgraded; live deployment on gpu-4.",
+  "evidence": "deploy/releases/evidence/v0.5.14/README.md",
+  "validation": "deploy/releases/evidence/v0.5.14/validation.json",
+  "limits": [
+    "FP32 inference with legacy cuDNN convolution. BatchNorm training, mixed precision and TorchServe load are outside this qualification.",
+    "Validation is on one existing VM. No clean-cluster or throughput benchmark."
+  ]
+}

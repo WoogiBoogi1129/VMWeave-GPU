@@ -1,0 +1,284 @@
+{
+  "status": "PASS",
+  "node": "gpu-4",
+  "dateKST": "2026-12-02",
+  "vm": "vmweave-test-b/dp-dev-20261105",
+  "vmUID": "8cb50e87-ceb8-4a35-a92b-fc997bcba16d",
+  "vmiPhase": "Running",
+  "channel": "Ready",
+  "profile": "dp-dev-20261105-v0514",
+  "request": "dp-dev-20261105-v0514",
+  "previousProfile": "dp-dev-20261105-v0513",
+  "resourceBefore": {
+    "gpuUUID": "GPU-7d708c42-8d4a-16d5-0746-474567157aa3",
+    "memoryMiB": 1024,
+    "compute": 25
+  },
+  "resourceAfter": {
+    "gpuUUID": "GPU-7d708c42-8d4a-16d5-0746-474567157aa3",
+    "memoryMiB": 1024,
+    "compute": 25
+  },
+  "slots": 1,
+  "allocatable": "1",
+  "control": [
+    {
+      "name": "vmweave-controller-7b99874ff4-k8m7t",
+      "uid": "99cedb36-bbfb-4355-aac8-6b9a93be50d8",
+      "ready": true,
+      "image": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:3cbec21081eb500d9f87379a1edae10796cc5998123bba6748512f333eb4162d",
+      "imageID": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:3cbec21081eb500d9f87379a1edae10796cc5998123bba6748512f333eb4162d"
+    },
+    {
+      "name": "vmweave-webhook-674f6fb967-w8cm4",
+      "uid": "12e4678d-4137-4c7a-ab5e-78b788323bba",
+      "ready": true,
+      "image": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:3cbec21081eb500d9f87379a1edae10796cc5998123bba6748512f333eb4162d",
+      "imageID": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:3cbec21081eb500d9f87379a1edae10796cc5998123bba6748512f333eb4162d"
+    }
+  ],
+  "worker": {
+    "name": "dp-dev-20261105-0fff9dc70843-5ba75758-worker",
+    "uid": "87743093-a4f7-4270-a78a-78d2b9113042",
+    "ready": true,
+    "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969",
+    "imageID": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969"
+  },
+  "plugin": {
+    "name": "vmweave-device-plugin-btsl7",
+    "uid": "71dd0ad2-8340-4e89-ad85-483dd4e4de1c",
+    "ready": true,
+    "image": "ghcr.io/woogiboogi1129/vmweave-device-plugin@sha256:54e5499541c3cc4c55d88eda5bb957225e4a5ab6cc20500a9dc32000100847fc",
+    "imageID": "ghcr.io/woogiboogi1129/vmweave-device-plugin@sha256:54e5499541c3cc4c55d88eda5bb957225e4a5ab6cc20500a9dc32000100847fc"
+  },
+  "helper": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:6c9186c15fb38be89bb0764cb89aef32030c84d385024ac8c87cc0dff42264f3",
+  "hook": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:7eeb2117d78fd420846768bb91670d451f5ed79825dbd528191ace2885b01255",
+  "workerBinarySHA256": {
+    "/opt/vmweave/bin/flyt-shm-session-worker": "9de6575ae10a4883c8abd0a77b31cc145f6225fb3de1ddc64c5c2a1431e2ce10",
+    "/opt/vmweave/bin/flyt-shm-worker": "e671dc648d171ecdc1d4a237ca238240ba9c8281bb809799bba708254064c353",
+    "/opt/vmweave/bin/vmweave-shm-session-worker": "9de6575ae10a4883c8abd0a77b31cc145f6225fb3de1ddc64c5c2a1431e2ce10",
+    "/opt/vmweave/bin/vmweave-shm-worker": "e671dc648d171ecdc1d4a237ca238240ba9c8281bb809799bba708254064c353",
+    "/usr/local/vgpu/libvgpu.so": "b692d91c9dbb3e29200c688d4bec03c4695c56a773750f97b2def52a469f5765"
+  },
+  "broker": {
+    "ready": true,
+    "activeClient": false,
+    "maxClients": 1,
+    "librarySHA256": "f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d"
+  },
+  "probes": [
+    {
+      "device": "cuda",
+      "shape": [
+        1,
+        64,
+        112,
+        112
+      ],
+      "epsilon": 1e-05,
+      "seed": 1130,
+      "explicit_stream": false,
+      "max_abs_error": 9.5367431640625e-07,
+      "status": "PASS"
+    },
+    {
+      "device": "cuda",
+      "shape": [
+        1,
+        32,
+        112,
+        112
+      ],
+      "epsilon": 1e-05,
+      "seed": 1131,
+      "explicit_stream": true,
+      "max_abs_error": 9.5367431640625e-07,
+      "status": "PASS"
+    }
+  ],
+  "models": [
+    {
+      "model": "resnet18",
+      "status": "PASS",
+      "precision": "FP32",
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "input_sha256": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+      "max_absolute_error": 4.76837158203125e-06,
+      "cpu_top1": 107,
+      "gpu_top1": 107,
+      "hashes": {
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+        "cpu.npy": "1123d3315341b15408a166a92388c8d03bcf701040bb2d144fe8b29daee0a5fb",
+        "gpu.npy": "2323f38ddd57d816f260393df7376ebea682db12ff9c2e261a9819dbabe4b92e"
+      },
+      "bitwiseEqualNativeGPU3": true
+    },
+    {
+      "model": "densenet121",
+      "status": "PASS",
+      "precision": "FP32",
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "weights_sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+      "input_sha256": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+      "max_absolute_error": 6.67572021484375e-06,
+      "cpu_top1": 539,
+      "gpu_top1": 539,
+      "hashes": {
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+        "cpu.npy": "1ead64a5979ff0ec2e88461bcf97a431db1f733f8135c26d773a754d494ddaa0",
+        "gpu.npy": "a8a67aeb742055ef50d8f7b989caaf3a5ca5154a6b300cd8ff36d96a8dbca5bb"
+      },
+      "bitwiseEqualNativeGPU3": true
+    },
+    {
+      "model": "efficientnet_b0",
+      "status": "PASS",
+      "precision": "FP32",
+      "rtol": 0.0001,
+      "atol": 0.0001,
+      "weights_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "input_sha256": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+      "max_absolute_error": 2.1010637283325195e-06,
+      "cpu_top1": 21,
+      "gpu_top1": 21,
+      "hashes": {
+        "input.npy": "cd91f66f744df2d5ec6f459bf9c92c87e6b8fce2f2c71e3d897562944c23418c",
+        "cpu.npy": "c4aae16ea268cbc3b194abf6b95a2b2f610218be6a25263a7b1454f8c0fb7401",
+        "gpu.npy": "0013c73cf815bf4d14ca7bf305178e9c7eec585578783e9595403da2eeec121b"
+      },
+      "bitwiseEqualNativeGPU3": true
+    }
+  ],
+  "guestPodTests": [
+    {
+      "name": "ptx-copy",
+      "result": {
+        "status": "PASS",
+        "scope": "Guest-SHM-HAMi-GPU memory and PTX kernel",
+        "seed": 23,
+        "kernel_repeats": 5190,
+        "copy_bytes": 4096,
+        "active_seconds": 8.000079
+      },
+      "podUID": "15c70c5b-e488-4661-a9c9-3e6f4a44be25",
+      "exitCode": 0,
+      "brokerIdle": true
+    },
+    {
+      "name": "sgemm",
+      "result": {
+        "status": "PASS",
+        "scope": "SGEMM 2x2 full result validation"
+      },
+      "podUID": "d2e06cd9-1afa-48d2-a8f9-b8f67cf91f92",
+      "exitCode": 0,
+      "brokerIdle": true
+    }
+  ],
+  "helm": [
+    {
+      "name": "vmweave",
+      "namespace": "vmweave-system",
+      "revision": "24",
+      "status": "deployed",
+      "chart": "vmweave-operator-0.5.14",
+      "app_version": "0.5.14"
+    },
+    {
+      "name": "vmweave-device-plugin",
+      "namespace": "vmweave-device-plugin",
+      "revision": "6",
+      "status": "deployed",
+      "chart": "vmweave-device-plugin-0.1.5",
+      "app_version": "0.1.5"
+    }
+  ],
+  "publishedSource": "fad7788239fa0a2b1620e8ecee7e837d4879862c",
+  "previousRevisions": {
+    "operator": 23,
+    "devicePlugin": 5
+  },
+  "tagBuildChecks": [
+    {
+      "name": "static-validation",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318595"
+    },
+    {
+      "name": "static-validation",
+      "ref": "device-plugin-v0.1.5",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318587"
+    },
+    {
+      "name": "deployment-chart",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318514"
+    },
+    {
+      "name": "static-validation",
+      "ref": "v0.5.14",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318658"
+    },
+    {
+      "name": "VMWeave guest device plugin",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318533"
+    },
+    {
+      "name": "Documentation",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318613"
+    },
+    {
+      "name": "CPU control plane",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318624"
+    },
+    {
+      "name": "hami-dra-runtime-image",
+      "ref": "v0.5.14",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318529"
+    },
+    {
+      "name": "VMWeave guest device plugin",
+      "ref": "device-plugin-v0.1.5",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318581"
+    },
+    {
+      "name": "deployment-chart",
+      "ref": "v0.5.14",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318545"
+    },
+    {
+      "name": "deployment-images",
+      "ref": "v0.5.14",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318837"
+    },
+    {
+      "name": "hami-runtime-image",
+      "ref": "v0.5.14",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318664"
+    },
+    {
+      "name": "deployment-images",
+      "ref": "main",
+      "result": "success",
+      "url": "https://github.com/WoogiBoogi1129/VMWeave-GPU/actions/runs/46831318668"
+    }
+  ]
+}

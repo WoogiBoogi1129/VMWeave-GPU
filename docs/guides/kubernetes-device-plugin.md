@@ -4,11 +4,7 @@ VMWeave Guest의 기존 GPU quota를 내부 Kubernetes에서 예약하고 연결
 자원은 `vmweave.io/gpu: 1`, 지원 범위는 **할당 컨테이너당 동시 CUDA client 1개**다.
 이 값은 물리 GPU 1개나 추가 VRAM 할당을 의미하지 않는다.
 
-현재 검증 릴리스는 [device-plugin-v0.1.3](https://github.com/WoogiBoogi1129/VMWeave-GPU/releases/tag/device-plugin-v0.1.3)이다.
-[배포물·digest 기록](../../deploy/releases/device-plugin-v0.1.3.json)과
-[공개 배포물의 실제 VM 검증](../../deploy/releases/evidence/v0.5.11/README.md)을 함께 확인한다.
-legacy CNN 경로에는 v0.5.11 Worker와 새 Guest package를 함께 사용한다.
-CNN은 import 전에 `TORCH_CUDNN_V8_API_DISABLED=1`을 명시한다.
+현재 릴리스는 **Device Plugin 0.1.5**와 **VMWeave 0.5.14**다. Guest 패키지와 Worker를 함께 배포한다. legacy CNN 추론은 Torch를 불러오기 전에 `TORCH_CUDNN_V8_API_DISABLED=1`을 설정한다. [이미지·chart digest](../../deploy/releases/device-plugin-v0.1.5.json) · [운영 VM 배포 검증](../../deploy/releases/evidence/v0.5.14/README.md)
 
 ## 고정 2슬롯 모드 (v0.1.3)
 
@@ -75,21 +71,21 @@ Plugin DaemonSet은 선택한 노드에만 설치된다. 내부 클러스터의 
 관리용 hostPath와 root 실행을 허용하는 namespace를 사용한다. 일반 GPU workload는 non-root다.
 실제 GPU가 없는 노드에 임의의 상태 파일을 만들어 자원을 등록하지 않는다.
 
-v0.1.3의 공개 OCI chart 설치 예시는 다음과 같다. Guest package 준비와 실제 GID 확인 후 실행한다.
+v0.1.5의 공개 OCI chart 설치 예시는 다음과 같다. Guest package 준비와 실제 GID 확인 후 실행한다.
 
 ```sh
 helm upgrade --install vmweave-device-plugin \
-  oci://ghcr.io/woogiboogi1129/charts/vmweave-device-plugin --version 0.1.3 \
+  oci://ghcr.io/woogiboogi1129/charts/vmweave-device-plugin --version 0.1.5 \
   --namespace vmweave-device-plugin --create-namespace \
-  --set image.digest=sha256:4db4afad90d8136b8f658c16a696d447e0f3177041bb05ae9da9687034a00209 \
-  --set librarySHA256=08ccac5fb763451e448a68700f6156a6e0eba62950614913fb07c62ba966cfa0 \
+  --set image.digest=sha256:54e5499541c3cc4c55d88eda5bb957225e4a5ab6cc20500a9dc32000100847fc \
+  --set librarySHA256=f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d \
   --set brokerGID=YOUR_VMWEAVE_GID
 ```
 
 Guest package 이미지:
-`ghcr.io/woogiboogi1129/vmweave-device-plugin-guest@sha256:22a0622c2cd3e69d509d244245d06ea7b4aa77a1fdbe06194eabfe8d5cd55e4b`.
+`ghcr.io/woogiboogi1129/vmweave-device-plugin-guest@sha256:6491e3fd464dbfd81c1ba9ddb72cfab0a6961fab735ebcac136b442e227854ad`.
 지원 workload 이미지:
-`ghcr.io/woogiboogi1129/vmweave-device-plugin-workload@sha256:b06c9a274ede9c119987668bf92ce75f38269883bd75ecbdde7ddf72f4df2fe5`.
+`ghcr.io/woogiboogi1129/vmweave-device-plugin-workload@sha256:54ff8cb12131d7f7da8a4f4209341c60ad104d889685b32a27692e2cadecb223`.
 
 ## 일반 사용자 실행
 

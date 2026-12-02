@@ -1,10 +1,11 @@
 # 지원·검증 현황
 
-**현황 색인 갱신: 2026-11-13.** 현재 배포 버전은 [릴리스 색인](../releases/index.md)을 따릅니다.
+**현황 색인 갱신: 2026-12-02.** 현재 배포 버전은 [릴리스 색인](../releases/index.md)을 따릅니다.
 검증은 아래처럼 버전·실행별로 구분합니다. 일부 조건 성공을 전체 호환성·운영 안정성으로 확대하지 않습니다.
 
 | 후속 검증 | 확인 범위 | 근거 |
 |---|---|---|
+| 12/02 v0.5.14·Device Plugin 0.1.5 | 운영 VM의 BatchNorm2d 단독 검사, 사전학습 모델 세 개의 단일 추론 | [배포 결과](../../deploy/releases/evidence/v0.5.14/README.md) |
 | 11/13 v0.5.11·Device Plugin0.1.3 | 고정 2슬롯 후보 GPU 검증·미배치 Worker 회수 수정, 공개 패키지 1슬롯 회귀와 Helm 적용 | [배포 검증](../../deploy/releases/evidence/v0.5.11/README.md) |
 | 11/13 v0.5.10·Device Plugin0.1.2 | 공개 Guest/Worker·Helm 적용, CNN80 step/1,040개 텐서·수동 검산, MLP/LSTM·세션 회수 | [공개 검증](../../deploy/releases/evidence/v0.5.10/README.md) |
 | 11/13 legacy CNN 후보 | Conv2d forward/backward, 두 Conv 블록·ReLU·MaxPool·Linear·SGD, MNIST 일부 기능 검사. 기본 graph·BatchNorm·AMP 제외 | [작은 CNN](../../experiments/cnn-model/README.md), [backward](../../experiments/cnn-training/README.md) |
