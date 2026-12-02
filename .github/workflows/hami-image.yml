@@ -4,7 +4,7 @@ on:
     paths: [runtime/hami/**, images/hami/**, tests/hami/**, deploy/hami/**, .github/workflows/hami-image.yml]
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v*", "republish-hami/v*"]
     paths: [runtime/hami/**, images/hami/**, tests/hami/**, deploy/hami/**, .github/workflows/hami-image.yml]
 permissions:
   contents: read
@@ -14,6 +14,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Select original release source for a publication retry
+        if: startsWith(github.ref, 'refs/tags/republish-hami/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#republish-hami/}"
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch --depth=1 origin "refs/tags/$version:refs/tags/$version"
+          git checkout --detach "refs/tags/$version^{commit}"
       - uses: docker/setup-buildx-action@v3
       - name: Image reference
         id: image
@@ -21,7 +30,8 @@ jobs:
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           tag="$GITHUB_SHA"
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then tag="$GITHUB_REF_NAME"; fi
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then tag="${GITHUB_REF_NAME#republish-hami/}"; fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "name=ghcr.io/${owner}/vmweave-hami:${tag}" >> "$GITHUB_OUTPUT"
       - uses: docker/login-action@v3
         if: startsWith(github.ref, 'refs/tags/')
@@ -36,7 +46,7 @@ jobs:
           load: true
           tags: ${{ steps.image.outputs.name }}
           labels: |
-            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.revision=${{ steps.image.outputs.revision }}
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -44,4 +54,12 @@ jobs:
         run: python3 tests/hami/test_image.py --engine docker --image '${{ steps.image.outputs.name }}'
       - name: Publish tested release image
         if: startsWith(github.ref, 'refs/tags/')
-        run: docker push '${{ steps.image.outputs.name }}'
+        shell: bash
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+        run: |
+          for attempt in 1 2 3; do
+            if docker push "$IMAGE"; then exit 0; fi
+            sleep "$((attempt * 10))"
+          done
+          exit 1
