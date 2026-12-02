@@ -99,6 +99,10 @@ lines += ['', '## 부하와 해석 범위', '',
     'FLYT는 MPS 94 SM·8 GiB, P0는 HAMi 50%·8 GiB다. Native는 loopback, VM은 호스트에서 VM IP로 접근했다. '
     '구성 간 지연 차이에는 이 조건들과 전체 서비스 경로의 비용이 들어간다.',
     '',
+    '저부하 첫 F-SHM 세대에서는 SSH 연결 전에 Guest가 GRUB에서 정지해 두 번의 준비 실패가 있었다. '
+    '원본 디스크를 보존하고 별도 복사본에서 ext4 저널을 복구한 뒤 측정을 시작했다. '
+    '시작·종료 시 커널과 실행물 해시 확인, 디스크 동기화는 측정 구간 밖에서 수행했다. '
+    '[복구와 실행기 변경 기록](preparation/recovery.json)', '',
     '[기존 부하의 독립 1블록 및 FLYT 수정 결과](../20261202/REPORT.md) · '
     '[사전 명세](protocol.json) · [실행물·환경](../20261202/manifest.json) · '
     '[원자료](raw/) · [블록별 검산](tables/blocks.csv) · [대응 비율](tables/paired-ratios.csv)']

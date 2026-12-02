@@ -24,6 +24,14 @@ for result in sorted(raw.glob(f'{args.stage}-E2-*/result.json')):
               'channel_uid', 'gpu_uuid', 'quota_mib', 'compute_units', 'hami')
     generation = {k: identity[k] for k in fields if k in identity}
     generation.update({k: context[k] for k in ('group', 'model', 'block', 'stage', 'started_ns')})
+    if args.stage=='low' and identity:
+        prefix=f"low-b{context['block']:02d}-{context['group']}"
+        guest=raw/(prefix+'-guest.json')
+        if guest.is_file():
+            generation['guest_verification']=json.loads(guest.read_text())
+        sync=raw/(prefix+'-sync.json')
+        if sync.is_file():
+            generation['guest_sync']=json.loads(sync.read_text())
     (target/'generation.json').write_text(json.dumps(generation, indent=2)+'\n')
     for name in ('result.json', 'warmup.jsonl.gz'):
         shutil.copyfile(source/name, target/name)

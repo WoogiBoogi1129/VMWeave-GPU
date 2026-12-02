@@ -1,6 +1,15 @@
 --- a/scripts/campaign_bn.py
 +++ b/scripts/campaign_bn.py
-@@ -37,7 +37,8 @@
+@@ -32,18 +32,26 @@
+   if group=='P0':
+    started=True;c=p.start(root/(stem+'-start'),'bn-threeway-p')
+   if c:stage_store(c)
++  if c and stage=='low':
++   rc=sp.run(c['ssh']+['uname -r; systemctl is-active apt-daily-upgrade.service apt-daily.service; sha256sum /tmp/flyt-test/cricket-client.so /opt/vmweave/lib/libvmweave_guest.so 2>/dev/null; true'],capture_output=True,text=True,timeout=20)
++   save(root/(stem+'-guest.json'),dict(rc=rc.returncode,output=rc.stdout))
++
+   for model in models:
+    out=root/f'{stage}-E2-b{b:02d}-{group}-{model}'
     try:
      if out.exists():raise FileExistsError(out)
      if group=='F-SHM':reset(c,root/(stem+'-'+model+'-manager'))
@@ -10,6 +19,15 @@
     except Exception as exc:
      save(root/(stem+'-'+model+'-failure.json'),dict(error=str(exc),trace=traceback.format_exc()));results[model]=False
     for path in out.glob('load-*/requests.jsonl'):archive(path)
+    if (out/'warmup.jsonl').is_file():archive(out/'warmup.jsonl')
+    print(stage,b,group,model,results[model],flush=True)
+  finally:
++  if c and stage=='low':
++   rc=sp.run(c['ssh']+['sudo sync'],capture_output=True,text=True,timeout=30)
++   save(root/(stem+'-sync.json'),dict(rc=rc.returncode))
+   if started and group=='F-SHM':f.stop('a',root/(stem+'-stop'))
+   if started and group=='P0':p.halt(root/(stem+'-stop'),'bn-threeway-p')
+  valid=all(results.values()) and len(results)==len(models);save(marker,dict(group=group,block=b,valid=valid,models=results));return valid
 --- a/scripts/validate_service.py
 +++ b/scripts/validate_service.py
 @@ -11,4 +11,6 @@

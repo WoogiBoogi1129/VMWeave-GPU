@@ -1,0 +1,10 @@
+{
+  "original_load_protocol": "unchanged",
+  "attempts": 2,
+  "terminated_before_first_f_request": true,
+  "observed": "VMI Running, SSH timeout, serial log empty. VGA console showed GNU GRUB prompt. Ext4 copy reported needs journal recovery.",
+  "repair": "Made a detached copy of root partition, replayed journal with e2fsck -pf, verified e2fsck -fn. Replaced the halted dedicated VM disk with reconstructed copy, retaining original disk separately on the same host.",
+  "campaign_amendment": "After Native block 0 and before first low-load F-SHM/P0 service request. Read guest kernel, package job state and installed hash at generation start; call sync outside timed region before VM halt.",
+  "previous_campaign_bn_sha256": "44b60f858dffcc5bbf29bc0bb24813acaa98a61b13936b016ba56bd2837ceb56",
+  "campaign_bn_sha256": "8508b19b3d931bc52683c04721e0bb671ba2f55787220bcbb31770ae31c2af75"
+}
