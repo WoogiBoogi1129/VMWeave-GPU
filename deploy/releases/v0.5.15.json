@@ -1,0 +1,49 @@
+{
+  "tag": "v0.5.15",
+  "sourceRevision": "3ad230b24989892ac18d4ae31aec3746fb29c11f",
+  "publishedDateKST": "2026-12-02",
+  "releaseURL": "https://github.com/WoogiBoogi1129/VMWeave-GPU/releases/tag/v0.5.15",
+  "images": {
+    "operator": "ghcr.io/woogiboogi1129/vmweave-operator@sha256:6fba81b8bbbd769eeae95316e4ad8fa77c5bd0c3d77bb7d15b43643528791109",
+    "helper": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:ed390e27538f8620744aa457a83357f32bfb62c939bcbd71d63b455c1aabe49f",
+    "worker": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:ed93046f008b9b9dfb00be20f9febd3bf77e044f3d1ce6d1b749b376b998cb70",
+    "hook": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:64d45eaf1b40f4f6f7f4d8fa98601824fe50b3917e3b60abb5dc4d280249a4d5",
+    "guest-artifacts": "ghcr.io/woogiboogi1129/vmweave-guest-artifacts@sha256:8e12ef13db21c9bc43b80c3d2bf0730cd64ecaadcbcdf4387ee867979a066e45",
+    "hami": "ghcr.io/woogiboogi1129/vmweave-hami@sha256:e66e032eebe769362a030e8678b7a3f51b981778fa43ae2f8f8b3b207c7930dc",
+    "hami-dra": "ghcr.io/woogiboogi1129/vmweave-hami-dra@sha256:5c0d5d2d4478dd7bb15a983ea8728771889ee47ab7ef536d778fa425d02af1bb"
+  },
+  "chart": {
+    "reference": "oci://ghcr.io/woogiboogi1129/charts/vmweave-operator",
+    "version": "0.5.15",
+    "digest": "sha256:cbc01b5305b39850e501f11cca19e2f0592d2d982cf1811106b0cec38432e2e1",
+    "packageSHA256": "7c5a98d70f836f70bec9d686931db1831e2f726aaa91d59ecb4be3ae58de2cc8"
+  },
+  "guestLibrarySHA256": "55101f22fd7623d7685f6ffd23470c59349cba2d5a558d7797e71afd32f25936",
+  "devicePluginRebuilt": true,
+  "devicePluginRecord": "deploy/releases/device-plugin-v0.1.6.json",
+  "helmReleases": [
+    {
+      "name": "vmweave",
+      "namespace": "vmweave-system",
+      "revision": "25",
+      "status": "deployed",
+      "chart": "vmweave-operator-0.5.15",
+      "app_version": "0.5.15"
+    },
+    {
+      "name": "vmweave-device-plugin",
+      "namespace": "vmweave-device-plugin",
+      "revision": "7",
+      "status": "deployed",
+      "chart": "vmweave-device-plugin-0.1.6",
+      "app_version": "0.1.6"
+    }
+  ],
+  "scope": "Adaptive negotiation for repeated single-device and active primary-context queries. Paired guest, worker, operator and device plugin deployed on gpu-4.",
+  "evidence": "deploy/releases/evidence/v0.5.15/README.md",
+  "validation": "deploy/releases/evidence/v0.5.15/validation.json",
+  "limits": [
+    "FP32 inference with legacy cuDNN convolution. BatchNorm training and mixed precision are outside this qualification. GPU3 TorchServe results are reported separately.",
+    "Validation is on one existing VM. No clean-cluster or throughput benchmark."
+  ]
+}
