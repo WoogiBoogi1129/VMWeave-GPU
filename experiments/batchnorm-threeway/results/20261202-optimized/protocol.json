@@ -1,0 +1,108 @@
+{
+  "gpu": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "stack": {
+    "torch": "2.11.0+flyt.cu128",
+    "torchvision": "0.22.1",
+    "torchserve": "0.12.0",
+    "runtime": "v0.5.14",
+    "worker": "sha256:8b177b83d5ca27d5224f7656c4bd98db40ad4829def5cba9b92eb4b83cc9c969"
+  },
+  "resources": "Native direct single GPU unrestricted, taskset 32-39. Both VMs 8 vCPU, 16GiB, unpinned. F 94 SM/8192MiB via MPS, P0 HAMi 50/8192MiB; P0 bulk and batch disabled. Default FLYT ERROR build; detailed BN trace only during preflight.",
+  "input": "seed 1130, original preprocessed FP32 [1,3,224,224] from E2, one worker, batch one",
+  "precision": "torch.inference_mode, cuDNN enabled, TORCH_CUDNN_V8_API_DISABLED=1, TF32 disabled",
+  "timeout_s": 60,
+  "acceptance": "device cuda:0, matching model name, all 1000 logits vs per-model CPU reference rtol=atol=1e-4. Report timeouts, wrong values and successes separately; no measurement retries to replace failed requests.",
+  "warmup": "Model READY, then >=10 requests and >=2s; separately validate all warmup and measured logits",
+  "statistics": "p95/p99 linear interpolation over correct responses per block. Mean, sample SD across blocks. Correct throughput over first dispatch to last completion. P95 ratios paired only between all-correct blocks.",
+  "order": "Groups and model order rotate by block. On each group generation, newly start each model service. No concurrent GPU service.",
+  "groups": [
+    "Opt",
+    "F-SHM",
+    "P0"
+  ],
+  "models": [
+    "resnet18",
+    "densenet121",
+    "efficientnet_b0"
+  ],
+  "artifacts": {
+    "build/client/cpu/cricket-client.so": "476f04a3c18f3cf316cbd3cb9351e1308b571d7e567f7094e36aa15dade0e38a",
+    "build/server/cpu/cricket-rpc-server": "83651c6385bdf908946be569ea1ba6b00935f0f643a8e193692a6de8c7911d7c",
+    "build/guest0514/libvmweave_guest.so": "f3a1292a00298a074f0d824cc93785763018e3d8fe250cec8f4fdf063a41dd0d",
+    "build/model-store/densenet121.mar": "20b17b5861c159745c477042466b59fc614d31968f3b41a23f0f86fc6b5e3812",
+    "build/model-store/efficientnet_b0.mar": "4fd4caf2f3b1f008479d3da1cdf8ca0bd77afb80f600da68b9c25f8c55334411",
+    "build/model-store/resnet18.mar": "3fb7e6f774fd59ae7d9176d85d6044688876cb2c4ed9ddfe82f1e103d9eb7ca1",
+    "scripts/campaign_bn.py": "91f25942b28fdcbffc5c99f6c6bb62dff94cf8b277594e5a32974aae4571d78c",
+    "scripts/capture_generation.py": "aff99c81fcffcc594c53afd1491e6971a7d90873c1cbbf6c33d601d4be16fd33",
+    "scripts/flags.py": "152037a5ca2b394540802191ba0e282a2597027c4c6974f365fc8d33140cd5a2",
+    "scripts/measure_service.py": "4531148efbbb83a7321b872c6ba61ac0668a259e8ec712666c3d460bbb6fb497",
+    "scripts/opt_campaign.py": "aa1788777bc81577d7a0ba4a398b7a8a2017b1963c769e166e84057af042b850",
+    "scripts/service_handler.py": "6c42b8189536df15072c1a8d14c111c2368df05d0c1e6741fd04c9f0c012ef83",
+    "scripts/service_load.py": "43fe1637006450c8730f88649a475dabe44513b29a3ed9abd75f61be802eab31",
+    "scripts/validate_service.py": "e2a835bf4863af2a70576acce9020fc3161d80bee669817601b43c260812c67d",
+    "scripts/qual_opt.py": "eec1a91d8f2572eeec6244695e1c7902ad4ecc7e8c57594f51213d4a76d9f7ad",
+    "scripts/probe_handler.py": "55ad5dc327ac20d2fbd80d1f920c121bf15859c59f17a3270117730dcf23416a",
+    "scripts/diagnostic_source.py": "be2ad1c86b5d911be1b7338ff5aba1cc059692beebf8a062b99dc309e6490b2b"
+  },
+  "utc": "2026-12-02T12:04:52.020928+00:00",
+  "stage": "opt",
+  "frozen": true,
+  "blocks": 3,
+  "loads": {
+    "resnet18": [
+      {
+        "rps": 0.25,
+        "requests": 8
+      }
+    ],
+    "densenet121": [
+      {
+        "rps": 0.05,
+        "requests": 8
+      }
+    ],
+    "efficientnet_b0": [
+      {
+        "rps": 0.1,
+        "requests": 8
+      }
+    ]
+  },
+  "group_orders": [
+    [
+      "Opt",
+      "F-SHM",
+      "P0"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "Opt"
+    ],
+    [
+      "P0",
+      "Opt",
+      "F-SHM"
+    ]
+  ],
+  "model_orders": [
+    [
+      "resnet18",
+      "densenet121",
+      "efficientnet_b0"
+    ],
+    [
+      "densenet121",
+      "efficientnet_b0",
+      "resnet18"
+    ],
+    [
+      "efficientnet_b0",
+      "resnet18",
+      "densenet121"
+    ]
+  ],
+  "selection": "Same frozen low-load conditions, fresh matched F-SHM, P0 and Opt in each block. Opt sets VMWEAVE_KERNEL_BATCH=1 and VMWEAVE_BULK_COPY=1 in both app and running broker. Pairwise contrasts Opt/F-SHM and Opt/P0. Native from prior date-stamped run as context only. No individual optimization attribution.",
+  "interpretation": "Primary p95 for continuity with E2; record p50 as a less tail-sensitive companion. Success fraction and actual inter-dispatch spacing/overlapping requests must be reported. Open-loop load; no assumption that all requests complete before next dispatch. Do not pool previous high-load or pilot rows.",
+  "instrumentation": "Separate qualification owner broker emits local socket opcodes and payload sizes; project handler executes init, warmup, inference under the guest monotonic clock. Restore release SHA before all measured runs. Formal request logs contain no per-call trace."
+}

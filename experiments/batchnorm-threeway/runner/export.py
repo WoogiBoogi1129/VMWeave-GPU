@@ -7,7 +7,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('campaign', type=Path)
 parser.add_argument('dest', type=Path)
-parser.add_argument('--stage', choices=['pilot', 'main', 'low'], required=True)
+parser.add_argument('--stage', choices=['pilot', 'main', 'low', 'opt'], required=True)
 args = parser.parse_args()
 raw = args.campaign/'raw'
 for result in sorted(raw.glob(f'{args.stage}-E2-*/result.json')):
@@ -24,11 +24,16 @@ for result in sorted(raw.glob(f'{args.stage}-E2-*/result.json')):
               'channel_uid', 'gpu_uuid', 'quota_mib', 'compute_units', 'hami')
     generation = {k: identity[k] for k in fields if k in identity}
     generation.update({k: context[k] for k in ('group', 'model', 'block', 'stage', 'started_ns')})
-    if args.stage=='low' and identity:
+    if args.stage in ('low','opt') and identity:
         channel=identity.get('channel_status') or {}
         if channel:
             generation['allocation']={k:channel[k] for k in ('gpuUUID','compute','memoryMiB','phase') if k in channel}
-        prefix=f"low-b{context['block']:02d}-{context['group']}"
+        prefix=f"{args.stage}-b{context['block']:02d}-{context['group']}"
+        if args.stage=='opt' and context['group'] in ('Opt','P0'):
+            generation['broker_flags']=json.loads((raw/(prefix+'-flags.json')).read_text())
+            command=context['command'][-1].split()
+            for key in ('VMWEAVE_KERNEL_BATCH','VMWEAVE_BULK_COPY'):
+                generation[key]=next(x.split('=')[1] for x in command if x.startswith(key+'='))
         guest=raw/(prefix+'-guest.json')
         if guest.is_file():
             generation['guest_verification']=json.loads(guest.read_text())

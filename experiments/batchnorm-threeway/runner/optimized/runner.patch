@@ -1,0 +1,75 @@
+--- a/scripts/campaign_bn.py
++++ b/scripts/campaign_bn.py
+@@ -19,7 +19,7 @@
+   sp.run(c['scp']+['-r',str(store),'ubuntu@'+c['ip']+':'+remote+'/build/'],check=True)
+   raw=sp.check_output(c['ssh']+['cd '+remote+'/build/model-store && sha256sum *.mar'],text=True)
+   assert {x.split()[1]:x.split()[0] for x in raw.splitlines()}==hashes
+-def one(group,b,stage,models,loads,existing=False):
++def one(group,b,stage,models,loads,existing=False,next_opt=False):
+  root=ROOT/'raw'; stem=f'{stage}-b{b:02d}-{group}'
+  c=None; started=False
+  marker=root/(stem+'-done.json')
+@@ -29,10 +29,13 @@
+   if group=='F-SHM':
+    started=True
+    c=json.loads((ROOT/'build/flyt-state.json').read_text()) if existing else f.start('a',root/(stem+'-start'))
+-  if group=='P0':
++  if group in ('P0','Opt'):
+    started=True;c=p.start(root/(stem+'-start'),'bn-threeway-p')
++  if group in ('P0','Opt') and stage=='opt':
++   import flags
++   flags.check(c,group=='Opt',root/(stem+'-flags.json'))
+   if c:stage_store(c)
+-  if c and stage=='low':
++  if c and stage in ('low','opt'):
+    rc=sp.run(c['ssh']+['uname -r; systemctl is-active apt-daily-upgrade.service apt-daily.service; sha256sum /tmp/flyt-test/cricket-client.so /opt/vmweave/lib/libvmweave_guest.so 2>/dev/null; true'],capture_output=True,text=True,timeout=20)
+    save(root/(stem+'-guest.json'),dict(rc=rc.returncode,output=rc.stdout))
+ 
+@@ -49,11 +52,13 @@
+    if (out/'warmup.jsonl').is_file():archive(out/'warmup.jsonl')
+    print(stage,b,group,model,results[model],flush=True)
+  finally:
+-  if c and stage=='low':
++  if c and stage in ('low','opt'):
+    rc=sp.run(c['ssh']+['sudo sync'],capture_output=True,text=True,timeout=30)
+    save(root/(stem+'-sync.json'),dict(rc=rc.returncode))
++  if c and group in ('P0','Opt') and stage=='opt':
++   flags.prepare_next(c,next_opt)
+   if started and group=='F-SHM':f.stop('a',root/(stem+'-stop'))
+-  if started and group=='P0':p.halt(root/(stem+'-stop'),'bn-threeway-p')
++  if started and group in ('P0','Opt'):p.halt(root/(stem+'-stop'),'bn-threeway-p')
+  valid=all(results.values()) and len(results)==len(models);save(marker,dict(group=group,block=b,valid=valid,models=results));return valid
+ if __name__=='__main__':
+  arg=argparse.ArgumentParser();arg.add_argument('stage');arg.add_argument('--existing-f',action='store_true');arg.add_argument('--group',choices=GROUPS);arg.add_argument('--models',nargs='+',default=MODELS);arg.add_argument('--block',type=int,default=0);args=arg.parse_args()
+--- a/scripts/measure_service.py
++++ b/scripts/measure_service.py
+@@ -14,6 +14,8 @@
+  else:
+   subprocess.run(c['ssh']+['mkdir -p '+remote],check=True);subprocess.run(c['scp']+[str(out/'config.properties'),'ubuntu@'+c['ip']+':'+remote+'/config.properties'],check=True)
+   env='env VMWEAVE_STATE_CACHE=0 VMWEAVE_BULK_COPY=0 VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 LD_PRELOAD=/opt/vmweave/lib/libvmweave_guest.so LD_LIBRARY_PATH=/opt/vmweave/lib:'+guest_root+'/build/model-extra/cudnn:'+guest_root+'/flyt-cuda-libs PYTHONPATH='+guest_root+'/build/service-extra/python VISION_ROOT='+guest_root+'/build/service-extra/python/torchvision JAVA_HOME='+guest_root+'/build/service-extra/java-portable TORCH_CUDNN_V8_API_DISABLED=1 DISABLE_ADDMM_CUDA_LT=1 '
++  if group=='Opt':
++   env=env.replace('VMWEAVE_BULK_COPY=0','VMWEAVE_BULK_COPY=1').replace('VMWEAVE_KERNEL_BATCH=0','VMWEAVE_KERNEL_BATCH=1')
+   if group=='F-SHM':
+    env='env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test:'+guest_root+'/build/model-extra/cudnn:'+guest_root+'/flyt-cuda-libs PYTHONPATH='+guest_root+'/build/service-extra/python VISION_ROOT='+guest_root+'/build/service-extra/python/torchvision JAVA_HOME='+guest_root+'/build/service-extra/java-portable TORCH_CUDNN_V8_API_DISABLED=1 DISABLE_ADDMM_CUDA_LT=1 '
+   command=c['ssh']+['cd '+remote+' && sudo sh -c '+shlex.quote('nohup setsid '+env+''+guest_root+'/torch-venv/bin/python -m ts.model_server --start --foreground --ts-config '+remote+'/config.properties --model-store '+guest_root+'/build/model-store --models '+model+'='+model+'.mar > server.log 2>&1 < /dev/null & echo $! > server.pid')];run(out.name+'-start',command,timeout=30);base='http://'+c['ip']+':18180'
+--- a/scripts/validate_service.py
++++ b/scripts/validate_service.py
+@@ -11,6 +11,6 @@
+   else:incorrect.append(x['request_id'])
+  span=(max(x['end_ns'] for x in rows)-min(x['start_ns'] for x in rows))/1e9;lat=[x['latency_ns']/1e6 for x in good];context=json.loads((folder/'context.json').read_text())
+  cell={'load_rps':context['offered_rate_rps'],'requests':len(rows),'success_correct':len(good),'transport_errors':len(fail),'incorrect_outputs':len(incorrect),'error_request_ids':fail,'incorrect_request_ids':incorrect,'valid_accuracy':len(good)==len(rows) and not incorrect,'completion_span_s':span,'success_throughput_rps':len(good)/span,'latency_mean_ms':float(np.mean(lat)) if lat else None,'latency_p95_ms':float(np.quantile(lat,.95,method='linear')) if lat else None,'latency_p99_ms':float(np.quantile(lat,.99,method='linear')) if lat else None,'quantile_method':'numpy linear; within-block successful requests, not independent samples','max_absolute_output_error':maximum,'dispatch_lateness_max_ms':max(x['dispatch_lateness_ns'] for x in rows)/1e6};cells.append(cell);(folder/'validation.json').write_text(json.dumps(cell,indent=2))
+-context=json.loads((out/'context.json').read_text());expected=[(x['rps'],x['requests']) for x in json.loads((R/'low-protocol.json').read_text())['loads'][model]] if context['stage']=='low' else None
++context=json.loads((out/'context.json').read_text());expected=[(x['rps'],x['requests']) for x in json.loads((R/'low-protocol.json').read_text())['loads'][model]] if context['stage'] in ('opt','low') else None
+ complete=(sorted((x['load_rps'],x['requests']) for x in cells)==sorted(expected)) if expected else len(cells)==2
+ result={'experiment':'E2','group':context['group'],'block':context['block'],'stage':context['stage'],'cells':cells,'valid':complete and all(x['valid_accuracy'] for x in cells)};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result));raise SystemExit(0 if result['valid'] else 1)
+--- a/scripts/capture_generation.py
++++ b/scripts/capture_generation.py
+@@ -4,7 +4,7 @@
+ 
+ def capture(c,out,group,pod=None):
+  out=pathlib.Path(out);out.mkdir(exist_ok=True)
+- if group=='P0':
++ if group in ('P0','Opt'):
+   cmds={'guest-runtime':c['ssh']+['sudo sh -c \'cat /etc/vmweave/guest-broker.env; sha256sum /opt/vmweave/lib/libvmweave_guest.so; ps -eo pid,ppid,args | sed -n "/[v]mweave/p"\''], 'worker-maps':['kubectl','exec','-n',c['namespace'],c['worker'],'--','sh','-c','cat /etc/ld.so.preload; for f in /proc/[0-9]*/maps; do if test -r "$f"; then sed -n "/libvgpu\\|libcuda\\|libcublas\\|libcudnn\\|channel/p" "$f"; fi; done']}
+  else:
+   pod=pod or 'thesis-1130-f-backend'

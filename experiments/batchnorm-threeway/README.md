@@ -2,6 +2,7 @@
 
 ResNet18·DenseNet121·EfficientNet-B0의 같은 FP32 사전학습 가중치와 전처리 입력을 GPU 3에서 Native, FLYT 공유 메모리(F-SHM), VMWeave 0.5.14 기본 구성(P0)으로 서비스했다. 2026-11-30 E2에서 서비스 측정 전에 배제됐던 세 모델을 대상으로 한다. P0의 bulk와 호출 배치는 모두 OFF다.
 
+- [두 최적화 ON/ON·OFF/OFF·FLYT 대응 비교와 실제 호출 경로](results/20261202-optimized/REPORT.md) · [재실행·검산](runner/optimized/README.md)
 - [모델별 저부하 3블록 결과·해석](results/20261202-low/REPORT.md) · [실험 명세](results/20261202-low/protocol.json)
 - [기존 E2 부하의 검산·측정 보고서](results/20261202/REPORT.md)
 - [FLYT RPC 수정과 빌드 방법](patches/README.md)
