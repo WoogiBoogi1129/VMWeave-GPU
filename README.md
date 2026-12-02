@@ -18,6 +18,7 @@ Flyt/Cricket 기반 실험에서 출발했으며, 현재 기본 실행 경로는
 두 VM의 서로 다른 메모리 한도와 정상 회수를 검증했습니다.
 후속으로 기본 cuDNN LSTM·cuBLASLt와 명시적 legacy FP32 Conv2d의 forward/backward,
 작은 CNN·MNIST 일부 학습을 검증했습니다. [CNN 검증 범위](experiments/cnn-model/README.md)를 확인하세요.
+v0.5.15에서는 장치·primary context를 반복 조회할 때 세션 캐시를 자동으로 협상합니다. [동작과 설정](docs/getting-started/release-v0.5.15.md) · [운영 VM 배포 검증](deploy/releases/evidence/v0.5.15/README.md)
 v0.5.14는 FP32 spatial BatchNorm 추론을 지원합니다. [운영 VM 검증](deploy/releases/evidence/v0.5.14/README.md)에 ResNet18·DenseNet121·EfficientNet-B0의 출력 검산 결과가 있습니다.
 VM 내부 Kubernetes의 고정 2슬롯·동시 GPU Pod 실행과 종료 후 재사용도 검증했습니다.
 [v0.5.11 배포 기록](deploy/releases/evidence/v0.5.11/README.md)을 참고하세요.

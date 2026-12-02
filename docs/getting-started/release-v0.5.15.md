@@ -11,3 +11,5 @@ Broker를 사용하는 Guest 프로세스는 장치 번호와 primary context �
 실행 중인 프로세스의 설정을 바꾸려면 새 프로세스를 시작한다. 연결 종료, 장치 변경, API 오류, 50 ms 상태 확인 기한 및 자식 프로세스 격리는 기존 정책을 따른다. 배치와 bulk 복사는 각각 독립된 옵션이다.
 
 [캐시 범위와 세션 검증](../runtime/state-cache.md)
+
+[운영 VM 적용 결과 및 검산](../../deploy/releases/evidence/v0.5.15/README.md) · [릴리스 이미지와 Helm digest](../../deploy/releases/v0.5.15.json)

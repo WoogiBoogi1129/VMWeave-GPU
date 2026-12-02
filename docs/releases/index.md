@@ -1,7 +1,7 @@
 # 현재 릴리스와 배포 기록
 
-현재 공개 릴리스는 **v0.5.14**, Guest Kubernetes Device Plugin은 **0.1.5**다.
-[릴리스 기록](../../deploy/releases/v0.5.14.json)과 [운영 VM 검증](../../deploy/releases/evidence/v0.5.14/README.md)에 이미지 digest, Helm revision, GPU 검사 결과를 기록했다.
+현재 공개 릴리스는 **v0.5.15**, Guest Kubernetes Device Plugin은 **0.1.6**다.
+[릴리스 기록](../../deploy/releases/v0.5.15.json)과 [운영 VM 검증](../../deploy/releases/evidence/v0.5.15/README.md)에 이미지 digest, Helm revision, GPU 검사 결과를 기록했다.
 기계 판독 진입점은 [current.json](../../deploy/releases/current.json)이다.
 
 중앙 Operator는 `vmweave-system`의 하나를 유지하며 세 관리 namespace·TLS·mode를 보존했다.
@@ -10,15 +10,16 @@
 
 | 목적 | 확인할 자료 |
 |---|---|
+| v0.5.15 반복 상태 조회 | [캐시 동작과 해제 방법](../getting-started/release-v0.5.15.md) |
 | v0.5.14 BatchNorm2d 추론 | [설치·검증·롤백](../getting-started/release-v0.5.14.md) |
 | v0.5.13 Worker HAMi 기본 정책 | [정책·적용·롤백 안내](../getting-started/release-v0.5.13.md) |
 | v0.5.12 선택적 커널 제출 배치 | [릴리스·적용 옵션·롤백 안내](../getting-started/release-v0.5.12.md) |
 | v0.5.11 고정 GPU 슬롯·미배치 Worker 회수 | [이전 릴리스 안내](../getting-started/release-v0.5.11.md) |
 | 현행 설치 | [관리자 설치](../getting-started/install.md) → [namespace 등록](../getting-started/namespaces.md) → [첫 VM](../getting-started/first-vm.md) |
 | 기존 환경 변경 | [업그레이드·제거](../guides/upgrade-uninstall.md)와 대상 릴리스 안내 |
-| 이미지 digest·chart version | [Runtime](../../deploy/releases/v0.5.14.json), [Plugin](../../deploy/releases/device-plugin-v0.1.5.json) |
+| 이미지 digest·chart version | [Runtime](../../deploy/releases/v0.5.15.json), [Plugin](../../deploy/releases/device-plugin-v0.1.6.json) |
 
-이번 릴리스는 FP32 NCHW spatial BatchNorm 추론을 Guest에서 Worker의 cuDNN으로 전달한다. 운영 VM의 예약은 GPU 2, 25%, 1024 MiB, 한 슬롯이다. 이전 기본 HAMi 정책 적용 기록은 [v0.5.13](../getting-started/release-v0.5.13.md)에 있다.
+이번 릴리스는 반복되는 장치·primary context 조회에서 세션 캐시를 자동으로 협상한다. 운영 VM의 예약은 GPU 2, 25%, 1024 MiB, 한 슬롯이다. 이전 기본 HAMi 정책 적용 기록은 [v0.5.13](../getting-started/release-v0.5.13.md)에 있다.
 
 v0.5.12의 선택적 커널 배치와 Broker 경로 최적화는 유지한다.
 **커널 배치는 기본 비활성화**이며 애플리케이션의 bulk/direct 및 batch 옵션은 명시해야 한다.
