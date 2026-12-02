@@ -1,0 +1,52 @@
+    PID    PPID COMMAND
+      1       0 sleep infinity
+    115       1 rpcbind
+    121       1 [nvidia-cuda-mps] <defunct>
+    122       1 /opt/flyt-test/nvidia-cuda-mps-control -d
+    125       1 /opt/flyt-test/flyt-cluster-manager
+    258       1 /opt/flyt-test/flyt-node-manager
+    261     122 nvidia-cuda-mps-server
+    274     258 /opt/flyt-test/cricket-rpc-server 1 0 94 8589934592 0
+    284       0 sh -c ps -eo pid,ppid,args; for f in /proc/[0-9]*/maps; do if test -r "$f"; then sed -n "/libvgpu\|libcuda\|libcublas\|libcudnn\|channel\|ivshmem/p" "$f"; fi; done; echo get_server_list | env CUDA_MPS_PIPE_DIRECTORY=/run/flyt-mps /opt/flyt-test/nvidia-cuda-mps-control
+    285     284 ps -eo pid,ppid,args
+7a9d11200000-7a9d11366000 r--p 00000000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7a9d11366000-7a9d122ea000 r-xp 00166000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7a9d122ea000-7a9d16c95000 r--p 010ea000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7a9d16c95000-7a9d16c96000 ---p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7a9d16c96000-7a9d16dcb000 r--p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7a9d16dcb000-7a9d16dd4000 rw-p 05bca000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b42800000-710b42966000 r--p 00000000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b42966000-710b438ea000 r-xp 00166000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b438ea000-710b48295000 r--p 010ea000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b48295000-710b48296000 ---p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b48296000-710b483cb000 r--p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+710b483cb000-710b483d4000 rw-p 05bca000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7485a2ffe000-7485c2ffe000 rw-s 00000000 00:1c 2716                       /runtime/shm/582610ddab7d45968bdc2f493ef78cdf/channel
+748831400000-748856da6000 r-xp 00000000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+748856da6000-748856fa6000 ---p 259a6000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+748856fa6000-74885731f000 r--p 259a6000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+74885731f000-748857a7a000 rw-p 25d1f000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+74885cb72000-74885cd71000 ---p 2b772000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+74885cd71000-74885d573000 r--p 26571000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+74885d573000-74885d772000 ---p 2c173000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+74885d772000-7488636f2000 rw-p 26d72000 00:4e2 66592727                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublasLt.so.12.8.4.1
+748863800000-74886381e000 r-xp 00000000 00:4e2 68187629                  /usr/lib/x86_64-linux-gnu/libcudnn.so.9.8.0
+74886381e000-748863a1d000 ---p 0001e000 00:4e2 68187629                  /usr/lib/x86_64-linux-gnu/libcudnn.so.9.8.0
+748863a1d000-748863a1e000 r--p 0001d000 00:4e2 68187629                  /usr/lib/x86_64-linux-gnu/libcudnn.so.9.8.0
+748863a1e000-748863a1f000 rw-p 0001e000 00:4e2 68187629                  /usr/lib/x86_64-linux-gnu/libcudnn.so.9.8.0
+748864c00000-74886baec000 r-xp 00000000 00:4e2 66592725                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublas.so.12.8.4.1
+74886baec000-74886bcec000 ---p 06eec000 00:4e2 66592725                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublas.so.12.8.4.1
+74886bcec000-74886bcf8000 r--p 06eec000 00:4e2 66592725                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublas.so.12.8.4.1
+74886bcf8000-74886bcff000 rw-p 06ef8000 00:4e2 66592725                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcublas.so.12.8.4.1
+74886be00000-74886bf66000 r--p 00000000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+74886bf66000-74886ceea000 r-xp 00166000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+74886ceea000-748871895000 r--p 010ea000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+748871895000-748871896000 ---p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+748871896000-7488719cb000 r--p 05a95000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+7488719cb000-7488719d4000 rw-p 05bca000 fc:00 37619255                   /usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02
+748880600000-7488806ad000 r-xp 00000000 00:4e2 66592602                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.90
+7488806ad000-7488808ad000 ---p 000ad000 00:4e2 66592602                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.90
+7488808ad000-7488808b1000 r--p 000ad000 00:4e2 66592602                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.90
+7488808b1000-7488808b2000 rw-p 000b1000 00:4e2 66592602                  /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.90
+261
+sed: can't read /proc/115/maps: Permission denied

@@ -1,0 +1,92 @@
+{
+  "status": "corrected B pilot protocol; freeze after three passing blocks",
+  "created_utc": "2026-12-01T10:23:38.847459+00:00",
+  "scope": "B only; A/C retain original frozen protocol and executable",
+  "api": "same typed/default-stream comm_sequence kernel; final GPU synchronization included",
+  "reset": "verify warmup GPU hash/sequence, copy zero state to device and synchronize, reset CPU sequence/hash to0 outside timer; measured sequences1..n*K; same final expected output per K across all groups",
+  "warmup": "2 seconds and minimum10 repetitions; warmup counts can differ, but measured initial state/arguments/output cannot",
+  "pilot_blocks": 3,
+  "main_blocks": 10,
+  "pilot_repetitions": 5,
+  "main_repetitions": 20,
+  "K": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "timeout_s": 240,
+  "main_orders": [
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ]
+  ],
+  "lifecycle": "Two fresh pair generations per block: F-SHM and P. Adjacent P0/P-batch share the same Worker generation, use separate client processes, and switch only batch environment value. Pairwise order5:5. Two VM backends present in each family; B idle.",
+  "validity": [
+    "same binary hash in all three groups",
+    "all return statuses0",
+    "warmup and measured GPU state separately validated",
+    "measured final sequence=n*K, identical hash across groups",
+    "logical total=(warmup+n)*K; batch submitted total matches this",
+    "P0 measured wire requests=n*(K+1)",
+    "batch terminal_error0",
+    "raw u64 count n and positive duration",
+    "separate Python rolling hash recomputation"
+  ],
+  "hashes": {
+    "build/comm_b_probe.c": "6f5dc979d9e4429a815ed8b4106f687b12022275c8f33172d658cf109293f7c2",
+    "build/guest/comm-b-probe": "c106a39dae74aa7d0885cbe5be537f7129701507787d033e0e13fdc15de1fddc",
+    "build/guest/sequence-v2.ptx": "6870e0d0305f39a1f9801c47363af1f4d7a2b855bf79fa42b3791d482cf7ba6d",
+    "build/guest/sequence-v2.cubin": "e3bb81badd68140c76df926348d43ff089299f4670235851d2dbfabf67bf1e1c",
+    "scripts/campaign_b.py": "603c0dae75ef8b3927db9f0707beb0971d4a0e4cb32fcef91390a820aff9795d",
+    "scripts/measure_b.py": "c90367b37e2b164108853217c5372719c39e1c0461f81edfb99c0707f5ea07ed"
+  },
+  "prior_exclusion": "analysis/B-protocol-deviation.json"
+}

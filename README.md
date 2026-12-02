@@ -34,6 +34,10 @@ Pod들은 VM GPU 예산을 공유하며 Pod별 VRAM·compute를 보장하지 않
 
 ## 시작하기
 
+[2026-12-02 석사 실험 전체 결과](experiments/thesis-additional/REPORT.md)에 E1–E5,
+VMWeave/FLYT 호출·배치·전송 비교와 64 MiB 내부 계측을 정리했습니다.
+원자료·실패/제외 기록·검산 코드와 GPU 없는 재현 명령을 함께 제공합니다.
+
 모든 명령은 저장소 루트에서 실행합니다. 문서만 확인할 때 GPU는 필요하지 않습니다.
 
 ```sh

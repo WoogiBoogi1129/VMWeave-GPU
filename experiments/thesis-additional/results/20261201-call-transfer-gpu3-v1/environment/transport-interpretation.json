@@ -1,0 +1,15 @@
+{
+  "F_observed": {
+    "socktype": 1,
+    "connection_is_local": 0,
+    "global_shm_enabled": 0,
+    "ivshmem_context_enabled": 1
+  },
+  "meaning": "global_shm_enabled belongs to a separate local-process SHM route. VM ivshmem selection uses ivshmem_ctx->shm_enabled independently; its value1 plus RPC439 traces proves the VM shared-memory data/control split. global flag0 does not mean the VM data path is TCP payload.",
+  "evidence": [
+    "artifacts/source-evidence/flyt-guest-runtime.c",
+    "analysis/path-verification.json",
+    "raw/qualification2-F-SHM-H2D-67108864/path-trace.txt",
+    "raw/qualification2-F-SHM-D2H-67108864/path-trace.txt"
+  ]
+}

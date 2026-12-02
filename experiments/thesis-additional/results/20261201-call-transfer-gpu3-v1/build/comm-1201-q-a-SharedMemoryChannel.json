@@ -1,0 +1,32 @@
+{
+  "apiVersion": "vmweave.io/v1alpha1",
+  "kind": "SharedMemoryChannel",
+  "metadata": {
+    "name": "comm-1201-q-a",
+    "labels": {
+      "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+    },
+    "namespace": "vmweave-test-a"
+  },
+  "spec": {
+    "vmRef": {
+      "name": "comm-1201-q-a",
+      "uid": "b8daf811-02fa-4302-9bbc-30715f50859f"
+    },
+    "requestRef": {
+      "name": "comm-1201-q-a",
+      "uid": "b2083318-5c74-4be5-b12e-7e631b349aa7"
+    },
+    "pvcRef": {
+      "name": "comm-1201-q-a-shm",
+      "uid": "4ad5ad0b-c98c-410b-a6da-8d18ad7e5e9e"
+    },
+    "lifecycle": "VM",
+    "sessions": 1,
+    "uid": 107,
+    "gid": 107,
+    "image": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+    "workerImage": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+    "hookImage": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0"
+  }
+}

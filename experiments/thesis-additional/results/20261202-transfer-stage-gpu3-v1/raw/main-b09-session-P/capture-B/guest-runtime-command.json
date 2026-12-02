@@ -1,0 +1,20 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-q-b",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+    "ubuntu@10.85.0.82",
+    "sudo sh -c 'cat /etc/vmweave/guest-broker.env; sha256sum /opt/vmweave/lib/libvmweave_guest.so; ps -eo pid,ppid,args | sed -n \"/[v]mweave/p\"'"
+  ],
+  "returncode": 0
+}

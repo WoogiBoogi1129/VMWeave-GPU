@@ -1,0 +1,55 @@
+System
+  OS: Linux 6.8.0-138-generic #138-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 22:41:49 UTC 2026
+  Arch: x86_64
+
+Build
+  version: v0.20.2
+  LLVM: 18.1.3
+  unsafe probe: no
+  bfd: no
+  libdw (DWARF support): yes
+
+Kernel helpers
+  probe_read: yes
+  probe_read_str: yes
+  probe_read_user: yes
+  probe_read_user_str: yes
+  probe_read_kernel: yes
+  probe_read_kernel_str: yes
+  get_current_cgroup_id: yes
+  send_signal: yes
+  override_return: yes
+  get_boot_ns: yes
+  dpath: no
+  skboutput: no
+  get_tai_ns: yes
+  get_func_ip: yes
+  jiffies64: yes
+
+Kernel features
+  Instruction limit: 1000000
+  Loop support: yes
+  btf: yes
+  module btf: yes
+  map batch: yes
+  uprobe refcount (depends on Build:bcc bpf_attach_uprobe refcount): yes
+
+Map types
+  hash: yes
+  percpu hash: yes
+  array: yes
+  percpu array: yes
+  stack_trace: yes
+  perf_event_array: yes
+  ringbuf: yes
+
+Probe types
+  kprobe: yes
+  tracepoint: yes
+  perf_event: yes
+  kfunc: yes
+  kprobe_multi: yes
+  uprobe_multi: yes
+  raw_tp_special: yes
+  iter: yes
+

@@ -1,0 +1,122 @@
+{
+  "group": "F-SHM",
+  "experiment": "C",
+  "kind": "D2H",
+  "size_or_K": 1048576,
+  "operations": 32,
+  "warm_seconds": 2,
+  "detailed_trace": false,
+  "valid": true,
+  "returncode": 0,
+  "copy_returncode": 0,
+  "run_id": "20261201T105145Z-main-b08-F-SHM-D2H-1048576-7429f3",
+  "events": [
+    {
+      "event": "FLYT_TRANSPORT",
+      "socktype": 1,
+      "connection_is_local": 0,
+      "global_shm_enabled": 0,
+      "ivshmem_context_enabled": 1
+    },
+    {
+      "event": "TIMER",
+      "min_ns": 111,
+      "median_ns": 118,
+      "p95_ns": 120,
+      "iterations": 10000,
+      "sink": 10000
+    },
+    {
+      "event": "WARMUP_DONE",
+      "operations": 757,
+      "elapsed_ns": 2002362542
+    },
+    {
+      "event": "MEASURE_BEGIN",
+      "kind": "D2H",
+      "operations": 32
+    },
+    {
+      "event": "MEASURE_END"
+    },
+    {
+      "event": "PATH_STATE",
+      "memfd_mappings": 0,
+      "P_bulk_env": "unset",
+      "P_batch_env": "unset"
+    },
+    {
+      "event": "RESULT",
+      "group": "F-SHM",
+      "kind": "D2H",
+      "K": 0,
+      "bytes": 1048576,
+      "operations": 32,
+      "warmup_operations": 757,
+      "sum_complete_ns": 79190784,
+      "loop_elapsed_ns": 79201119,
+      "logical_launches": 0,
+      "measured_launches": 0,
+      "expected_hash": 0,
+      "final_sequence": 0,
+      "P_wire_calls_before": 0,
+      "P_wire_calls_after": 0,
+      "P_health_checks_before": 0,
+      "P_health_checks_after": 0,
+      "F_API_calls_delta": 64,
+      "correct": true,
+      "seed_label": 20261201
+    }
+  ],
+  "batch_counters": [],
+  "identity": {
+    "namespace": "vmweave-test-a",
+    "vm": "comm-1201-f-vm",
+    "aid": "adeb88f6c4a845b6aec3c865a7aa2bf8",
+    "generation": "a863a6f201884003ac2b8d22f324b6ad",
+    "root": "/dev/shm/vmweave-call-transfer-20261201/comm-1201-f-vm-root",
+    "shm": "/dev/shm/vmweave-call-transfer-20261201/flyt-runtime/shm",
+    "vm_uid": "30a6c7bb-6210-4145-a057-4be6a07bc0e8",
+    "ip": "10.85.0.246",
+    "server_ip": "10.85.0.244",
+    "vmi_uid": "fecb7db2-2cd3-4be8-97f1-c42f1cef72b1",
+    "backend_uid": "66d10a8a-3e67-4209-96b7-346343952660",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-f-vm",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts",
+      "ubuntu@10.85.0.246"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-f-vm",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts"
+    ],
+    "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "quota_mib": 8192,
+    "compute_units": 94,
+    "hami": false
+  },
+  "binary_sha256": "afa894c8f50f9a302f1655a8eb42d1df9371e3b7958f2802bea2703628e41452",
+  "note": "P bulk direct optimization fixed OFF in all configurations; only bulk toggle differs. Timing excludes detailed tracing."
+}

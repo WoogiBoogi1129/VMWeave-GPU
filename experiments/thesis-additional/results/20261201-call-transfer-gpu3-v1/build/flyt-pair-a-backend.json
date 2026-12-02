@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "comm-1201-f-backend",
+    "namespace": "vmweave-test-a",
+    "labels": {
+      "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+    }
+  },
+  "spec": {
+    "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-4"
+    },
+    "runtimeClassName": "nvidia",
+    "automountServiceAccountToken": false,
+    "restartPolicy": "Never",
+    "terminationGracePeriodSeconds": 5,
+    "containers": [
+      {
+        "name": "server",
+        "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+        "command": [
+          "bash",
+          "-ec",
+          "cp -a /runtime/offline-deps/usr/. /usr/ && cp -a /runtime/offline-deps/etc/. /etc/ && (getent passwd _rpc >/dev/null || useradd --system --no-create-home _rpc) && mkdir -p /run/rpcbind && mkdir -p /opt/flyt-test && cp /runtime/cricket* /runtime/flyt-* /runtime/libtirpc* /runtime/nvidia-* /opt/flyt-test/ && touch /tmp/backend-ready && sleep infinity"
+        ],
+        "env": [
+          {
+            "name": "NVIDIA_VISIBLE_DEVICES",
+            "value": "k8s.device-plugin.nvidia.com/gpu=GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "value": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+          }
+        ],
+        "resources": {
+          "requests": {
+            "cpu": "1",
+            "memory": "1Gi"
+          }
+        },
+        "volumeMounts": [
+          {
+            "name": "runtime",
+            "mountPath": "/runtime",
+            "readOnly": false
+          }
+        ]
+      },
+      {
+        "name": "mongo",
+        "image": "docker.io/library/mongo@sha256:c53852c00c23ca9f23fc39690350ffa9a80e3642fe8f96879726d8da0abe80a7",
+        "command": [
+          "mongod",
+          "--bind_ip",
+          "127.0.0.1",
+          "--port",
+          "28025",
+          "--dbpath",
+          "/data/db"
+        ],
+        "volumeMounts": [
+          {
+            "name": "mongo",
+            "mountPath": "/data/db"
+          }
+        ]
+      }
+    ],
+    "volumes": [
+      {
+        "name": "runtime",
+        "hostPath": {
+          "path": "/dev/shm/vmweave-call-transfer-20261201/flyt-runtime",
+          "type": "Directory"
+        }
+      },
+      {
+        "name": "mongo",
+        "emptyDir": {}
+      }
+    ]
+  }
+}

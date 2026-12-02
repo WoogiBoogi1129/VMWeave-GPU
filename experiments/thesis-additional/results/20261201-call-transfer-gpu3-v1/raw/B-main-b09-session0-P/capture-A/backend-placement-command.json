@@ -1,0 +1,14 @@
+{
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "comm-1201-q-a-1c25362bf073-f28394cb-worker",
+    "--",
+    "sh",
+    "-c",
+    "sed -n '/Cpus_allowed/p' /proc/1/status /proc/self/status; ps -eo pid,psr,comm"
+  ],
+  "returncode": 0
+}

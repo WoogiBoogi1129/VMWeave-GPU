@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T101422Z-idle-B-prime-28d897",
+  "status": "finished",
+  "start_monotonic_ns": 1573398963536877,
+  "stage": "preparation",
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-f-b",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.192",
+    "sudo timeout -k 5 240 env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test /tmp/flyt-test/comm-probe /tmp/flyt-test/cricket-client.so F-SHM A 0 10 0 /tmp/flyt-test/sequence-v2.cubin /tmp/flyt-test/idle-B-prime 20261201"
+  ],
+  "cwd": "/home/ubuntu/taeuk/thesis-experiments/20261201-call-transfer-gpu3-v1/scripts",
+  "start_utc": "2026-12-01T10:14:22.134582+00:00",
+  "end_utc": "2026-12-01T10:14:23.104065+00:00",
+  "duration_ns": 969542919,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

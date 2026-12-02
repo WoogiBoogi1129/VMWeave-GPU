@@ -5,6 +5,7 @@
 | 영역 | 디렉터리·진입점 |
 |---|---|
 | 석사 추가 실험 E1–E5 (2026-11-30~12-01) | [결과·해석](thesis-additional/results/20261130-gpu1-v1/REPORT.md), [재현과 공개 범위](thesis-additional/README.md) |
+| 석사 전체 결과·통신·내부 계측 (2026-12-02) | [통합 보고서](thesis-additional/REPORT.md), [A/B/C와 후속 계측·오프라인 검증](thesis-additional/README.md) |
 | CNN 단계별 학습 검증 | [사전 진단](cnn-preflight/README.md), [Conv2d forward](cnn-forward/README.md), [backward·SGD](cnn-training/README.md), [작은 CNN·MNIST 일부](cnn-model/README.md) |
 | 기본 라이브러리 경로 학습 | [LSTM 학습·정확성·체크포인트 검증](rnn-default/README.md) |
 | 학습·애플리케이션 비교 | [training-threeway](training-threeway/README.md), [ai-passthrough](ai-passthrough/README.md), [pytorch-smoke](pytorch-smoke/README.md) |

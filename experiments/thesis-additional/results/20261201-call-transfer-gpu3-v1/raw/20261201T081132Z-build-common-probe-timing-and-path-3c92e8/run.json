@@ -1,0 +1,29 @@
+{
+  "run_id": "20261201T081132Z-build-common-probe-timing-and-path-3c92e8",
+  "status": "finished",
+  "start_monotonic_ns": 1566029365956486,
+  "stage": "preparation",
+  "command": [
+    "podman",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "/home/ubuntu/taeuk/thesis-experiments/20261201-call-transfer-gpu3-v1:/campaign",
+    "--entrypoint",
+    "sh",
+    "localhost/vmweave-rnn-builder:validated",
+    "-ec",
+    "gcc -O3 -Wall -Wextra -I/usr/local/cuda/include /campaign/build/comm_probe.c -ldl -o /campaign/build/guest/comm-probe"
+  ],
+  "cwd": "/home/ubuntu/taeuk/thesis-experiments/20261201-call-transfer-gpu3-v1",
+  "start_utc": "2026-12-01T08:11:32.537018+00:00",
+  "end_utc": "2026-12-01T08:11:33.204067+00:00",
+  "duration_ns": 667107489,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

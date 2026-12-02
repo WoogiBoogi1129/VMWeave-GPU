@@ -1,0 +1,212 @@
+--- original
++++ profile
+@@ -19,6 +19,7 @@
+ import struct
+ import threading
+ import queue
++import json
+ 
+ MAGIC = 0x32574D56
+ MAX_BYTES = 16 * 1024 * 1024 + 4096
+@@ -198,7 +199,38 @@
+         finally:
+             del region
+ 
+-    def serve(self, conn):
++
++    def diag_begin(self, api, data):
++        self.diag_current = None
++        if api not in (0x1012, BULK_COPY): return
++        received = time.monotonic_ns()
++        direction = struct.unpack_from('<I', data)[0]
++        size = struct.unpack_from('<Q', data, 40)[0]
++        row = dict(index=len(self.diag_rows), direction=direction, bytes=size,
++                   received_ns=received, native_start_ns=0, native_end_ns=0,
++                   ready_ns=0, rc=None)
++        self.diag_rows.append(row); self.diag_current=row
++
++    def diag_ready(self, rc):
++        if self.diag_current is not None:
++            self.diag_current['ready_ns']=time.monotonic_ns()
++            self.diag_current['rc']=rc
++            self.diag_current=None
++
++    def diag_call(self, *args):
++        row=self.diag_current
++        if row is not None: row['native_start_ns']=time.monotonic_ns()
++        rc=self.diag_original_call(*args)
++        if row is not None: row['native_end_ns']=time.monotonic_ns()
++        return rc
++
++    def diag_flush(self):
++        if self.diag_rows:
++            path='/tmp/vmw-stage-broker-%d-%d.json' % (os.getpid(),time.monotonic_ns())
++            with open(path,'w') as f: json.dump(self.diag_rows,f)
++        self.diag_rows=[];self.diag_current=None
++
++    def serve_original(self, conn):
+         owned = self.lock.acquire(blocking=False)
+         epoch = secrets.token_bytes(16)
+         opened = False
+@@ -319,6 +351,161 @@
+         except (EOFError, OSError, ValueError, RuntimeError) as error:
+             print(f'client disconnected: {type(error).__name__}', flush=True)
+         finally:
++            try:
++                if opened:
++                    rc, _ = self.exchange(CLOSE, epoch, 0)
++                    if rc:
++                        self.failed = True
++            except Exception:
++                self.failed = True
++                raise
++            finally:
++                if arena is not None:
++                    arena.close()
++                conn.close()
++                if owned:
++                    getattr(self, "scratch", {}).clear()
++                    self.lock.release()
++
++    def serve(self, conn):
++        if not Path('/tmp/vmw-stage-enabled').exists():
++            return self.serve_original(conn)
++        try:
++            return self.serve_profile(conn)
++        finally:
++            if hasattr(self, 'diag_original_call'):
++                self.call=self.diag_original_call
++                del self.diag_original_call
++
++    def serve_profile(self, conn):
++        owned = self.lock.acquire(blocking=False)
++        epoch = secrets.token_bytes(16)
++        opened = False
++        arena = None
++        self.diag_rows=[];self.diag_current=None
++        if not hasattr(self,"diag_original_call"):
++            self.diag_original_call=self.call;self.call=self.diag_call
++        try:
++            if not owned or self.failed:
++                conn.sendall(RESPONSE.pack(MAGIC, 46, 0))
++                return
++            rc, _ = self.exchange(OPEN, epoch, 0)
++            if rc:
++                conn.sendall(RESPONSE.pack(MAGIC, rc, 0))
++                return
++            opened = True
++            cache_enabled = False
++            next_health = 0.0
++            while True:
++                if self.owner_mode:
++                    self.heartbeat()
++                if cache_enabled:
++                    now = time.monotonic()
++                    if now >= next_health:
++                        rc, state = self.exchange(STATUS, epoch, 16)
++                        if rc or state != epoch:
++                            # EOF/HUP is the notification; never interleave packets
++                            # with a synchronous CUDA reply on this byte stream.
++                            conn.shutdown(socket.SHUT_RDWR)
++                            return
++                        next_health = time.monotonic() + HEALTH_INTERVAL
++                    if not select.select([conn], [], [], max(0, next_health-time.monotonic()))[0]:
++                        continue
++                if self.owner_mode and not select.select([conn], [], [], 0.01)[0]:
++                    continue
++                deadline = time.monotonic() + 30
++                magic, api, count, capacity = REQUEST.unpack(self.receive(conn, REQUEST.size, deadline))
++                if magic != MAGIC or count > MAX_BYTES or capacity > MAX_BYTES:
++                    raise ValueError('invalid broker request')
++                data = self.receive(conn, count, deadline)
++                self.diag_begin(api, data)
++                if api == 2 and not count:
++                    rc, _ = self.exchange(CLOSE, epoch, 0)
++                    opened = False
++                    if rc:
++                        self.failed = True
++                    conn.sendall(RESPONSE.pack(MAGIC, rc, 0))
++                    return
++                if api == BULK_OPEN:
++                    if count or capacity or arena is not None:
++                        raise ValueError('invalid/repeated bulk negotiation')
++                    if os.environ.get('VMWEAVE_BULK_COPY') != '1':
++                        conn.sendall(RESPONSE.pack(MAGIC, 801, 0))
++                        continue
++                    descriptor = os.memfd_create('vmweave-session-copy', os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
++                    try:
++                        os.ftruncate(descriptor, 2 * BULK_BYTES)
++                        fcntl.fcntl(descriptor, fcntl.F_ADD_SEALS,
++                                    fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
++                        arena = mmap.mmap(descriptor, 2 * BULK_BYTES)
++                        packet = RESPONSE.pack(MAGIC, 0, 0)
++                        sent = conn.sendmsg([packet], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array('i', [descriptor]))])
++                        if sent < len(packet):
++                            conn.sendall(packet[sent:])
++                    finally:
++                        os.close(descriptor)
++                    continue
++                if api == BULK_COPY:
++                    if arena is None:
++                        raise ValueError('bulk copy without negotiation')
++                    rc, produced = self.bulk_copy(epoch, data, capacity, arena)
++                    # Output bytes live in the arena, not on the socket.
++                    self.diag_ready(rc)
++                    conn.sendall(RESPONSE.pack(MAGIC, rc, produced))
++                    continue
++                if api in (CACHE_OPEN, CACHE_STATUS):
++                    expected = 24 if api == CACHE_OPEN else 16
++                    if count or capacity != expected:
++                        conn.sendall(RESPONSE.pack(MAGIC, 1, 0))
++                        continue
++                    rc, state = self.exchange(STATUS, epoch, 16)
++                    if rc or state != epoch:
++                        if cache_enabled:
++                            conn.shutdown(socket.SHUT_RDWR)
++                            return
++                        # Old Worker does not implement STATUS: ordinary calls
++                        # continue, without caching or a change in CUDA state.
++                        conn.sendall(RESPONSE.pack(MAGIC, 801, 0))
++                        continue
++                    if api == CACHE_OPEN:
++                        rc, devices = self.exchange(CALL, epoch + struct.pack('<II', 0x1001, 0), 4)
++                        if rc or devices != struct.pack('<i', 1):
++                            conn.sendall(RESPONSE.pack(MAGIC, 801, 0))
++                            continue
++                        cache_enabled = True
++                        payload = struct.pack('<II', CACHE_VERSION, 1) + epoch
++                    else:
++                        if not cache_enabled:
++                            conn.sendall(RESPONSE.pack(MAGIC, 801, 0))
++                            continue
++                        payload = epoch
++                    next_health = time.monotonic() + HEALTH_INTERVAL
++                    conn.sendall(RESPONSE.pack(MAGIC, 0, len(payload)) + payload)
++                    continue
++                if api < 0x1000:
++                    raise ValueError('client cannot send transport controls')
++                rc, out = self.exchange(CALL, epoch + struct.pack('<II', api, 0) + data, capacity)
++                if api == COPY_LIMITS and not rc:
++                    limits = getattr(self, "limits", None)
++                    request, response = ctypes.c_size_t(), ctypes.c_size_t()
++                    if len(out) != 24 or limits is None or limits(ctypes.byref(request), ctypes.byref(response)):
++                        rc, out = 801, b''
++                    else:
++                        version, flags, upload, download = struct.unpack('<IIQQ', out)
++                        # Reserve the 24-byte session envelope and largest copy header.
++                        upload = min(upload, MAX_BYTES - 56, request.value - 24 - 56)
++                        download = min(download, MAX_BYTES, response.value)
++                        if version != 1 or upload <= 0 or download <= 0:
++                            rc, out = 801, b''
++                        else:
++                            out = struct.pack('<IIQQ', version, flags | 2, upload, download)
++                self.diag_ready(rc)
++                conn.sendall(RESPONSE.pack(MAGIC, rc, len(out)) + out)
++        except (EOFError, OSError, ValueError, RuntimeError) as error:
++            print(f'client disconnected: {type(error).__name__}', flush=True)
++        finally:
++            self.diag_current=None
++            self.diag_flush()
+             try:
+                 if opened:
+                     rc, _ = self.exchange(CLOSE, epoch, 0)

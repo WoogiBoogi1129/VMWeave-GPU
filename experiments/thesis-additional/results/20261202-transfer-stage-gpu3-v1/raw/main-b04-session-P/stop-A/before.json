@@ -1,0 +1,1815 @@
+{
+  "monotonic_ns": 1635084028200165,
+  "objects": [
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachine",
+      "metadata": {
+        "annotations": {
+          "kubevirt.io/latest-observed-api-version": "v1",
+          "kubevirt.io/storage-observed-api-version": "v1"
+        },
+        "creationTimestamp": "2026-12-01T07:58:51Z",
+        "finalizers": [
+          "kubevirt.io/virtualMachineControllerFinalize"
+        ],
+        "generation": 156,
+        "labels": {
+          "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+        },
+        "name": "comm-1201-q-a",
+        "namespace": "vmweave-test-a",
+        "resourceVersion": "45652009",
+        "uid": "b8daf811-02fa-4302-9bbc-30715f50859f"
+      },
+      "spec": {
+        "runStrategy": "Always",
+        "template": {
+          "metadata": {
+            "annotations": {
+              "hooks.kubevirt.io/hookSidecars": "[{\"args\":[\"--version\",\"v1alpha2\"],\"image\":\"ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0\",\"pvc\":{\"name\":\"comm-1201-q-a-shm\",\"sharedComputePath\":\"/var/run/flyt-channel\",\"volumePath\":\"/flyt-channel\"}}]",
+              "kubevirt.io/pci-topology-version": "v3",
+              "vmweave.io/shm-allocation": "9fa3a0b90e304023f645b9aa7703cdea",
+              "vmweave.io/shm-channel": "comm-1201-q-a",
+              "vmweave.io/shm-channel-uid": "1c25362b-f073-48cb-904c-da9491611c02",
+              "vmweave.io/shm-generation": "5f63e83e236fa924a2c5f467e1acd80e"
+            },
+            "labels": {
+              "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+            }
+          },
+          "spec": {
+            "architecture": "amd64",
+            "domain": {
+              "cpu": {
+                "cores": 8
+              },
+              "devices": {
+                "disks": [
+                  {
+                    "disk": {
+                      "bus": "virtio"
+                    },
+                    "name": "root"
+                  },
+                  {
+                    "disk": {
+                      "bus": "virtio"
+                    },
+                    "name": "cloudinit"
+                  }
+                ],
+                "interfaces": [
+                  {
+                    "macAddress": "02:12:01:00:00:01",
+                    "masquerade": {},
+                    "name": "default"
+                  }
+                ]
+              },
+              "firmware": {
+                "serial": "76d9bdf8-aab2-4054-8e32-7c47ebade623",
+                "uuid": "2a6e147f-46a6-43b5-8025-9c9f76b83d56"
+              },
+              "machine": {
+                "type": "q35"
+              },
+              "resources": {
+                "requests": {
+                  "memory": "16Gi"
+                }
+              }
+            },
+            "networks": [
+              {
+                "name": "default",
+                "pod": {}
+              }
+            ],
+            "nodeSelector": {
+              "kubernetes.io/hostname": "gpu-4"
+            },
+            "volumes": [
+              {
+                "name": "root",
+                "persistentVolumeClaim": {
+                  "claimName": "comm-1201-q-a-root"
+                }
+              },
+              {
+                "cloudInitNoCloud": {
+                  "userData": "#cloud-config\nusers:\n  - name: ubuntu\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBuqPeINuwXl1Vb/UFGuNNU0CJwdod1bcS1u2GAqHQgr ubuntu@gpu-4\nssh_pwauth: false\n# vmweave-layout-b64: n6OguQ4wQCP2RbmqdwPN6l9j6D4jb6kkosX0Z+Gs2A4AAAAEAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPjIeh+Lc3ecBUtFMP2m3ZQAEAAAAAAAAEAAAAAAAAAAgDAAAAAAAABAAAAAAAAAAABRAAAAAAAAAAAQAQAAAAAAURABAAAAAAAAEAEAAAAA\n"
+                },
+                "name": "cloudinit"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:10Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": null,
+            "message": "cannot migrate VMI: PVC comm-1201-q-a-root is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode)",
+            "reason": "DisksNotLiveMigratable",
+            "status": "False",
+            "type": "LiveMigratable"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": null,
+            "status": "True",
+            "type": "StorageLiveMigratable"
+          }
+        ],
+        "created": true,
+        "desiredGeneration": 156,
+        "observedGeneration": 156,
+        "printableStatus": "Running",
+        "ready": true,
+        "runStrategy": "Always",
+        "volumeSnapshotStatuses": [
+          {
+            "enabled": false,
+            "name": "root",
+            "reason": "No VolumeSnapshotClass: Volume snapshots are not configured for this StorageClass [] [root]"
+          },
+          {
+            "enabled": false,
+            "name": "cloudinit",
+            "reason": "Snapshot is not supported for this volumeSource type [cloudinit]"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "annotations": {
+          "hooks.kubevirt.io/hookSidecars": "[{\"args\":[\"--version\",\"v1alpha2\"],\"image\":\"ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0\",\"pvc\":{\"name\":\"comm-1201-q-a-shm\",\"sharedComputePath\":\"/var/run/flyt-channel\",\"volumePath\":\"/flyt-channel\"}}]",
+          "kubevirt.io/latest-observed-api-version": "v1",
+          "kubevirt.io/pci-topology-version": "v3",
+          "kubevirt.io/storage-observed-api-version": "v1",
+          "kubevirt.io/vm-generation": "156",
+          "vmweave.io/shm-allocation": "9fa3a0b90e304023f645b9aa7703cdea",
+          "vmweave.io/shm-channel": "comm-1201-q-a",
+          "vmweave.io/shm-channel-uid": "1c25362b-f073-48cb-904c-da9491611c02",
+          "vmweave.io/shm-generation": "5f63e83e236fa924a2c5f467e1acd80e"
+        },
+        "creationTimestamp": "2026-12-02T03:20:04Z",
+        "finalizers": [
+          "kubevirt.io/virtualMachineControllerFinalize",
+          "kubevirt.io/foregroundDeleteVirtualMachine"
+        ],
+        "generation": 8,
+        "labels": {
+          "kubevirt.io/nodeName": "gpu-4",
+          "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+        },
+        "name": "comm-1201-q-a",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "kubevirt.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "VirtualMachine",
+            "name": "comm-1201-q-a",
+            "uid": "b8daf811-02fa-4302-9bbc-30715f50859f"
+          }
+        ],
+        "resourceVersion": "45652010",
+        "uid": "d125f71d-d20c-4da2-99e0-08c86cd0a1c5"
+      },
+      "spec": {
+        "architecture": "amd64",
+        "domain": {
+          "cpu": {
+            "cores": 8,
+            "model": "host-model"
+          },
+          "devices": {
+            "disks": [
+              {
+                "disk": {
+                  "bus": "virtio"
+                },
+                "name": "root"
+              },
+              {
+                "disk": {
+                  "bus": "virtio"
+                },
+                "name": "cloudinit"
+              }
+            ],
+            "interfaces": [
+              {
+                "macAddress": "02:12:01:00:00:01",
+                "masquerade": {},
+                "name": "default"
+              }
+            ]
+          },
+          "features": {
+            "acpi": {
+              "enabled": true
+            }
+          },
+          "firmware": {
+            "serial": "76d9bdf8-aab2-4054-8e32-7c47ebade623",
+            "uuid": "2a6e147f-46a6-43b5-8025-9c9f76b83d56"
+          },
+          "machine": {
+            "type": "q35"
+          },
+          "memory": {
+            "guest": "16Gi",
+            "maxGuest": "64Gi"
+          },
+          "resources": {
+            "requests": {
+              "memory": "16Gi"
+            }
+          }
+        },
+        "evictionStrategy": "None",
+        "networks": [
+          {
+            "name": "default",
+            "pod": {}
+          }
+        ],
+        "nodeSelector": {
+          "kubernetes.io/hostname": "gpu-4"
+        },
+        "volumes": [
+          {
+            "name": "root",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-root"
+            }
+          },
+          {
+            "cloudInitNoCloud": {
+              "userData": "#cloud-config\nusers:\n  - name: ubuntu\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBuqPeINuwXl1Vb/UFGuNNU0CJwdod1bcS1u2GAqHQgr ubuntu@gpu-4\nssh_pwauth: false\n# vmweave-layout-b64: n6OguQ4wQCP2RbmqdwPN6l9j6D4jb6kkosX0Z+Gs2A4AAAAEAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPjIeh+Lc3ecBUtFMP2m3ZQAEAAAAAAAAEAAAAAAAAAAgDAAAAAAAABAAAAAAAAAAABRAAAAAAAAAAAQAQAAAAAAURABAAAAAAAAEAEAAAAA\n"
+            },
+            "name": "cloudinit"
+          }
+        ]
+      },
+      "status": {
+        "activePods": {
+          "acc28397-f7a6-4743-a76a-6ab85ac0c461": "gpu-4"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:10Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": null,
+            "message": "cannot migrate VMI: PVC comm-1201-q-a-root is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode)",
+            "reason": "DisksNotLiveMigratable",
+            "status": "False",
+            "type": "LiveMigratable"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": null,
+            "status": "True",
+            "type": "StorageLiveMigratable"
+          }
+        ],
+        "currentCPUTopology": {
+          "cores": 8
+        },
+        "guestOSInfo": {},
+        "interfaces": [
+          {
+            "infoSource": "domain",
+            "ipAddress": "10.85.0.125",
+            "ipAddresses": [
+              "10.85.0.125"
+            ],
+            "linkState": "up",
+            "mac": "02:12:01:00:00:01",
+            "name": "default",
+            "podInterfaceName": "eth0",
+            "queueCount": 1
+          }
+        ],
+        "launcherContainerImageVersion": "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+        "machine": {
+          "type": "pc-q35-rhel9.8.0"
+        },
+        "memory": {
+          "guestAtBoot": "16Gi",
+          "guestCurrent": "16Gi",
+          "guestRequested": "16Gi",
+          "memoryOverhead": "373293057"
+        },
+        "migrationMethod": "BlockMigration",
+        "migrationTransport": "Unix",
+        "nodeName": "gpu-4",
+        "phase": "Running",
+        "phaseTransitionTimestamps": [
+          {
+            "phase": "Pending",
+            "phaseTransitionTimestamp": "2026-12-02T03:20:04Z"
+          },
+          {
+            "phase": "Scheduling",
+            "phaseTransitionTimestamp": "2026-12-02T03:20:05Z"
+          },
+          {
+            "phase": "Scheduled",
+            "phaseTransitionTimestamp": "2026-12-02T03:20:10Z"
+          },
+          {
+            "phase": "Running",
+            "phaseTransitionTimestamp": "2026-12-02T03:20:13Z"
+          }
+        ],
+        "qosClass": "Burstable",
+        "runtimeUser": 107,
+        "selinuxContext": "none",
+        "virtualMachineRevisionName": "revision-start-vm-b8daf811-02fa-4302-9bbc-30715f50859f-156",
+        "volumeStatus": [
+          {
+            "name": "cloudinit",
+            "size": 1048576,
+            "target": "vdb"
+          },
+          {
+            "name": "root",
+            "persistentVolumeClaimInfo": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "capacity": {
+                "storage": "16Gi"
+              },
+              "claimName": "comm-1201-q-a-root",
+              "filesystemOverhead": "0.055",
+              "requests": {
+                "storage": "16Gi"
+              },
+              "volumeMode": "Filesystem"
+            },
+            "target": "vda"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-02T03:19:49Z",
+        "generation": 1,
+        "labels": {
+          "vmweave.io/channel": "comm-1201-q-a"
+        },
+        "name": "comm-1201-q-a-1c25362bf073-9fa3a0b9-prepare",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "vmweave.io/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "SharedMemoryChannel",
+            "name": "comm-1201-q-a",
+            "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+          }
+        ],
+        "resourceVersion": "45651669",
+        "uid": "f2b2b909-472c-4689-95f1-715c168d135a"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "sh",
+              "-ec",
+              "if test -f /opt/vmweave/control/provision.py; then exec python3 /opt/vmweave/control/provision.py \"$@\"; else exec python3 /opt/flyt/control/provision.py \"$@\"; fi",
+              "vmweave-control",
+              "--root",
+              "/flyt-channel",
+              "--allocation",
+              "9fa3a0b90e304023f645b9aa7703cdea",
+              "--generation",
+              "5f63e83e236fa924a2c5f467e1acd80e",
+              "--uid",
+              "107",
+              "--gid",
+              "107",
+              "--session",
+              "f8c87a1f8b73779c054b4530fda6dd94"
+            ],
+            "image": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "main",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/flyt-channel",
+                "name": "channel"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "gpu-4",
+        "nodeSelector": {
+          "kubernetes.io/hostname": "gpu-4"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 107,
+          "runAsGroup": 107,
+          "runAsUser": 107
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "channel",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-shm"
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:53Z",
+            "message": "pod sandbox is not ready",
+            "observedGeneration": 1,
+            "reason": "PodSandboxNotReady",
+            "status": "False",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:49Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:51Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:51Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:49Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "containerID": "cri-o://b9e3f10b5a2d2ae720b0e5dbb6594f35fa6b430b8753f1a67266181f8b6ef314",
+            "image": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+            "imageID": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+            "lastState": {},
+            "name": "main",
+            "ready": false,
+            "resources": {},
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://b9e3f10b5a2d2ae720b0e5dbb6594f35fa6b430b8753f1a67266181f8b6ef314",
+                "exitCode": 0,
+                "finishedAt": "2026-12-02T03:19:51Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-02T03:19:51Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 107,
+                "supplementalGroups": [
+                  107
+                ],
+                "uid": 107
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/flyt-channel",
+                "name": "channel"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.24.21",
+        "hostIPs": [
+          {
+            "ip": "192.168.24.21"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Succeeded",
+        "podIP": "10.85.0.47",
+        "podIPs": [
+          {
+            "ip": "10.85.0.47"
+          }
+        ],
+        "qosClass": "BestEffort",
+        "resources": {},
+        "startTime": "2026-12-02T03:19:49Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "hami.io/bind-phase": "success",
+          "hami.io/bind-time": "1796181594",
+          "hami.io/vgpu-devices-allocated": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f,NVIDIA,8192,50:;",
+          "hami.io/vgpu-devices-to-allocate": ";;",
+          "hami.io/vgpu-node": "gpu-4",
+          "hami.io/vgpu-time": "1796181594",
+          "nvidia.com/use-gpuuuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+          "vmweave.io/detach-channel-uid": "1c25362b-f073-48cb-904c-da9491611c02"
+        },
+        "creationTimestamp": "2026-12-02T03:19:54Z",
+        "finalizers": [
+          "vmweave.io/detach-observation"
+        ],
+        "generation": 1,
+        "labels": {
+          "hami.io/vgpu-node": "gpu-4",
+          "vmweave.io/channel": "comm-1201-q-a"
+        },
+        "name": "comm-1201-q-a-1c25362bf073-9fa3a0b9-worker",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "vmweave.io/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "SharedMemoryChannel",
+            "name": "comm-1201-q-a",
+            "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+          }
+        ],
+        "resourceVersion": "45651801",
+        "uid": "b3220c18-e498-4250-8e32-3b20cf292772"
+      },
+      "spec": {
+        "automountServiceAccountToken": true,
+        "containers": [
+          {
+            "command": [
+              "sh",
+              "-ec",
+              "if test -f /opt/vmweave/control/supervisor.py; then exec python3 /opt/vmweave/control/supervisor.py \"$@\"; else exec python3 /opt/flyt/control/supervisor.py \"$@\"; fi",
+              "vmweave-control"
+            ],
+            "env": [
+              {
+                "name": "GPU_CORE_UTILIZATION_POLICY",
+                "value": "default"
+              },
+              {
+                "name": "VMWEAVE_PERSISTENT",
+                "value": "1"
+              },
+              {
+                "name": "VMWEAVE_CHANNEL_NAME",
+                "value": "comm-1201-q-a"
+              },
+              {
+                "name": "FLYT_CHANNEL_NAME",
+                "value": "comm-1201-q-a"
+              },
+              {
+                "name": "VMWEAVE_GPU_UUID",
+                "value": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+              },
+              {
+                "name": "FLYT_GPU_UUID",
+                "value": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f"
+              },
+              {
+                "name": "VMWEAVE_RESOURCE_BACKEND",
+                "value": "hami"
+              },
+              {
+                "name": "FLYT_RESOURCE_BACKEND",
+                "value": "hami"
+              },
+              {
+                "name": "VMWEAVE_MEMORY_BYTES",
+                "value": "8589934592"
+              },
+              {
+                "name": "FLYT_MEMORY_BYTES",
+                "value": "8589934592"
+              },
+              {
+                "name": "VMWEAVE_SESSIONS",
+                "value": "1"
+              },
+              {
+                "name": "FLYT_SESSIONS",
+                "value": "1"
+              },
+              {
+                "name": "VMWEAVE_CHANNEL_UID",
+                "value": "1c25362b-f073-48cb-904c-da9491611c02"
+              },
+              {
+                "name": "FLYT_CHANNEL_UID",
+                "value": "1c25362b-f073-48cb-904c-da9491611c02"
+              },
+              {
+                "name": "VMWEAVE_GENERATION",
+                "value": "5f63e83e236fa924a2c5f467e1acd80e"
+              },
+              {
+                "name": "FLYT_GENERATION",
+                "value": "5f63e83e236fa924a2c5f467e1acd80e"
+              },
+              {
+                "name": "VMWEAVE_NAMESPACE",
+                "value": "vmweave-test-a"
+              },
+              {
+                "name": "FLYT_NAMESPACE",
+                "value": "vmweave-test-a"
+              },
+              {
+                "name": "VMWEAVE_API_GROUP",
+                "value": "vmweave.io"
+              },
+              {
+                "name": "VMWEAVE_ALLOCATION",
+                "value": "9fa3a0b90e304023f645b9aa7703cdea"
+              },
+              {
+                "name": "FLYT_ALLOCATION",
+                "value": "9fa3a0b90e304023f645b9aa7703cdea"
+              },
+              {
+                "name": "VMWEAVE_POD_UID",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.uid"
+                  }
+                }
+              },
+              {
+                "name": "FLYT_POD_UID",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.uid"
+                  }
+                }
+              }
+            ],
+            "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "main",
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "sh",
+                  "-ec",
+                  "test -f /tmp/vmweave-worker-ready || test -f /tmp/flyt-worker-ready"
+                ]
+              },
+              "failureThreshold": 3,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": "1",
+                "nvidia.com/gpucores": "50",
+                "nvidia.com/gpumem": "8192"
+              },
+              "requests": {
+                "nvidia.com/gpu": "1",
+                "nvidia.com/gpucores": "50",
+                "nvidia.com/gpumem": "8192"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/flyt-channel",
+                "name": "channel"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-4mqgj",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "gpu-4",
+        "nodeSelector": {
+          "kubernetes.io/hostname": "gpu-4"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "runtimeClassName": "nvidia",
+        "schedulerName": "hami-scheduler",
+        "securityContext": {
+          "fsGroup": 107,
+          "runAsGroup": 107,
+          "runAsUser": 107
+        },
+        "serviceAccount": "comm-1201-q-a-1c25362bf073-9fa3a0b9-worker",
+        "serviceAccountName": "comm-1201-q-a-1c25362bf073-9fa3a0b9-worker",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "channel",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-shm"
+            }
+          },
+          {
+            "name": "kube-api-access-4mqgj",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "nvidia.com/gpu": "1",
+          "nvidia.com/gpucores": "50",
+          "nvidia.com/gpumem": "8192"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:58Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:57Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:01Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:01Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:19:56Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "nvidia.com/gpu": "1",
+              "nvidia.com/gpucores": "50",
+              "nvidia.com/gpumem": "8192"
+            },
+            "allocatedResourcesStatus": [
+              {
+                "name": "nvidia.com/gpu",
+                "resources": [
+                  {
+                    "health": "Healthy",
+                    "resourceID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f-1"
+                  }
+                ]
+              }
+            ],
+            "containerID": "cri-o://56d98b6c4e919c3882ba7ffec9be998f2278b79fa799dfdc1a3e19de15daa97d",
+            "image": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+            "imageID": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556",
+            "lastState": {},
+            "name": "main",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": "1",
+                "nvidia.com/gpucores": "50",
+                "nvidia.com/gpumem": "8192"
+              },
+              "requests": {
+                "nvidia.com/gpu": "1",
+                "nvidia.com/gpucores": "50",
+                "nvidia.com/gpumem": "8192"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T03:19:58Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 107,
+                "supplementalGroups": [
+                  107,
+                  44,
+                  993
+                ],
+                "uid": 107
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/flyt-channel",
+                "name": "channel"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-4mqgj",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.24.21",
+        "hostIPs": [
+          {
+            "ip": "192.168.24.21"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.85.0.31",
+        "podIPs": [
+          {
+            "ip": "10.85.0.31"
+          }
+        ],
+        "qosClass": "BestEffort",
+        "resources": {},
+        "startTime": "2026-12-02T03:19:57Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "descheduler.alpha.kubernetes.io/request-evict-only": "",
+          "hooks.kubevirt.io/hookSidecars": "[{\"args\":[\"--version\",\"v1alpha2\"],\"image\":\"ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0\",\"pvc\":{\"name\":\"comm-1201-q-a-shm\",\"sharedComputePath\":\"/var/run/flyt-channel\",\"volumePath\":\"/flyt-channel\"}}]",
+          "istio.io/reroute-virtual-interfaces": "k6t-eth0",
+          "kubectl.kubernetes.io/default-container": "compute",
+          "kubevirt.io/domain": "comm-1201-q-a",
+          "kubevirt.io/memory-overhead-bytes": "373293057",
+          "kubevirt.io/migrationTransportUnix": "true",
+          "kubevirt.io/pci-topology-version": "v3",
+          "kubevirt.io/vm-generation": "156",
+          "post.hook.backup.velero.io/command": "[\"/usr/bin/virt-freezer\", \"--unfreeze\", \"--name\", \"comm-1201-q-a\", \"--namespace\", \"vmweave-test-a\"]",
+          "post.hook.backup.velero.io/container": "compute",
+          "pre.hook.backup.velero.io/command": "[\"/usr/bin/virt-freezer\", \"--freeze\", \"--name\", \"comm-1201-q-a\", \"--namespace\", \"vmweave-test-a\"]",
+          "pre.hook.backup.velero.io/container": "compute",
+          "pre.hook.backup.velero.io/timeout": "60s",
+          "traffic.sidecar.istio.io/kubevirtInterfaces": "k6t-eth0",
+          "vmweave.io/detach-channel-uid": "1c25362b-f073-48cb-904c-da9491611c02",
+          "vmweave.io/shm-allocation": "9fa3a0b90e304023f645b9aa7703cdea",
+          "vmweave.io/shm-channel": "comm-1201-q-a",
+          "vmweave.io/shm-channel-uid": "1c25362b-f073-48cb-904c-da9491611c02",
+          "vmweave.io/shm-generation": "5f63e83e236fa924a2c5f467e1acd80e"
+        },
+        "creationTimestamp": "2026-12-02T03:20:05Z",
+        "finalizers": [
+          "vmweave.io/detach-observation"
+        ],
+        "generateName": "virt-launcher-comm-1201-q-a-",
+        "generation": 1,
+        "labels": {
+          "kubevirt.io": "virt-launcher",
+          "kubevirt.io/created-by": "d125f71d-d20c-4da2-99e0-08c86cd0a1c5",
+          "kubevirt.io/nodeName": "gpu-4",
+          "vm.kubevirt.io/name": "comm-1201-q-a",
+          "vmi.kubevirt.io/id": "comm-1201-q-a",
+          "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+        },
+        "name": "virt-launcher-comm-1201-q-a-smwwn",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "kubevirt.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "VirtualMachineInstance",
+            "name": "comm-1201-q-a",
+            "uid": "d125f71d-d20c-4da2-99e0-08c86cd0a1c5"
+          }
+        ],
+        "resourceVersion": "45652850",
+        "uid": "acc28397-f7a6-4743-a76a-6ab85ac0c461"
+      },
+      "spec": {
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "node-labeller.kubevirt.io/obsolete-host-model",
+                      "operator": "DoesNotExist"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "/usr/bin/virt-launcher-monitor",
+              "--qemu-timeout",
+              "300s",
+              "--name",
+              "comm-1201-q-a",
+              "--uid",
+              "d125f71d-d20c-4da2-99e0-08c86cd0a1c5",
+              "--namespace",
+              "vmweave-test-a",
+              "--kubevirt-share-dir",
+              "/var/run/kubevirt",
+              "--ephemeral-disk-dir",
+              "/var/run/kubevirt-ephemeral-disks",
+              "--container-disk-dir",
+              "/var/run/kubevirt/container-disks",
+              "--grace-period-seconds",
+              "45",
+              "--hook-sidecars",
+              "1",
+              "--ovmf-path",
+              "/usr/share/edk2/ovmf",
+              "--disk-memory-limit",
+              "2097152000",
+              "--hypervisor",
+              "kvm",
+              "--run-as-nonroot",
+              "--image-volume",
+              "--libvirt-hook-server-and-client",
+              "--upgrade-ordinal-ifaces"
+            ],
+            "env": [
+              {
+                "name": "XDG_CACHE_HOME",
+                "value": "/var/run/kubevirt-private"
+              },
+              {
+                "name": "XDG_CONFIG_HOME",
+                "value": "/var/run/kubevirt-private"
+              },
+              {
+                "name": "XDG_RUNTIME_DIR",
+                "value": "/var/run"
+              },
+              {
+                "name": "POD_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.name"
+                  }
+                }
+              }
+            ],
+            "image": "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "compute",
+            "resources": {
+              "limits": {
+                "devices.kubevirt.io/kvm": "1",
+                "devices.kubevirt.io/tun": "1",
+                "devices.kubevirt.io/vhost-net": "1"
+              },
+              "requests": {
+                "cpu": "800m",
+                "devices.kubevirt.io/kvm": "1",
+                "devices.kubevirt.io/tun": "1",
+                "devices.kubevirt.io/vhost-net": "1",
+                "ephemeral-storage": "50M",
+                "memory": "17553162241"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "add": [
+                  "NET_BIND_SERVICE"
+                ],
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsGroup": 107,
+              "runAsNonRoot": true,
+              "runAsUser": 107
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "FallbackToLogsOnError",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-private",
+                "name": "private"
+              },
+              {
+                "mountPath": "/var/run/kubevirt",
+                "name": "public"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-ephemeral-disks",
+                "name": "ephemeral-disks"
+              },
+              {
+                "mountPath": "/var/run/libvirt",
+                "name": "libvirt-runtime"
+              },
+              {
+                "mountPath": "/var/run/kubevirt/sockets",
+                "name": "sockets"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-private/vmi-disks/root",
+                "name": "root"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-hooks",
+                "name": "hook-sidecar-sockets"
+              },
+              {
+                "mountPath": "/var/run/kubevirt/hotplug-disks",
+                "mountPropagation": "HostToContainer",
+                "name": "hotplug-disks"
+              },
+              {
+                "mountPath": "/var/run/flyt-channel",
+                "name": "comm-1201-q-a-shm"
+              }
+            ]
+          },
+          {
+            "args": [
+              "--version",
+              "v1alpha2"
+            ],
+            "env": [
+              {
+                "name": "XDG_CACHE_HOME",
+                "value": "/var/run/kubevirt-private"
+              },
+              {
+                "name": "XDG_CONFIG_HOME",
+                "value": "/var/run/kubevirt-private"
+              },
+              {
+                "name": "XDG_RUNTIME_DIR",
+                "value": "/var/run"
+              },
+              {
+                "name": "CONTAINER_NAME",
+                "value": "hook-sidecar-0"
+              }
+            ],
+            "image": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "hook-sidecar-0",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsGroup": 107,
+              "runAsNonRoot": true,
+              "runAsUser": 107
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "FallbackToLogsOnError",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-hooks",
+                "name": "hook-sidecar-sockets",
+                "subPath": "hook-sidecar-0"
+              },
+              {
+                "mountPath": "/flyt-channel",
+                "name": "comm-1201-q-a-shm"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": false,
+        "hostname": "comm-1201-q-a",
+        "initContainers": [
+          {
+            "args": [
+              "--logfile",
+              "/var/run/kubevirt-private/d125f71d-d20c-4da2-99e0-08c86cd0a1c5/virt-serial0-log"
+            ],
+            "command": [
+              "/usr/bin/virt-tail"
+            ],
+            "env": [
+              {
+                "name": "VIRT_LAUNCHER_LOG_VERBOSITY",
+                "value": "2"
+              }
+            ],
+            "image": "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "guest-console-log",
+            "resources": {
+              "limits": {
+                "cpu": "15m",
+                "memory": "60M"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "35M"
+              }
+            },
+            "restartPolicy": "Always",
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsNonRoot": true,
+              "runAsUser": 107
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-private",
+                "name": "private",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "nodeName": "gpu-4",
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "gpu-4",
+          "kubevirt.io/schedulable": "true",
+          "machine-type.node.kubevirt.io/q35": "true"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "readinessGates": [
+          {
+            "conditionType": "kubevirt.io/virtual-machine-unpaused"
+          }
+        ],
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 107,
+          "runAsGroup": 107,
+          "runAsNonRoot": true,
+          "runAsUser": 107
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 60,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "emptyDir": {},
+            "name": "private"
+          },
+          {
+            "emptyDir": {},
+            "name": "public"
+          },
+          {
+            "emptyDir": {},
+            "name": "sockets"
+          },
+          {
+            "emptyDir": {},
+            "name": "virt-bin-share-dir"
+          },
+          {
+            "emptyDir": {},
+            "name": "libvirt-runtime"
+          },
+          {
+            "emptyDir": {},
+            "name": "ephemeral-disks"
+          },
+          {
+            "name": "root",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-root"
+            }
+          },
+          {
+            "emptyDir": {},
+            "name": "hook-sidecar-sockets"
+          },
+          {
+            "emptyDir": {},
+            "name": "hotplug-disks"
+          },
+          {
+            "name": "comm-1201-q-a-shm",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-shm"
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "805m",
+          "devices.kubevirt.io/kvm": "1",
+          "devices.kubevirt.io/tun": "1",
+          "devices.kubevirt.io/vhost-net": "1",
+          "ephemeral-storage": "50M",
+          "memory": "17588162241"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-02T03:20:05Z",
+            "lastTransitionTime": "2026-12-02T03:20:05Z",
+            "message": "the virtual machine is not paused",
+            "reason": "NotPaused",
+            "status": "True",
+            "type": "kubevirt.io/virtual-machine-unpaused"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:06Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:10Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:10Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:10Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T03:20:05Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "800m",
+              "devices.kubevirt.io/kvm": "1",
+              "devices.kubevirt.io/tun": "1",
+              "devices.kubevirt.io/vhost-net": "1",
+              "ephemeral-storage": "50M",
+              "memory": "17553162241"
+            },
+            "allocatedResourcesStatus": [
+              {
+                "name": "devices.kubevirt.io/tun",
+                "resources": [
+                  {
+                    "health": "Healthy",
+                    "resourceID": "tun87"
+                  }
+                ]
+              },
+              {
+                "name": "devices.kubevirt.io/vhost-net",
+                "resources": [
+                  {
+                    "health": "Healthy",
+                    "resourceID": "vhost-net481"
+                  }
+                ]
+              },
+              {
+                "name": "devices.kubevirt.io/kvm",
+                "resources": [
+                  {
+                    "health": "Healthy",
+                    "resourceID": "kvm429"
+                  }
+                ]
+              }
+            ],
+            "containerID": "cri-o://277a7ed9de432055f3d4879c2b73c2837e456179863670a9cc82cb14c47faab5",
+            "image": "localhost/flyt-virt-launcher:ivshmem-v2-20260922",
+            "imageID": "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+            "lastState": {},
+            "name": "compute",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "devices.kubevirt.io/kvm": "1",
+                "devices.kubevirt.io/tun": "1",
+                "devices.kubevirt.io/vhost-net": "1"
+              },
+              "requests": {
+                "cpu": "800m",
+                "devices.kubevirt.io/kvm": "1",
+                "devices.kubevirt.io/tun": "1",
+                "devices.kubevirt.io/vhost-net": "1",
+                "ephemeral-storage": "50M",
+                "memory": "17553162241"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T03:20:10Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 107,
+                "supplementalGroups": [
+                  107
+                ],
+                "uid": 107
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-private",
+                "name": "private"
+              },
+              {
+                "mountPath": "/var/run/kubevirt",
+                "name": "public"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-ephemeral-disks",
+                "name": "ephemeral-disks"
+              },
+              {
+                "mountPath": "/var/run/libvirt",
+                "name": "libvirt-runtime"
+              },
+              {
+                "mountPath": "/var/run/kubevirt/sockets",
+                "name": "sockets"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-private/vmi-disks/root",
+                "name": "root"
+              },
+              {
+                "mountPath": "/var/run/kubevirt-hooks",
+                "name": "hook-sidecar-sockets"
+              },
+              {
+                "mountPath": "/var/run/kubevirt/hotplug-disks",
+                "name": "hotplug-disks"
+              },
+              {
+                "mountPath": "/var/run/flyt-channel",
+                "name": "comm-1201-q-a-shm"
+              }
+            ]
+          },
+          {
+            "containerID": "cri-o://a4c5e1befebd83953b592ced6fce6355d68878971e7aec15881f7ae8e26fe31a",
+            "image": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+            "imageID": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+            "lastState": {},
+            "name": "hook-sidecar-0",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T03:20:10Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 107,
+                "supplementalGroups": [
+                  107
+                ],
+                "uid": 107
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-hooks",
+                "name": "hook-sidecar-sockets"
+              },
+              {
+                "mountPath": "/flyt-channel",
+                "name": "comm-1201-q-a-shm"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.24.21",
+        "hostIPs": [
+          {
+            "ip": "192.168.24.21"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "5m",
+              "memory": "35M"
+            },
+            "containerID": "cri-o://55d638768fbf2fb9e9d08efd0f5056165088c545b651406816616845baee63b3",
+            "image": "localhost/flyt-virt-launcher:ivshmem-v2-20260922",
+            "imageID": "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+            "lastState": {},
+            "name": "guest-console-log",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "15m",
+                "memory": "60M"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "35M"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T03:20:09Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 107,
+                "supplementalGroups": [
+                  107
+                ],
+                "uid": 107
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/kubevirt-private",
+                "name": "private",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.85.0.125",
+        "podIPs": [
+          {
+            "ip": "10.85.0.125"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "15m",
+            "memory": "60M"
+          },
+          "requests": {
+            "cpu": "795m",
+            "memory": "17588162241"
+          }
+        },
+        "startTime": "2026-12-02T03:20:05Z"
+      }
+    },
+    {
+      "apiVersion": "vmweave.io/v1alpha1",
+      "kind": "SharedMemoryChannel",
+      "metadata": {
+        "creationTimestamp": "2026-12-01T07:58:52Z",
+        "finalizers": [
+          "vmweave.io/shm-detach"
+        ],
+        "generation": 1,
+        "labels": {
+          "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+        },
+        "name": "comm-1201-q-a",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "kubevirt.io/v1",
+            "controller": true,
+            "kind": "VirtualMachine",
+            "name": "comm-1201-q-a",
+            "uid": "b8daf811-02fa-4302-9bbc-30715f50859f"
+          }
+        ],
+        "resourceVersion": "45652138",
+        "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+      },
+      "spec": {
+        "drain": false,
+        "gid": 107,
+        "hookImage": "ghcr.io/woogiboogi1129/vmweave-hook@sha256:5323ed36087b8688481653fbe4cd6adaf5a21b9bcc25d1294210ebb02d4c01c0",
+        "image": "ghcr.io/woogiboogi1129/vmweave-helper@sha256:90d28cabe51f11c929b88a8a14aac4d2aead64e35d4ad1f8b756fade7a5d60df",
+        "lifecycle": "VM",
+        "pvcRef": {
+          "name": "comm-1201-q-a-shm",
+          "uid": "4ad5ad0b-c98c-410b-a6da-8d18ad7e5e9e"
+        },
+        "requestRef": {
+          "name": "comm-1201-q-a",
+          "uid": "b2083318-5c74-4be5-b12e-7e631b349aa7"
+        },
+        "sessions": 1,
+        "uid": 107,
+        "vmRef": {
+          "name": "comm-1201-q-a",
+          "uid": "b8daf811-02fa-4302-9bbc-30715f50859f"
+        },
+        "workerImage": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556"
+      },
+      "status": {
+        "allocation": "9fa3a0b90e304023f645b9aa7703cdea",
+        "backend": "hami",
+        "claimName": "",
+        "claimUID": "",
+        "completion": null,
+        "compute": 50,
+        "everBound": true,
+        "generation": "5f63e83e236fa924a2c5f467e1acd80e",
+        "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+        "memoryMiB": 8192,
+        "nodeName": "gpu-4",
+        "phase": "Ready",
+        "profileGeneration": 1,
+        "reason": "MappingACK",
+        "reclamation": null,
+        "requestGeneration": 1,
+        "resourcePrefix": "comm-1201-q-a-1c25362bf073-9fa3a0b9",
+        "sessions": [
+          "f8c87a1f8b73779c054b4530fda6dd94"
+        ],
+        "vmiUID": "d125f71d-d20c-4da2-99e0-08c86cd0a1c5",
+        "workerPodUID": "b3220c18-e498-4250-8e32-3b20cf292772"
+      }
+    },
+    {
+      "apiVersion": "vmweave.io/v1alpha1",
+      "kind": "ChannelAttachment",
+      "metadata": {
+        "creationTimestamp": "2026-12-02T03:20:05Z",
+        "generation": 1,
+        "labels": {
+          "vmweave.io/channel": "comm-1201-q-a"
+        },
+        "name": "comm-1201-q-a-guest",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "vmweave.io/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "SharedMemoryChannel",
+            "name": "comm-1201-q-a",
+            "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+          }
+        ],
+        "resourceVersion": "45652137",
+        "uid": "0a8d553b-0f49-4d8f-8789-6826994e52af"
+      },
+      "spec": {
+        "channelRef": {
+          "name": "comm-1201-q-a",
+          "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+        },
+        "generation": "5f63e83e236fa924a2c5f467e1acd80e",
+        "holderUID": "d125f71d-d20c-4da2-99e0-08c86cd0a1c5",
+        "nodeName": "gpu-4",
+        "role": "guest"
+      },
+      "status": {
+        "evidence": "GuestHELLOReceived",
+        "launcherPodUID": "acc28397-f7a6-4743-a76a-6ab85ac0c461",
+        "observedGeneration": 1,
+        "phase": "Mapped",
+        "reporterPodUID": "b3220c18-e498-4250-8e32-3b20cf292772"
+      }
+    },
+    {
+      "apiVersion": "vmweave.io/v1alpha1",
+      "kind": "ChannelAttachment",
+      "metadata": {
+        "creationTimestamp": "2026-12-02T03:19:54Z",
+        "generation": 1,
+        "labels": {
+          "vmweave.io/channel": "comm-1201-q-a"
+        },
+        "name": "comm-1201-q-a-worker",
+        "namespace": "vmweave-test-a",
+        "ownerReferences": [
+          {
+            "apiVersion": "vmweave.io/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "SharedMemoryChannel",
+            "name": "comm-1201-q-a",
+            "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+          }
+        ],
+        "resourceVersion": "45651781",
+        "uid": "471decdd-1147-4fe9-8c99-37894abec393"
+      },
+      "spec": {
+        "channelRef": {
+          "name": "comm-1201-q-a",
+          "uid": "1c25362b-f073-48cb-904c-da9491611c02"
+        },
+        "generation": "5f63e83e236fa924a2c5f467e1acd80e",
+        "holderUID": "b3220c18-e498-4250-8e32-3b20cf292772",
+        "nodeName": "gpu-4",
+        "role": "worker"
+      },
+      "status": {
+        "evidence": "QueueOpenAndGuard",
+        "observedGeneration": 1,
+        "phase": "Mapped",
+        "reporterPodUID": "b3220c18-e498-4250-8e32-3b20cf292772"
+      }
+    }
+  ],
+  "gpu_processes": ""
+}

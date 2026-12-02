@@ -1,0 +1,6 @@
+{
+  "cause": "vcuda_client_handler.rs atomic ivshmem_avail_offset increment 512MiB per process without reset/free; signed client offset fails >=2GiB. 60s monitor not the cause.",
+  "repair": "Restart only idle client manager before each process, preserving adopted executable hashes. backend stays present; reset outside timed interval; qualify repeated calls and full data copies.",
+  "source": "flyt-guest/control-managers/src/client-manager-daemon/vcuda_client_handler.rs lines15,260,266",
+  "old_failed_measurements": "raw/qualification-F-SHM-* retained and excluded"
+}

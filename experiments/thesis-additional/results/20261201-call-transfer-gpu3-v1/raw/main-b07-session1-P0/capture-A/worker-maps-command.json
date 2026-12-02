@@ -1,0 +1,14 @@
+{
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "comm-1201-q-a-1c25362bf073-6a91f833-worker",
+    "--",
+    "sh",
+    "-c",
+    "cat /etc/ld.so.preload; for f in /proc/[0-9]*/maps; do if test -r \"$f\"; then sed -n \"/libvgpu\\|libcuda\\|libcublas\\|libcudnn\\|channel/p\" \"$f\"; fi; done"
+  ],
+  "returncode": 0
+}

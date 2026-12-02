@@ -1,0 +1,138 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-q-a",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+    "ubuntu@10.85.0.106",
+    "sudo timeout -k 5 240 env VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 VMWEAVE_BULK_COPY=0 LD_PRELOAD=/opt/vmweave/lib/libvmweave_guest.so LD_LIBRARY_PATH=/opt/vmweave/lib:/tmp/thesis-guest /tmp/thesis-guest/interference-probe D2H 2 10"
+  ],
+  "identity": {
+    "ip": "10.85.0.106",
+    "vm": "comm-1201-q-a",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "6e77195e-e649-4da3-a3f0-73d6542a8637",
+    "vm_uid": "b8daf811-02fa-4302-9bbc-30715f50859f",
+    "channel_uid": "1c25362b-f073-48cb-904c-da9491611c02",
+    "channel_status": {
+      "allocation": "05b175c6a7c695d7cc104342968fe361",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "14851ad52c3fef62bd0293d663d90d6f",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 8192,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "comm-1201-q-a-1c25362bf073-05b175c6",
+      "sessions": [
+        "6aee68ca5e03eb16a9fca2cbac2121e8"
+      ],
+      "vmiUID": "6e77195e-e649-4da3-a3f0-73d6542a8637",
+      "workerPodUID": "4b8a8a25-7e79-401e-9720-2612bb7b34c3"
+    },
+    "worker_uid": "4b8a8a25-7e79-401e-9720-2612bb7b34c3",
+    "worker": "comm-1201-q-a-1c25362bf073-05b175c6-worker",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+      "ubuntu@10.85.0.106"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts"
+    ],
+    "ready_ns": 1575100949095598,
+    "start_ns": 1575055836361035
+  },
+  "events": [
+    {
+      "event": "READY",
+      "kind": "D2H",
+      "warmup_iterations": 10,
+      "host_received_ns": 1575252426600556
+    },
+    {
+      "event": "START",
+      "kind": "D2H",
+      "host_received_ns": 1575252428512616
+    },
+    {
+      "event": "MEASURE_END",
+      "kind": "D2H",
+      "iterations": 50,
+      "elapsed_ns": 10059455221,
+      "host_received_ns": 1575262489828300
+    },
+    {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796121917929533728,
+      "end_ns": 1796121927985695552,
+      "host_received_ns": 1575262708639857
+    },
+    {
+      "event": "RESULT",
+      "kind": "D2H",
+      "iterations": 50,
+      "elapsed_ns": 10059455221,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1575262730330566
+    }
+  ],
+  "host_start_send_ns": 1575252426951282,
+  "host_start_sent_ns": 1575252427075189,
+  "returncode": 0,
+  "result": {
+    "event": "RESULT",
+    "kind": "D2H",
+    "iterations": 50,
+    "elapsed_ns": 10059455221,
+    "bytes_per_transfer": 67108864,
+    "gemm_n": 4096,
+    "max_absolute_error": 0,
+    "correct": true,
+    "host_received_ns": 1575262730330566
+  },
+  "valid": true
+}

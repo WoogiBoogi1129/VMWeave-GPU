@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "checks": {
+    "protocol_unchanged": true,
+    "build/comm_probe.c": true,
+    "build/guest/comm-probe": true,
+    "build/guest/sequence-v2.ptx": true,
+    "build/guest/sequence-v2.cubin": true,
+    "build/guest/interference-probe": true,
+    "scripts/campaign_main.py": true,
+    "scripts/measure_common.py": true,
+    "scripts/vm_lifecycle.py": true,
+    "scripts/flyt_pair_lifecycle.py": true,
+    "scripts/prepare_flyt_pair_stack.py": true,
+    "scripts/prepare_flyt_pair_backend.py": true,
+    "scripts/start_flyt_pair.py": true,
+    "scripts/reset_f_client.py": true,
+    "scripts/stage_generation.py": true,
+    "scripts/interference_runner.py": true,
+    "scripts/capture_generation.py": true,
+    "scripts/record.py": true,
+    "B_protocol_unchanged": true,
+    "B:build/comm_b_probe.c": true,
+    "B:build/guest/comm-b-probe": true,
+    "B:build/guest/sequence-v2.ptx": true,
+    "B:build/guest/sequence-v2.cubin": true,
+    "B:scripts/campaign_b.py": true,
+    "B:scripts/measure_b.py": true
+  },
+  "non_measurement_script_changes_since_freeze": [
+    "scripts/audit_results.py",
+    "scripts/analyze.py",
+    "scripts/finish_campaign.py",
+    "scripts/analyze_paths.py",
+    "scripts/write_report.py"
+  ],
+  "note": "Report/source-provenance refinements may change postprocessing scripts; measurement executables, protocol and orchestration must remain byte-identical."
+}

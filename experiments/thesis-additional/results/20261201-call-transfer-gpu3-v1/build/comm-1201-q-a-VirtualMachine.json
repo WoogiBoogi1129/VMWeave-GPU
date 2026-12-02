@@ -1,0 +1,79 @@
+{
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachine",
+  "metadata": {
+    "name": "comm-1201-q-a",
+    "labels": {
+      "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+    },
+    "namespace": "vmweave-test-a"
+  },
+  "spec": {
+    "runStrategy": "Halted",
+    "template": {
+      "metadata": {
+        "labels": {
+          "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+        }
+      },
+      "spec": {
+        "nodeSelector": {
+          "kubernetes.io/hostname": "gpu-4"
+        },
+        "domain": {
+          "cpu": {
+            "cores": 8
+          },
+          "resources": {
+            "requests": {
+              "memory": "16Gi"
+            }
+          },
+          "devices": {
+            "disks": [
+              {
+                "name": "root",
+                "disk": {
+                  "bus": "virtio"
+                }
+              },
+              {
+                "name": "cloudinit",
+                "disk": {
+                  "bus": "virtio"
+                }
+              }
+            ],
+            "interfaces": [
+              {
+                "name": "default",
+                "masquerade": {},
+                "macAddress": "02:12:01:00:00:01"
+              }
+            ]
+          }
+        },
+        "networks": [
+          {
+            "name": "default",
+            "pod": {}
+          }
+        ],
+        "volumes": [
+          {
+            "name": "root",
+            "persistentVolumeClaim": {
+              "claimName": "comm-1201-q-a-root"
+            }
+          },
+          {
+            "name": "cloudinit",
+            "cloudInitNoCloud": {
+              "userData": "#cloud-config\nusers:\n  - name: ubuntu\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBuqPeINuwXl1Vb/UFGuNNU0CJwdod1bcS1u2GAqHQgr ubuntu@gpu-4\nssh_pwauth: false\n"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

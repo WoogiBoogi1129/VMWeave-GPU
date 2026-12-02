@@ -1,0 +1,1179 @@
+{
+    "apiVersion": "v1",
+    "kind": "Node",
+    "metadata": {
+        "annotations": {
+            "csi.volume.kubernetes.io/nodeid": "{\"driver.longhorn.io\":\"gpu-4\"}",
+            "hami.io/node-handshake-dcu": "Requesting_2026-09-21 15:18:25",
+            "hami.io/node-nvidia-register": "[{\"id\":\"GPU-1b4de6a0-88ae-4004-98b9-035906a2473f\",\"index\":3,\"count\":10,\"devmem\":97887,\"devcore\":100,\"type\":\"NVIDIA RTX PRO 6000 Blackwell Server Edition\",\"numa\":2,\"mode\":\"hami-core\",\"health\":true},{\"id\":\"GPU-b54e27c2-f781-e01c-dda9-57d0feaba428\",\"count\":10,\"devmem\":97887,\"devcore\":100,\"type\":\"NVIDIA RTX PRO 6000 Blackwell Server Edition\",\"mode\":\"hami-core\",\"health\":true},{\"id\":\"GPU-7d708c42-8d4a-16d5-0746-474567157aa3\",\"index\":2,\"count\":10,\"devmem\":97887,\"devcore\":100,\"type\":\"NVIDIA RTX PRO 6000 Blackwell Server Edition\",\"mode\":\"hami-core\",\"health\":true}]",
+            "kubevirt.io/heartbeat": "2026-12-02T02:39:50Z",
+            "kubevirt.io/ksm-handler-managed": "false",
+            "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AMXBF16,cpu-cpuid.AMXFP8,cpu-cpuid.AMXINT8,cpu-cpuid.AMXTILE,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.AVX512BF16,cpu-cpuid.AVX512BITALG,cpu-cpuid.AVX512BW,cpu-cpuid.AVX512CD,cpu-cpuid.AVX512DQ,cpu-cpuid.AVX512F,cpu-cpuid.AVX512FP16,cpu-cpuid.AVX512IFMA,cpu-cpuid.AVX512VBMI,cpu-cpuid.AVX512VBMI2,cpu-cpuid.AVX512VL,cpu-cpuid.AVX512VNNI,cpu-cpuid.AVX512VPOPCNTDQ,cpu-cpuid.AVXVNNI,cpu-cpuid.BHI_CTRL,cpu-cpuid.CETIBT,cpu-cpuid.CETSS,cpu-cpuid.CLDEMOTE,cpu-cpuid.CMPSB_SCADBS_SHORT,cpu-cpuid.CMPXCHG8,cpu-cpuid.ENQCMD,cpu-cpuid.FLUSH_L1D,cpu-cpuid.FMA3,cpu-cpuid.FSRM,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.GFNI,cpu-cpuid.IA32_ARCH_CAP,cpu-cpuid.IA32_CORE_CAP,cpu-cpuid.IBPB,cpu-cpuid.IDPRED_CTRL,cpu-cpuid.LAHF,cpu-cpuid.MD_CLEAR,cpu-cpuid.MOVBE,cpu-cpuid.MOVDIR64B,cpu-cpuid.MOVDIRI,cpu-cpuid.MOVSB_ZL,cpu-cpuid.OSXSAVE,cpu-cpuid.PCONFIG,cpu-cpuid.PMU_FIXEDCOUNTER_CYCLES,cpu-cpuid.PMU_FIXEDCOUNTER_INSTRUCTIONS,cpu-cpuid.PMU_FIXEDCOUNTER_REFCYCLES,cpu-cpuid.PMU_FIXEDCOUNTER_TOPDOWN_SLOTS,cpu-cpuid.PSFD,cpu-cpuid.RRSBA_CTRL,cpu-cpuid.SERIALIZE,cpu-cpuid.SHA,cpu-cpuid.SPEC_CTRL_SSBD,cpu-cpuid.STIBP,cpu-cpuid.STOSB_SHORT,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.TME,cpu-cpuid.TSXLDTRK,cpu-cpuid.VAES,cpu-cpuid.VMX,cpu-cpuid.VPCLMULQDQ,cpu-cpuid.WAITPKG,cpu-cpuid.WBNOINVD,cpu-cpuid.X86_64_V1,cpu-cpuid.X86_64_V2,cpu-cpuid.X86_64_V3,cpu-cpuid.X86_64_V4,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-cpuid.XSAVES,cpu-cstate.enabled,cpu-hardware_multithreading,cpu-model.family,cpu-model.hypervisor,cpu-model.id,cpu-model.vendor_id,cpu-pstate.status,cpu-pstate.turbo,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,memory-numa,network-sriov.capable,nvidia.com/cuda.driver-version.full,nvidia.com/cuda.driver-version.major,nvidia.com/cuda.driver-version.minor,nvidia.com/cuda.driver-version.revision,nvidia.com/cuda.driver.major,nvidia.com/cuda.driver.minor,nvidia.com/cuda.driver.rev,nvidia.com/cuda.runtime-version.full,nvidia.com/cuda.runtime-version.major,nvidia.com/cuda.runtime-version.minor,nvidia.com/cuda.runtime.major,nvidia.com/cuda.runtime.minor,nvidia.com/gfd.timestamp,nvidia.com/gpu.compute.major,nvidia.com/gpu.compute.minor,nvidia.com/gpu.count,nvidia.com/gpu.family,nvidia.com/gpu.machine,nvidia.com/gpu.memory,nvidia.com/gpu.mode,nvidia.com/gpu.product,nvidia.com/gpu.replicas,nvidia.com/gpu.sharing-strategy,nvidia.com/mig.capable,nvidia.com/mig.strategy,nvidia.com/mps.capable,nvidia.com/vgpu.present,pci-10de.present,pci-10de.sriov.capable,pci-1a03.present,pci-8086.present,pci-8086.sriov.capable,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major,system-os_release.VERSION_ID.minor,usb-ef_0b1f_03ee.present",
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "creationTimestamp": "2026-09-21T14:09:32Z",
+        "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "cpu-feature.node.kubevirt.io/3dnowprefetch": "true",
+            "cpu-feature.node.kubevirt.io/abm": "true",
+            "cpu-feature.node.kubevirt.io/adx": "true",
+            "cpu-feature.node.kubevirt.io/aes": "true",
+            "cpu-feature.node.kubevirt.io/amd-ssbd": "true",
+            "cpu-feature.node.kubevirt.io/amd-stibp": "true",
+            "cpu-feature.node.kubevirt.io/amx-bf16": "true",
+            "cpu-feature.node.kubevirt.io/amx-int8": "true",
+            "cpu-feature.node.kubevirt.io/amx-tile": "true",
+            "cpu-feature.node.kubevirt.io/apic": "true",
+            "cpu-feature.node.kubevirt.io/arat": "true",
+            "cpu-feature.node.kubevirt.io/arch-capabilities": "true",
+            "cpu-feature.node.kubevirt.io/avx": "true",
+            "cpu-feature.node.kubevirt.io/avx-vnni": "true",
+            "cpu-feature.node.kubevirt.io/avx2": "true",
+            "cpu-feature.node.kubevirt.io/avx512-bf16": "true",
+            "cpu-feature.node.kubevirt.io/avx512-fp16": "true",
+            "cpu-feature.node.kubevirt.io/avx512-vpopcntdq": "true",
+            "cpu-feature.node.kubevirt.io/avx512bitalg": "true",
+            "cpu-feature.node.kubevirt.io/avx512bw": "true",
+            "cpu-feature.node.kubevirt.io/avx512cd": "true",
+            "cpu-feature.node.kubevirt.io/avx512dq": "true",
+            "cpu-feature.node.kubevirt.io/avx512f": "true",
+            "cpu-feature.node.kubevirt.io/avx512ifma": "true",
+            "cpu-feature.node.kubevirt.io/avx512vbmi": "true",
+            "cpu-feature.node.kubevirt.io/avx512vbmi2": "true",
+            "cpu-feature.node.kubevirt.io/avx512vl": "true",
+            "cpu-feature.node.kubevirt.io/avx512vnni": "true",
+            "cpu-feature.node.kubevirt.io/bhi-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/bmi1": "true",
+            "cpu-feature.node.kubevirt.io/bmi2": "true",
+            "cpu-feature.node.kubevirt.io/bus-lock-detect": "true",
+            "cpu-feature.node.kubevirt.io/cldemote": "true",
+            "cpu-feature.node.kubevirt.io/clflush": "true",
+            "cpu-feature.node.kubevirt.io/clflushopt": "true",
+            "cpu-feature.node.kubevirt.io/clwb": "true",
+            "cpu-feature.node.kubevirt.io/cmov": "true",
+            "cpu-feature.node.kubevirt.io/cx16": "true",
+            "cpu-feature.node.kubevirt.io/cx8": "true",
+            "cpu-feature.node.kubevirt.io/ddpd-u": "true",
+            "cpu-feature.node.kubevirt.io/de": "true",
+            "cpu-feature.node.kubevirt.io/ds": "true",
+            "cpu-feature.node.kubevirt.io/dtes64": "true",
+            "cpu-feature.node.kubevirt.io/erms": "true",
+            "cpu-feature.node.kubevirt.io/f16c": "true",
+            "cpu-feature.node.kubevirt.io/fbsdp-no": "true",
+            "cpu-feature.node.kubevirt.io/fdp-excptn-only": "true",
+            "cpu-feature.node.kubevirt.io/flush-l1d": "true",
+            "cpu-feature.node.kubevirt.io/fma": "true",
+            "cpu-feature.node.kubevirt.io/fpu": "true",
+            "cpu-feature.node.kubevirt.io/fsgsbase": "true",
+            "cpu-feature.node.kubevirt.io/fsrc": "true",
+            "cpu-feature.node.kubevirt.io/fsrm": "true",
+            "cpu-feature.node.kubevirt.io/fsrs": "true",
+            "cpu-feature.node.kubevirt.io/fxsr": "true",
+            "cpu-feature.node.kubevirt.io/fzrm": "true",
+            "cpu-feature.node.kubevirt.io/gds-no": "true",
+            "cpu-feature.node.kubevirt.io/gfni": "true",
+            "cpu-feature.node.kubevirt.io/hypervisor": "true",
+            "cpu-feature.node.kubevirt.io/ibpb": "true",
+            "cpu-feature.node.kubevirt.io/ibrs": "true",
+            "cpu-feature.node.kubevirt.io/ibrs-all": "true",
+            "cpu-feature.node.kubevirt.io/intel-psfd": "true",
+            "cpu-feature.node.kubevirt.io/invpcid": "true",
+            "cpu-feature.node.kubevirt.io/invtsc": "true",
+            "cpu-feature.node.kubevirt.io/ipred-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/its-no": "true",
+            "cpu-feature.node.kubevirt.io/la57": "true",
+            "cpu-feature.node.kubevirt.io/lahf_lm": "true",
+            "cpu-feature.node.kubevirt.io/lm": "true",
+            "cpu-feature.node.kubevirt.io/mca": "true",
+            "cpu-feature.node.kubevirt.io/mce": "true",
+            "cpu-feature.node.kubevirt.io/md-clear": "true",
+            "cpu-feature.node.kubevirt.io/mds-no": "true",
+            "cpu-feature.node.kubevirt.io/mmx": "true",
+            "cpu-feature.node.kubevirt.io/movbe": "true",
+            "cpu-feature.node.kubevirt.io/movdir64b": "true",
+            "cpu-feature.node.kubevirt.io/movdiri": "true",
+            "cpu-feature.node.kubevirt.io/msr": "true",
+            "cpu-feature.node.kubevirt.io/mtrr": "true",
+            "cpu-feature.node.kubevirt.io/nx": "true",
+            "cpu-feature.node.kubevirt.io/pae": "true",
+            "cpu-feature.node.kubevirt.io/pat": "true",
+            "cpu-feature.node.kubevirt.io/pcid": "true",
+            "cpu-feature.node.kubevirt.io/pclmuldq": "true",
+            "cpu-feature.node.kubevirt.io/pdcm": "true",
+            "cpu-feature.node.kubevirt.io/pdpe1gb": "true",
+            "cpu-feature.node.kubevirt.io/pge": "true",
+            "cpu-feature.node.kubevirt.io/pku": "true",
+            "cpu-feature.node.kubevirt.io/pni": "true",
+            "cpu-feature.node.kubevirt.io/popcnt": "true",
+            "cpu-feature.node.kubevirt.io/pschange-mc-no": "true",
+            "cpu-feature.node.kubevirt.io/psdp-no": "true",
+            "cpu-feature.node.kubevirt.io/pse": "true",
+            "cpu-feature.node.kubevirt.io/pse36": "true",
+            "cpu-feature.node.kubevirt.io/rdctl-no": "true",
+            "cpu-feature.node.kubevirt.io/rdpid": "true",
+            "cpu-feature.node.kubevirt.io/rdrand": "true",
+            "cpu-feature.node.kubevirt.io/rdseed": "true",
+            "cpu-feature.node.kubevirt.io/rdtscp": "true",
+            "cpu-feature.node.kubevirt.io/rfds-no": "true",
+            "cpu-feature.node.kubevirt.io/rrsba-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/sbdr-ssdp-no": "true",
+            "cpu-feature.node.kubevirt.io/sep": "true",
+            "cpu-feature.node.kubevirt.io/serialize": "true",
+            "cpu-feature.node.kubevirt.io/sha-ni": "true",
+            "cpu-feature.node.kubevirt.io/skip-l1dfl-vmentry": "true",
+            "cpu-feature.node.kubevirt.io/smap": "true",
+            "cpu-feature.node.kubevirt.io/smep": "true",
+            "cpu-feature.node.kubevirt.io/spec-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/ss": "true",
+            "cpu-feature.node.kubevirt.io/ssbd": "true",
+            "cpu-feature.node.kubevirt.io/sse": "true",
+            "cpu-feature.node.kubevirt.io/sse2": "true",
+            "cpu-feature.node.kubevirt.io/sse4.1": "true",
+            "cpu-feature.node.kubevirt.io/sse4.2": "true",
+            "cpu-feature.node.kubevirt.io/ssse3": "true",
+            "cpu-feature.node.kubevirt.io/stibp": "true",
+            "cpu-feature.node.kubevirt.io/syscall": "true",
+            "cpu-feature.node.kubevirt.io/tsc": "true",
+            "cpu-feature.node.kubevirt.io/tsc-deadline": "true",
+            "cpu-feature.node.kubevirt.io/tsc_adjust": "true",
+            "cpu-feature.node.kubevirt.io/tsx-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/tsx-ldtrk": "true",
+            "cpu-feature.node.kubevirt.io/umip": "true",
+            "cpu-feature.node.kubevirt.io/vaes": "true",
+            "cpu-feature.node.kubevirt.io/vme": "true",
+            "cpu-feature.node.kubevirt.io/vmx": "true",
+            "cpu-feature.node.kubevirt.io/vmx-activity-hlt": "true",
+            "cpu-feature.node.kubevirt.io/vmx-activity-wait-sipi": "true",
+            "cpu-feature.node.kubevirt.io/vmx-apicv-register": "true",
+            "cpu-feature.node.kubevirt.io/vmx-apicv-vid": "true",
+            "cpu-feature.node.kubevirt.io/vmx-apicv-x2apic": "true",
+            "cpu-feature.node.kubevirt.io/vmx-apicv-xapic": "true",
+            "cpu-feature.node.kubevirt.io/vmx-cr3-load-noexit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-cr3-store-noexit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-cr8-load-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-cr8-store-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-desc-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-enable-user-wait-pause": "true",
+            "cpu-feature.node.kubevirt.io/vmx-entry-ia32e-mode": "true",
+            "cpu-feature.node.kubevirt.io/vmx-entry-load-efer": "true",
+            "cpu-feature.node.kubevirt.io/vmx-entry-load-pat": "true",
+            "cpu-feature.node.kubevirt.io/vmx-entry-load-perf-global-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/vmx-entry-noload-debugctl": "true",
+            "cpu-feature.node.kubevirt.io/vmx-ept": "true",
+            "cpu-feature.node.kubevirt.io/vmx-ept-1gb": "true",
+            "cpu-feature.node.kubevirt.io/vmx-ept-2mb": "true",
+            "cpu-feature.node.kubevirt.io/vmx-ept-execonly": "true",
+            "cpu-feature.node.kubevirt.io/vmx-eptad": "true",
+            "cpu-feature.node.kubevirt.io/vmx-eptp-switching": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-ack-intr": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-load-efer": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-load-pat": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-load-perf-global-ctrl": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-nosave-debugctl": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-save-efer": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-save-pat": "true",
+            "cpu-feature.node.kubevirt.io/vmx-exit-save-preemption-timer": "true",
+            "cpu-feature.node.kubevirt.io/vmx-flexpriority": "true",
+            "cpu-feature.node.kubevirt.io/vmx-hlt-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-ins-outs": "true",
+            "cpu-feature.node.kubevirt.io/vmx-intr-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invept": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invept-all-context": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invept-single-context": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invlpg-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invpcid-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invvpid": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invvpid-all-context": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invvpid-single-addr": "true",
+            "cpu-feature.node.kubevirt.io/vmx-invvpid-single-context-noglobals": "true",
+            "cpu-feature.node.kubevirt.io/vmx-io-bitmap": "true",
+            "cpu-feature.node.kubevirt.io/vmx-io-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-monitor-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-movdr-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-msr-bitmap": "true",
+            "cpu-feature.node.kubevirt.io/vmx-mtf": "true",
+            "cpu-feature.node.kubevirt.io/vmx-mwait-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-nmi-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-page-walk-4": "true",
+            "cpu-feature.node.kubevirt.io/vmx-page-walk-5": "true",
+            "cpu-feature.node.kubevirt.io/vmx-pause-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-pml": "true",
+            "cpu-feature.node.kubevirt.io/vmx-posted-intr": "true",
+            "cpu-feature.node.kubevirt.io/vmx-preemption-timer": "true",
+            "cpu-feature.node.kubevirt.io/vmx-rdpmc-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-rdrand-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-rdseed-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-rdtsc-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-rdtscp-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-secondary-ctls": "true",
+            "cpu-feature.node.kubevirt.io/vmx-shadow-vmcs": "true",
+            "cpu-feature.node.kubevirt.io/vmx-store-lma": "true",
+            "cpu-feature.node.kubevirt.io/vmx-true-ctls": "true",
+            "cpu-feature.node.kubevirt.io/vmx-tsc-offset": "true",
+            "cpu-feature.node.kubevirt.io/vmx-tsc-scaling": "true",
+            "cpu-feature.node.kubevirt.io/vmx-unrestricted-guest": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vintr-pending": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vmfunc": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vmwrite-vmexit-fields": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vnmi": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vnmi-pending": "true",
+            "cpu-feature.node.kubevirt.io/vmx-vpid": "true",
+            "cpu-feature.node.kubevirt.io/vmx-wbinvd-exit": "true",
+            "cpu-feature.node.kubevirt.io/vmx-xsaves": "true",
+            "cpu-feature.node.kubevirt.io/vpclmulqdq": "true",
+            "cpu-feature.node.kubevirt.io/waitpkg": "true",
+            "cpu-feature.node.kubevirt.io/wbnoinvd": "true",
+            "cpu-feature.node.kubevirt.io/x2apic": "true",
+            "cpu-feature.node.kubevirt.io/xfd": "true",
+            "cpu-feature.node.kubevirt.io/xgetbv1": "true",
+            "cpu-feature.node.kubevirt.io/xsave": "true",
+            "cpu-feature.node.kubevirt.io/xsavec": "true",
+            "cpu-feature.node.kubevirt.io/xsaveopt": "true",
+            "cpu-feature.node.kubevirt.io/xsaves": "true",
+            "cpu-feature.node.kubevirt.io/zero-fcs-fds": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-noTSX": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-noTSX-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Broadwell-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-noTSX": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Cascadelake-Server-v5": "true",
+            "cpu-model-migration.node.kubevirt.io/ClearwaterForest": "true",
+            "cpu-model-migration.node.kubevirt.io/ClearwaterForest-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Cooperlake": "true",
+            "cpu-model-migration.node.kubevirt.io/Cooperlake-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Cooperlake-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Denverton": "true",
+            "cpu-model-migration.node.kubevirt.io/Denverton-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Denverton-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Denverton-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Dhyana": "true",
+            "cpu-model-migration.node.kubevirt.io/Dhyana-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Dhyana-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Genoa": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Genoa-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Genoa-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-IBPB": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Milan": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Milan-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Milan-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Milan-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Rome-v5": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Turin": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-Turin-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/EPYC-v5": "true",
+            "cpu-model-migration.node.kubevirt.io/GraniteRapids": "true",
+            "cpu-model-migration.node.kubevirt.io/GraniteRapids-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/GraniteRapids-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/GraniteRapids-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-noTSX": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-noTSX-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Haswell-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-noTSX": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v5": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v6": "true",
+            "cpu-model-migration.node.kubevirt.io/Icelake-Server-v7": "true",
+            "cpu-model-migration.node.kubevirt.io/IvyBridge": "true",
+            "cpu-model-migration.node.kubevirt.io/IvyBridge-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/IvyBridge-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/IvyBridge-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/KnightsMill": "true",
+            "cpu-model-migration.node.kubevirt.io/KnightsMill-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Nehalem": "true",
+            "cpu-model-migration.node.kubevirt.io/Nehalem-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Nehalem-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Nehalem-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G3": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G3-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G4": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G4-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G5": "true",
+            "cpu-model-migration.node.kubevirt.io/Opteron_G5-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Penryn": "true",
+            "cpu-model-migration.node.kubevirt.io/Penryn-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/SandyBridge": "true",
+            "cpu-model-migration.node.kubevirt.io/SandyBridge-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/SandyBridge-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/SandyBridge-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/SapphireRapids": "true",
+            "cpu-model-migration.node.kubevirt.io/SapphireRapids-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/SapphireRapids-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/SapphireRapids-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/SapphireRapids-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/SierraForest": "true",
+            "cpu-model-migration.node.kubevirt.io/SierraForest-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/SierraForest-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/SierraForest-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-noTSX-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Client-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-noTSX-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Skylake-Server-v5": "true",
+            "cpu-model-migration.node.kubevirt.io/Snowridge": "true",
+            "cpu-model-migration.node.kubevirt.io/Snowridge-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Snowridge-v2": "true",
+            "cpu-model-migration.node.kubevirt.io/Snowridge-v3": "true",
+            "cpu-model-migration.node.kubevirt.io/Snowridge-v4": "true",
+            "cpu-model-migration.node.kubevirt.io/Westmere": "true",
+            "cpu-model-migration.node.kubevirt.io/Westmere-IBRS": "true",
+            "cpu-model-migration.node.kubevirt.io/Westmere-v1": "true",
+            "cpu-model-migration.node.kubevirt.io/Westmere-v2": "true",
+            "cpu-model.node.kubevirt.io/Broadwell-noTSX": "true",
+            "cpu-model.node.kubevirt.io/Broadwell-noTSX-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Broadwell-v2": "true",
+            "cpu-model.node.kubevirt.io/Broadwell-v4": "true",
+            "cpu-model.node.kubevirt.io/Cascadelake-Server-noTSX": "true",
+            "cpu-model.node.kubevirt.io/Cascadelake-Server-v3": "true",
+            "cpu-model.node.kubevirt.io/Cascadelake-Server-v4": "true",
+            "cpu-model.node.kubevirt.io/Cascadelake-Server-v5": "true",
+            "cpu-model.node.kubevirt.io/Denverton-v2": "true",
+            "cpu-model.node.kubevirt.io/Denverton-v3": "true",
+            "cpu-model.node.kubevirt.io/Haswell-noTSX": "true",
+            "cpu-model.node.kubevirt.io/Haswell-noTSX-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Haswell-v2": "true",
+            "cpu-model.node.kubevirt.io/Haswell-v4": "true",
+            "cpu-model.node.kubevirt.io/Icelake-Server-noTSX": "true",
+            "cpu-model.node.kubevirt.io/Icelake-Server-v2": "true",
+            "cpu-model.node.kubevirt.io/IvyBridge": "true",
+            "cpu-model.node.kubevirt.io/IvyBridge-IBRS": "true",
+            "cpu-model.node.kubevirt.io/IvyBridge-v1": "true",
+            "cpu-model.node.kubevirt.io/IvyBridge-v2": "true",
+            "cpu-model.node.kubevirt.io/Nehalem": "true",
+            "cpu-model.node.kubevirt.io/Nehalem-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Nehalem-v1": "true",
+            "cpu-model.node.kubevirt.io/Nehalem-v2": "true",
+            "cpu-model.node.kubevirt.io/Penryn": "true",
+            "cpu-model.node.kubevirt.io/Penryn-v1": "true",
+            "cpu-model.node.kubevirt.io/SandyBridge": "true",
+            "cpu-model.node.kubevirt.io/SandyBridge-IBRS": "true",
+            "cpu-model.node.kubevirt.io/SandyBridge-v1": "true",
+            "cpu-model.node.kubevirt.io/SandyBridge-v2": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Client-noTSX-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Client-v3": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Client-v4": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Server-noTSX-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Server-v3": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Server-v4": "true",
+            "cpu-model.node.kubevirt.io/Skylake-Server-v5": "true",
+            "cpu-model.node.kubevirt.io/Snowridge-v4": "true",
+            "cpu-model.node.kubevirt.io/Westmere": "true",
+            "cpu-model.node.kubevirt.io/Westmere-IBRS": "true",
+            "cpu-model.node.kubevirt.io/Westmere-v1": "true",
+            "cpu-model.node.kubevirt.io/Westmere-v2": "true",
+            "cpu-timer.node.kubevirt.io/tsc-frequency": "2100000000",
+            "cpu-timer.node.kubevirt.io/tsc-scalable": "true",
+            "cpu-vendor.node.kubevirt.io/Intel": "true",
+            "cpumanager": "false",
+            "feature.node.kubernetes.io/cpu-cpuid.ADX": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AESNI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AMXBF16": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AMXFP8": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AMXINT8": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AMXTILE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX2": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512BF16": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512BITALG": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512BW": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512CD": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512DQ": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512F": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512FP16": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512IFMA": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512VBMI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512VBMI2": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512VL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512VNNI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVX512VPOPCNTDQ": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.AVXVNNI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.BHI_CTRL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.CETIBT": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.CETSS": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.CLDEMOTE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.CMPSB_SCADBS_SHORT": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.CMPXCHG8": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.ENQCMD": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.FLUSH_L1D": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.FMA3": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.FSRM": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.FXSR": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.FXSROPT": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.GFNI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.IA32_ARCH_CAP": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.IA32_CORE_CAP": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.IBPB": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.IDPRED_CTRL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.LAHF": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.MD_CLEAR": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.MOVBE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.MOVDIR64B": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.MOVDIRI": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.MOVSB_ZL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.OSXSAVE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PCONFIG": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PMU_FIXEDCOUNTER_CYCLES": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PMU_FIXEDCOUNTER_INSTRUCTIONS": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PMU_FIXEDCOUNTER_REFCYCLES": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PMU_FIXEDCOUNTER_TOPDOWN_SLOTS": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.PSFD": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.RRSBA_CTRL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.SERIALIZE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.SHA": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.SPEC_CTRL_SSBD": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.STIBP": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.STOSB_SHORT": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.SYSCALL": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.SYSEE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.TME": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.TSXLDTRK": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.VAES": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.VMX": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.VPCLMULQDQ": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.WAITPKG": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.WBNOINVD": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.X86_64_V1": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.X86_64_V2": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.X86_64_V3": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.X86_64_V4": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.X87": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.XGETBV1": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.XSAVE": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.XSAVEC": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.XSAVEOPT": "true",
+            "feature.node.kubernetes.io/cpu-cpuid.XSAVES": "true",
+            "feature.node.kubernetes.io/cpu-cstate.enabled": "true",
+            "feature.node.kubernetes.io/cpu-hardware_multithreading": "true",
+            "feature.node.kubernetes.io/cpu-model.family": "6",
+            "feature.node.kubernetes.io/cpu-model.hypervisor": "none",
+            "feature.node.kubernetes.io/cpu-model.id": "207",
+            "feature.node.kubernetes.io/cpu-model.vendor_id": "Intel",
+            "feature.node.kubernetes.io/cpu-pstate.status": "passive",
+            "feature.node.kubernetes.io/cpu-pstate.turbo": "true",
+            "feature.node.kubernetes.io/kernel-config.NO_HZ": "true",
+            "feature.node.kubernetes.io/kernel-config.NO_HZ_FULL": "true",
+            "feature.node.kubernetes.io/kernel-version.full": "6.8.0-138-generic",
+            "feature.node.kubernetes.io/kernel-version.major": "6",
+            "feature.node.kubernetes.io/kernel-version.minor": "8",
+            "feature.node.kubernetes.io/kernel-version.revision": "0",
+            "feature.node.kubernetes.io/memory-numa": "true",
+            "feature.node.kubernetes.io/network-sriov.capable": "true",
+            "feature.node.kubernetes.io/pci-10de.present": "true",
+            "feature.node.kubernetes.io/pci-10de.sriov.capable": "true",
+            "feature.node.kubernetes.io/pci-1a03.present": "true",
+            "feature.node.kubernetes.io/pci-8086.present": "true",
+            "feature.node.kubernetes.io/pci-8086.sriov.capable": "true",
+            "feature.node.kubernetes.io/storage-nonrotationaldisk": "true",
+            "feature.node.kubernetes.io/system-os_release.ID": "ubuntu",
+            "feature.node.kubernetes.io/system-os_release.VERSION_ID": "24.04",
+            "feature.node.kubernetes.io/system-os_release.VERSION_ID.major": "24",
+            "feature.node.kubernetes.io/system-os_release.VERSION_ID.minor": "04",
+            "feature.node.kubernetes.io/usb-ef_0b1f_03ee.present": "true",
+            "gpu": "on",
+            "host-model-cpu.node.kubevirt.io/GraniteRapids": "true",
+            "host-model-required-features.node.kubevirt.io/amd-ssbd": "true",
+            "host-model-required-features.node.kubevirt.io/amd-stibp": "true",
+            "host-model-required-features.node.kubevirt.io/bhi-ctrl": "true",
+            "host-model-required-features.node.kubevirt.io/cldemote": "true",
+            "host-model-required-features.node.kubevirt.io/ddpd-u": "true",
+            "host-model-required-features.node.kubevirt.io/ds": "true",
+            "host-model-required-features.node.kubevirt.io/dtes64": "true",
+            "host-model-required-features.node.kubevirt.io/fdp-excptn-only": "true",
+            "host-model-required-features.node.kubevirt.io/flush-l1d": "true",
+            "host-model-required-features.node.kubevirt.io/gds-no": "true",
+            "host-model-required-features.node.kubevirt.io/hypervisor": "true",
+            "host-model-required-features.node.kubevirt.io/ibpb": "true",
+            "host-model-required-features.node.kubevirt.io/ibrs": "true",
+            "host-model-required-features.node.kubevirt.io/intel-psfd": "true",
+            "host-model-required-features.node.kubevirt.io/invtsc": "true",
+            "host-model-required-features.node.kubevirt.io/ipred-ctrl": "true",
+            "host-model-required-features.node.kubevirt.io/its-no": "true",
+            "host-model-required-features.node.kubevirt.io/md-clear": "true",
+            "host-model-required-features.node.kubevirt.io/movdir64b": "true",
+            "host-model-required-features.node.kubevirt.io/movdiri": "true",
+            "host-model-required-features.node.kubevirt.io/pdcm": "true",
+            "host-model-required-features.node.kubevirt.io/rfds-no": "true",
+            "host-model-required-features.node.kubevirt.io/rrsba-ctrl": "true",
+            "host-model-required-features.node.kubevirt.io/ss": "true",
+            "host-model-required-features.node.kubevirt.io/stibp": "true",
+            "host-model-required-features.node.kubevirt.io/tsc_adjust": "true",
+            "host-model-required-features.node.kubevirt.io/tsx-ctrl": "true",
+            "host-model-required-features.node.kubevirt.io/vmx": "true",
+            "host-model-required-features.node.kubevirt.io/vmx-activity-wait-sipi": "true",
+            "host-model-required-features.node.kubevirt.io/vmx-enable-user-wait-pause": "true",
+            "host-model-required-features.node.kubevirt.io/vmx-tsc-scaling": "true",
+            "host-model-required-features.node.kubevirt.io/waitpkg": "true",
+            "host-model-required-features.node.kubevirt.io/zero-fcs-fds": "true",
+            "hyperv.node.kubevirt.io/base": "true",
+            "hyperv.node.kubevirt.io/frequencies": "true",
+            "hyperv.node.kubevirt.io/ipi": "true",
+            "hyperv.node.kubevirt.io/reenlightenment": "true",
+            "hyperv.node.kubevirt.io/reset": "true",
+            "hyperv.node.kubevirt.io/runtime": "true",
+            "hyperv.node.kubevirt.io/synic": "true",
+            "hyperv.node.kubevirt.io/synic2": "true",
+            "hyperv.node.kubevirt.io/synictimer": "true",
+            "hyperv.node.kubevirt.io/time": "true",
+            "hyperv.node.kubevirt.io/tlbflush": "true",
+            "hyperv.node.kubevirt.io/vpindex": "true",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "gpu-4",
+            "kubernetes.io/os": "linux",
+            "kubevirt.io/cpumanager": "false",
+            "kubevirt.io/ksm-enabled": "false",
+            "kubevirt.io/schedulable": "true",
+            "machine-type.node.kubevirt.io/pc": "true",
+            "machine-type.node.kubevirt.io/pc-i440fx-rhel7.6.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel7.6.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.0.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.1.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.2.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.3.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.4.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.5.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel8.6.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel9.0.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel9.2.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel9.4.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel9.6.0": "true",
+            "machine-type.node.kubevirt.io/pc-q35-rhel9.8.0": "true",
+            "machine-type.node.kubevirt.io/q35": "true",
+            "node-role.kubernetes.io/control-plane": "",
+            "node.kubernetes.io/exclude-from-external-load-balancers": "",
+            "nvidia.com/cuda.driver-version.full": "580.173.02",
+            "nvidia.com/cuda.driver-version.major": "580",
+            "nvidia.com/cuda.driver-version.minor": "173",
+            "nvidia.com/cuda.driver-version.revision": "02",
+            "nvidia.com/cuda.driver.major": "580",
+            "nvidia.com/cuda.driver.minor": "173",
+            "nvidia.com/cuda.driver.rev": "02",
+            "nvidia.com/cuda.runtime-version.full": "13.0",
+            "nvidia.com/cuda.runtime-version.major": "13",
+            "nvidia.com/cuda.runtime-version.minor": "0",
+            "nvidia.com/cuda.runtime.major": "13",
+            "nvidia.com/cuda.runtime.minor": "0",
+            "nvidia.com/gfd.timestamp": "1794546936",
+            "nvidia.com/gpu.compute.major": "12",
+            "nvidia.com/gpu.compute.minor": "0",
+            "nvidia.com/gpu.count": "5",
+            "nvidia.com/gpu.deploy.client": "true",
+            "nvidia.com/gpu.deploy.container-toolkit": "true",
+            "nvidia.com/gpu.deploy.dcgm": "true",
+            "nvidia.com/gpu.deploy.dcgm-exporter": "true",
+            "nvidia.com/gpu.deploy.device-plugin": "true",
+            "nvidia.com/gpu.deploy.driver": "true",
+            "nvidia.com/gpu.deploy.gpu-feature-discovery": "true",
+            "nvidia.com/gpu.deploy.mig-manager": "true",
+            "nvidia.com/gpu.deploy.node-status-exporter": "true",
+            "nvidia.com/gpu.deploy.operator-validator": "true",
+            "nvidia.com/gpu.family": "blackwell",
+            "nvidia.com/gpu.machine": "SYS-521GE-TNRT",
+            "nvidia.com/gpu.memory": "97887",
+            "nvidia.com/gpu.mode": "compute",
+            "nvidia.com/gpu.present": "true",
+            "nvidia.com/gpu.product": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            "nvidia.com/gpu.replicas": "1",
+            "nvidia.com/gpu.sharing-strategy": "none",
+            "nvidia.com/mig.capable": "true",
+            "nvidia.com/mig.strategy": "single",
+            "nvidia.com/mps.capable": "false",
+            "nvidia.com/vgpu.present": "false",
+            "scheduling.node.kubevirt.io/tsc-frequency-2100000000": "true"
+        },
+        "name": "gpu-4",
+        "resourceVersion": "45624761",
+        "uid": "5a96e0b8-1309-4190-883e-863470aad2ad"
+    },
+    "spec": {
+        "podCIDR": "10.85.0.0/24",
+        "podCIDRs": [
+            "10.85.0.0/24"
+        ]
+    },
+    "status": {
+        "addresses": [
+            {
+                "address": "192.168.24.21",
+                "type": "InternalIP"
+            },
+            {
+                "address": "gpu-4",
+                "type": "Hostname"
+            }
+        ],
+        "allocatable": {
+            "ate.dev/kvm": "4096",
+            "cpu": "128",
+            "devices.kubevirt.io/kvm": "1k",
+            "devices.kubevirt.io/sev": "0",
+            "devices.kubevirt.io/tun": "1k",
+            "devices.kubevirt.io/vhost-net": "1k",
+            "ephemeral-storage": "3398467853625",
+            "flyt.dev/evidence-passthrough": "0",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "772493Mi",
+            "nvidia.com/gpu": "30",
+            "pods": "240",
+            "vmweave.io/ai-perf-passthrough": "0",
+            "vmweave.io/rodinia-passthrough": "0",
+            "vmweave.io/rodinia-steady-passthrough": "0",
+            "vmweave.io/sgemm-passthrough": "0",
+            "vmweave.io/training-passthrough": "0",
+            "vmweave.io/v052-passthrough": "0"
+        },
+        "capacity": {
+            "ate.dev/kvm": "4096",
+            "cpu": "128",
+            "devices.kubevirt.io/kvm": "1k",
+            "devices.kubevirt.io/sev": "1k",
+            "devices.kubevirt.io/tun": "1k",
+            "devices.kubevirt.io/vhost-net": "1k",
+            "ephemeral-storage": "3776075399168",
+            "flyt.dev/evidence-passthrough": "0",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "772593Mi",
+            "nvidia.com/gpu": "30",
+            "pods": "240",
+            "vmweave.io/ai-perf-passthrough": "0",
+            "vmweave.io/rodinia-passthrough": "0",
+            "vmweave.io/rodinia-steady-passthrough": "0",
+            "vmweave.io/sgemm-passthrough": "0",
+            "vmweave.io/training-passthrough": "0",
+            "vmweave.io/v052-passthrough": "0"
+        },
+        "conditions": [
+            {
+                "lastHeartbeatTime": "2026-09-21T14:29:30Z",
+                "lastTransitionTime": "2026-09-21T14:29:30Z",
+                "message": "Cilium is running on this node",
+                "reason": "CiliumIsUp",
+                "status": "False",
+                "type": "NetworkUnavailable"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-02T02:38:31Z",
+                "lastTransitionTime": "2026-09-21T14:09:30Z",
+                "message": "kubelet has sufficient memory available",
+                "reason": "KubeletHasSufficientMemory",
+                "status": "False",
+                "type": "MemoryPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-02T02:38:31Z",
+                "lastTransitionTime": "2026-11-30T03:41:01Z",
+                "message": "kubelet has no disk pressure",
+                "reason": "KubeletHasNoDiskPressure",
+                "status": "False",
+                "type": "DiskPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-02T02:38:31Z",
+                "lastTransitionTime": "2026-09-21T14:09:30Z",
+                "message": "kubelet has sufficient PID available",
+                "reason": "KubeletHasSufficientPID",
+                "status": "False",
+                "type": "PIDPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-02T02:38:31Z",
+                "lastTransitionTime": "2026-09-21T15:12:26Z",
+                "message": "kubelet is posting ready status",
+                "reason": "KubeletReady",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "daemonEndpoints": {
+            "kubeletEndpoint": {
+                "Port": 10250
+            }
+        },
+        "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+        ],
+        "features": {
+            "supplementalGroupsPolicy": true
+        },
+        "images": [
+            {
+                "names": [
+                    "docker.io/vllm/vllm-openai@sha256:a4a4c0437bf7240089da5f08aa370c4aee17ae5290f7a3b468825ee26c4c3a6b",
+                    "docker.io/vllm/vllm-openai@sha256:c1c9f6fd5c109ba7f0546a59f5b2f15fb87f64c77782e90a27b648b42a8e67c3",
+                    "docker.io/vllm/vllm-openai:v0.31.0"
+                ],
+                "sizeBytes": 23062438694
+            },
+            {
+                "names": [
+                    "docker.io/library/9f4f5e17f2e682ac27e2ae462caf3867ca64826e76bf98feaf8f35fb80e43c36-tmp@sha256:74d09e8497afd23b46cc9c1d990fbe94859621ef50cb489f7f29fa7a8b086733"
+                ],
+                "sizeBytes": 18306783301
+            },
+            {
+                "names": [
+                    "docker.io/library/564eb44290bb62cbe7f974cc87588e572aa19750542392d58fa5c989bd9defe6-tmp@sha256:17c96169bc09a72f7c90ba7198301cd1a13e090a5d4905be7be91fba53cbd3ac"
+                ],
+                "sizeBytes": 18306782927
+            },
+            {
+                "names": [
+                    "docker.io/library/efbadca6312af8d151c4340b227e50fdfd7f6cb6fe96f47b6fa33df068194843-tmp@sha256:8e4c716546198b280cdbffd5a44c4779c2a4506ce2b23ac0af5f454c9102372f"
+                ],
+                "sizeBytes": 17014896510
+            },
+            {
+                "names": [
+                    "docker.io/library/b925324530c78d6b8b08705e18d41e2ca8a970bb9ceb2d14826b6ce89f4a26df-tmp@sha256:2dea61733840105b2ca98f402206f03f28fa654cb3b9128d652837de878b828b"
+                ],
+                "sizeBytes": 16849068463
+            },
+            {
+                "names": [
+                    "docker.io/library/7998660dd4049340f38148080f225b04b3ba732cea9598c7f012758967c4817c-tmp@sha256:5273d5720e4ff662621282324c584413618cc44b01b7475ff988c1e712ec497b"
+                ],
+                "sizeBytes": 16760678622
+            },
+            {
+                "names": [
+                    "docker.io/library/0d00cc17b9ccd2784a5f0cf2ef0c5ef1eeb6589a65056f8e02691c9dec0e0915-tmp@sha256:767cdb72c921951d89b57b94fb911e3433b8dfb875d665a507dad3017e5d4c43"
+                ],
+                "sizeBytes": 16021239244
+            },
+            {
+                "names": [
+                    "docker.io/library/6c416dc840b4cdb3e977e30ed817a535620af9faefe43d4cd25ec6a8e877a818-tmp@sha256:522869186b0535e957a66c5385d00c554406eee178e85ee198a0a4ebeb58b500"
+                ],
+                "sizeBytes": 15980696597
+            },
+            {
+                "names": [
+                    "docker.io/library/e0260fe7f1b3eadfe8e9144ad19fd6f8cba19d16331c414432a52dddc658d0de-tmp@sha256:e81b508600923c7411da8fbc78563a8a7db149db5b555bb47139c40fbfa16cb6"
+                ],
+                "sizeBytes": 15349467817
+            },
+            {
+                "names": [
+                    "docker.io/library/c876be9879a1cb1c3a33e196ce8491b6304b53cabc16d4fd8f1ceb87dafcb2fa-tmp@sha256:b01373c876d3e15fc1fff76c64d0103a882f9720eda8f9653b34a7f2864f2d6c"
+                ],
+                "sizeBytes": 8948929532
+            },
+            {
+                "names": [
+                    "docker.io/unclecode/crawl4ai@sha256:0b05666882bfb67f45d559a5b827839c54127b74aedd723f8ab338a3571b5fc9",
+                    "docker.io/unclecode/crawl4ai@sha256:636a6f9e5127f54771f14f709bf1b95693aacc30512426b26d09768b0269f1f4",
+                    "docker.io/unclecode/crawl4ai:0.9.5"
+                ],
+                "sizeBytes": 5777584396
+            },
+            {
+                "names": [
+                    "docker.io/deepspeed/deepspeed@sha256:4ed8ec9ead174ed7b62bbb0500fe9ca1cf437525ccf189ba06373e8a0bf488ea",
+                    "docker.io/deepspeed/deepspeed:latest"
+                ],
+                "sizeBytes": 5208299128
+            },
+            {
+                "names": [
+                    "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556"
+                ],
+                "sizeBytes": 4484853486
+            },
+            {
+                "names": [
+                    "aap.local/docparse@sha256:9156eaf4c0a69890fa9f031e75d1215b83138e6b60942a5a3f02436c7cf5e521",
+                    "aap.local/docparse:7f2e677c-dirty-202610200902"
+                ],
+                "sizeBytes": 2940934318
+            },
+            {
+                "names": [
+                    "docker.io/longhornio/longhorn-instance-manager@sha256:b255f3279dd9d830ea153e9369928646dee519fd853036388926dddb5c66094b",
+                    "docker.io/longhornio/longhorn-instance-manager@sha256:fba5787b2928a686f733afe7131aa52cf5a0e1bd8664a1653ec69e12167a6592",
+                    "docker.io/longhornio/longhorn-instance-manager:v1.12.1"
+                ],
+                "sizeBytes": 1454688299
+            },
+            {
+                "names": [
+                    "docker.io/grafana/grafana@sha256:202e5d5b3f8499e70ccac7991eea6d7da72d2790eb2e0597e7987acf724e7180",
+                    "docker.io/grafana/grafana@sha256:8c7801a8ed84616d266ce871f3728c2e1054c284ec2eae766e42310361895fd4",
+                    "docker.io/grafana/grafana:13.2.3-distroless"
+                ],
+                "sizeBytes": 1381059548
+            },
+            {
+                "names": [
+                    "docker.langfuse.com/langfuse/langfuse@sha256:3d2ae888a0e6edb41fdba6e7d5baca5e4baede3a870dac7970dadd9d925b018e",
+                    "docker.langfuse.com/langfuse/langfuse@sha256:9e13bc1a6282fddf0d4a129a2fead3e481cb6f285d1a9031abce475b984792fa",
+                    "docker.langfuse.com/langfuse/langfuse:4.50.0"
+                ],
+                "sizeBytes": 1352416402
+            },
+            {
+                "names": [
+                    "docker.langfuse.com/langfuse/langfuse-worker@sha256:52f7fd41ded2f1a6acab13ff7cb1832d36dfe2cbf44adea402b7a09cfa4ce800",
+                    "docker.langfuse.com/langfuse/langfuse-worker@sha256:672b48cbfc979f7821b37b1f36aa8ff8872cafa22090c745dcd4ce04ae9b4e06",
+                    "docker.langfuse.com/langfuse/langfuse-worker:4.50.0"
+                ],
+                "sizeBytes": 1336773653
+            },
+            {
+                "names": [
+                    "aap.local/web@sha256:60af905ffd993acf34f252ad79a83d37debfda6228af707fa92f76ad2241cdab",
+                    "aap.local/web:871a49b1-dirty-202610232239",
+                    "aap.local/web:cb5ac4bb"
+                ],
+                "sizeBytes": 1334261895
+            },
+            {
+                "names": [
+                    "docker.io/projecthami/hami@sha256:caa49b5f2228c0a6edefd8b1f7cf9b564ca95aed817aeb3cdfa7befddd240334",
+                    "docker.io/projecthami/hami@sha256:caab978ed50e53163c31ed7c4650c4e6e5d8facf157f377c26e021ff5fa3e5ce",
+                    "docker.io/projecthami/hami:v2.11.0"
+                ],
+                "sizeBytes": 1278038426
+            },
+            {
+                "names": [
+                    "docker.io/clickhouse/clickhouse-server@sha256:10c8dfc39d3fa015f3fbf44d77efa8f794a004e0ae1e509fbd1d4dfac88bb006",
+                    "docker.io/clickhouse/clickhouse-server@sha256:c7796a1335d14385c052f10061cf719f4a368a908432ec25980860b1333e9ccd",
+                    "docker.io/clickhouse/clickhouse-server:26.4.5.143"
+                ],
+                "sizeBytes": 869208641
+            },
+            {
+                "names": [
+                    "quay.io/cilium/cilium@sha256:42ec562a5ff6c8a860c0639f5a7611685e253fd9eb2d2fcdade693724c9166a4",
+                    "quay.io/cilium/cilium@sha256:d2a30f8445c649c9118b2304451ba793bac703d59a3020665c7c59e940a618aa"
+                ],
+                "sizeBytes": 722869873
+            },
+            {
+                "names": [
+                    "localhost/flyt-virt-launcher@sha256:3a63c98b5a178af7f58f8979e09cbd11182f7220e5826f5048efb22a2d7b7935",
+                    "localhost/flyt-virt-launcher:ivshmem-v2-20260922"
+                ],
+                "sizeBytes": 691568632
+            },
+            {
+                "names": [
+                    "nvcr.io/nvidia/gpu-operator@sha256:ddba086bb593713ad6f3b207fd0f9b16eb8910134bb656cb1a2e2ae1b5092400",
+                    "nvcr.io/nvidia/gpu-operator@sha256:fb3d030e4ec356f88834a594765511c02758a7466d2a2f58de6f9428f4895d49",
+                    "nvcr.io/nvidia/gpu-operator:v26.7.0"
+                ],
+                "sizeBytes": 651304995
+            },
+            {
+                "names": [
+                    "ghcr.io/kagent-dev/kagent/tools@sha256:cb89eb76216195a90cac73846b447525b6e6e33e45154d1ded9621bf11340315",
+                    "ghcr.io/kagent-dev/kagent/tools@sha256:dab4019f593becf20466f21e3c9dba1895122bbdaf07cb737539eee20b7b0274",
+                    "ghcr.io/kagent-dev/kagent/tools:0.3.0"
+                ],
+                "sizeBytes": 642795158
+            },
+            {
+                "names": [
+                    "quay.io/kubevirt/virt-launcher@sha256:2a47dceaa6ed4176175f58f4f7d927064f55d935fdd56e3999ac4dbe7d3a8e6a",
+                    "quay.io/kubevirt/virt-launcher@sha256:f23102ca00bf12f7962021adfdfdad63c873b01a03001a6d20d5813950254b9c",
+                    "quay.io/kubevirt/virt-launcher:v1.9.0"
+                ],
+                "sizeBytes": 565496504
+            },
+            {
+                "names": [
+                    "aap.local/agentlab-hub@sha256:c69a7071bff6e8b6fc08f096c6dac05c9b4dfe2c8c7304e9d551d9bfa704305f",
+                    "aap.local/agentlab-hub:b43c839c"
+                ],
+                "sizeBytes": 560376306
+            },
+            {
+                "names": [
+                    "aap.local/agentlab-hub@sha256:ed1a3dc97d9e7aceb2838029546f58e3268454e27d783f87801857aa2e6df019",
+                    "aap.local/agentlab-hub:acdd2a4b"
+                ],
+                "sizeBytes": 560336882
+            },
+            {
+                "names": [
+                    "aap.local/render@sha256:55b893c45a044b17d2a3c778c9de77a901d05da9931dc964079349ee53a98324",
+                    "aap.local/render:7f2e677c-dirty-202610200859"
+                ],
+                "sizeBytes": 513681975
+            },
+            {
+                "names": [
+                    "quay.io/keycloak/keycloak@sha256:4ee8200b0fd00de0e3743b48220f4feadbdb52deb29730ed804f9364bc2be23f",
+                    "quay.io/keycloak/keycloak@sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+                    "quay.io/keycloak/keycloak:26.4"
+                ],
+                "sizeBytes": 460328378
+            },
+            {
+                "names": [
+                    "docker.io/pgvector/pgvector@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d",
+                    "docker.io/pgvector/pgvector@sha256:cd4ccfdaf62cbfeb5c6ee19ef0dd663406d4ed740c320b324d016a90e85385b3",
+                    "docker.io/pgvector/pgvector:pg17"
+                ],
+                "sizeBytes": 457700038
+            },
+            {
+                "names": [
+                    "docker.io/longhornio/longhorn-engine@sha256:7f7513ab2c8e6da56f0b26b17d20caaf2ff9725fbf09373ee651348eb3076561",
+                    "docker.io/longhornio/longhorn-engine@sha256:9b1b720b56df6612c9589cbc156acbca6419fa61de818d05db7226b0722f2868",
+                    "docker.io/longhornio/longhorn-engine:v1.12.1"
+                ],
+                "sizeBytes": 444018688
+            },
+            {
+                "names": [
+                    "docker.io/otel/opentelemetry-collector-contrib@sha256:340885ab6f46822374f00c58c067396b53b8d612559842e8821585567579d9e3",
+                    "docker.io/otel/opentelemetry-collector-contrib@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6",
+                    "docker.io/otel/opentelemetry-collector-contrib:0.162.0"
+                ],
+                "sizeBytes": 407696856
+            },
+            {
+                "names": [
+                    "docker.io/longhornio/longhorn-manager@sha256:588749e808e27c2d984bec810dd6e9d93e8842ee488715cb43433dd840a94c00",
+                    "docker.io/longhornio/longhorn-manager@sha256:83b79f57043fe1405e68bc0d4c7987accbc6bb512def3e0db12b31966c070801",
+                    "docker.io/longhornio/longhorn-manager:v1.12.1"
+                ],
+                "sizeBytes": 374372759
+            },
+            {
+                "names": [
+                    "aap.local/ui@sha256:d4cb472f79d907300893826fecf215081406b2e3cace586fc6393c7d38ef351f",
+                    "aap.local/ui:30f6b49d-dirty-202610310328"
+                ],
+                "sizeBytes": 334266682
+            },
+            {
+                "names": [
+                    "docker.io/longhornio/longhorn-share-manager@sha256:0d17310563f501257554dcf294f2b53b855fb6432ec5ec921dd280662e9b448d",
+                    "docker.io/longhornio/longhorn-share-manager@sha256:efaf47aeb4e8615e312f0880df860bf2e5b9fa53006fe075f057c6dd4089f47d",
+                    "docker.io/longhornio/longhorn-share-manager:v1.12.1"
+                ],
+                "sizeBytes": 330628421
+            },
+            {
+                "names": [
+                    "docker.io/library/postgres@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15",
+                    "docker.io/library/postgres@sha256:b6a16ed0eb96e2c362811f7eeb951eac8b459e7b40be4149ea5444aa7c65569b"
+                ],
+                "sizeBytes": 306524254
+            },
+            {
+                "names": [
+                    "docker.io/rustfs/rustfs@sha256:378642b05b7dcb4849fb77ebe6aca4ced1c3f66e7e504247df95a5c9018d3358",
+                    "docker.io/rustfs/rustfs@sha256:d441111efe3af5bbd6e29eba7cd124f96bb7d49a0612390907f9216d5f970382"
+                ],
+                "sizeBytes": 301753675
+            },
+            {
+                "names": [
+                    "aap.local/deepresearch@sha256:1769019a4ffbc5f126c57c892a9afb3ad00dcb1e9afb4ef992fa99e7c1fc626d",
+                    "aap.local/deepresearch:7f2e677c-dirty-202610201049"
+                ],
+                "sizeBytes": 295294097
+            },
+            {
+                "names": [
+                    "quay.io/kubevirt/virt-handler@sha256:5f6cf2b37c2c303acf56ff5d5deb90db9d49e827708eb90ae792a6aa5fc88625",
+                    "quay.io/kubevirt/virt-handler@sha256:df9f2069924a28ba76f47e7f4fbd9a0be3aa13cfa004a59e7a708bbff2a90424",
+                    "quay.io/kubevirt/virt-handler@sha256:e4a80ca9d9693d0d785b1928bd3edafe81a5d00771169723db57c4be2f8cfe06",
+                    "quay.io/kubevirt/virt-handler:v1.9.0"
+                ],
+                "sizeBytes": 285424841
+            },
+            {
+                "names": [
+                    "registry.k8s.io/nfd/node-feature-discovery@sha256:2fa1c99ad09bdf2c8ad97706a4ad2fd548c84d5ecd70ba32a6152c667b96c4d2",
+                    "registry.k8s.io/nfd/node-feature-discovery@sha256:aa5be8691e4d5876d8a774063b37e1430c75e09468ba98d8bd07f6deec1f1756",
+                    "registry.k8s.io/nfd/node-feature-discovery:v0.19.0"
+                ],
+                "sizeBytes": 281280514
+            },
+            {
+                "names": [
+                    "docker.io/searxng/searxng@sha256:2fc7a1ee644edac36b7ab2b7885b83b991720da8d81a03838ddf8c228893ca4e",
+                    "docker.io/searxng/searxng@sha256:8bdd9aa136b2dc3b9332cf24714fa34a375b8a1949a1201ec900c24d7378596e",
+                    "docker.io/searxng/searxng:2026.10.17-1c10abe2d"
+                ],
+                "sizeBytes": 271161550
+            },
+            {
+                "names": [
+                    "quay.io/prometheus/prometheus@sha256:3e84c7d7c1b07a779c0d51ab41982dce05147a6bb49a674e8dec794a7ba25447",
+                    "quay.io/prometheus/prometheus@sha256:b2a413d5a03ea6a76782a508d1c7947440bba3b973931a25676e278431891b01",
+                    "quay.io/prometheus/prometheus:v3.15.0-distroless"
+                ],
+                "sizeBytes": 266901917
+            },
+            {
+                "names": [
+                    "docker.io/chrislusf/seaweedfs@sha256:5189cf43bced06e1e64ec704170e11a93a005d36e9e833f9ac5e99c4c15947ff",
+                    "docker.io/chrislusf/seaweedfs@sha256:c6d6fb84b081f1f09bb089184ff4b45d2f163a1bfa8b354d04cf400c6e06f242",
+                    "docker.io/chrislusf/seaweedfs:4.23"
+                ],
+                "sizeBytes": 250777600
+            },
+            {
+                "names": [
+                    "docker.io/library/5272a4f1ef9e69e2694d4d10592a8a664e4fbc324124e9ff94c712051aa6564d-tmp@sha256:cfd1facedcd97d13613c1635aef32c73b9f06862b8019e322993d84e06ad4e72"
+                ],
+                "sizeBytes": 245139802
+            },
+            {
+                "names": [
+                    "docker.io/library/decb8fda75ea28299545e58a278acd6cfeb3697e3bd8b3f656fa48fc6e8c280a-tmp@sha256:1433c960ee74efeb04b02d62b4546172d322094ee1f9d6313d5f6ffc23201398"
+                ],
+                "sizeBytes": 245136658
+            },
+            {
+                "names": [
+                    "aap.local/research@sha256:660dc42f1111466cf7437dd6af7033b9066d9e557fdcb1830e2cd566239b36b7",
+                    "aap.local/research:7f2e677c-dirty-202610192353",
+                    "aap.local/research:7f2e677c-dirty-202610200859"
+                ],
+                "sizeBytes": 238711448
+            },
+            {
+                "names": [
+                    "aap.local/kagent-controller-k1@sha256:93931b7d73f7a709a4ac5ca0060ee4a4404e947994db2f311e0096b63d305b45",
+                    "aap.local/kagent-controller-k1:1.0.0-alpha17-aap.1538880f"
+                ],
+                "sizeBytes": 227478782
+            },
+            {
+                "names": [
+                    "docker.io/envoyproxy/envoy@sha256:dd85940439de19a0b6ae8419610363ea0ad351d9a994ea007161c206ec1e1865",
+                    "docker.io/envoyproxy/envoy@sha256:e877a955cc8fde1d54b6b4141b95240511fe1494a7d98759c71a0cf43573ae33",
+                    "docker.io/envoyproxy/envoy:v1.39.3"
+                ],
+                "sizeBytes": 225296813
+            },
+            {
+                "names": [
+                    "aap.local/agentlab-ui@sha256:b8754535167fd0e083ca6d35ade9778d0289507e55d2adc25fe1d6bffd02e5ae",
+                    "aap.local/agentlab-ui:b43c839c"
+                ],
+                "sizeBytes": 217218173
+            }
+        ],
+        "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "5d8ab17a-2fda-43c7-bb74-559915c7c7d0",
+            "containerRuntimeVersion": "cri-o://1.37.0",
+            "kernelVersion": "6.8.0-138-generic",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.37.0",
+            "machineID": "71c3f08b1d134e1692ab7254b38f6591",
+            "operatingSystem": "linux",
+            "osImage": "Ubuntu 24.04.4 LTS",
+            "runningInUserNamespace": false,
+            "systemUUID": "00000000-0000-0000-0000-905a08ba7595"
+        },
+        "runtimeHandlers": [
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": ""
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "crun"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "nvidia"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "nvidia-cdi"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "nvidia-legacy"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "runc"
+            }
+        ],
+        "volumesAttached": [
+            {
+                "devicePath": "",
+                "name": "kubernetes.io/csi/driver.longhorn.io^pvc-d309432e-fe09-401f-887e-c8e39e97a463"
+            },
+            {
+                "devicePath": "",
+                "name": "kubernetes.io/csi/driver.longhorn.io^pvc-4887176d-7e7d-4d2d-96a4-241d593c9e60"
+            }
+        ],
+        "volumesInUse": [
+            "kubernetes.io/csi/driver.longhorn.io^pvc-4887176d-7e7d-4d2d-96a4-241d593c9e60",
+            "kubernetes.io/csi/driver.longhorn.io^pvc-d309432e-fe09-401f-887e-c8e39e97a463"
+        ]
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T114738Z-main-B-main-b06-P0-B-100-bb19db",
+  "status": "finished",
+  "start_monotonic_ns": 1578994976207670,
+  "stage": "main_measurement",
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-q-a",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+    "ubuntu@10.85.0.125",
+    "sudo timeout -k 5 240 env VMWEAVE_BROKER_SOCKET=/run/vmweave/gpu.sock VMWEAVE_MIRROR_DEVICE_VA=1 VMWEAVE_KERNEL_BATCH=0 VMWEAVE_BULK_COPY=0 VMWEAVE_BULK_DIRECT=0 VMWEAVE_METRICS=0 LD_LIBRARY_PATH=/opt/vmweave/lib:/tmp/thesis-guest /tmp/thesis-guest/comm-b-probe /opt/vmweave/lib/libvmweave_guest.so P0 B 100 20 2 /tmp/thesis-guest/sequence-v2.ptx /tmp/thesis-guest/B-main-b06-P0-B-100 20261201"
+  ],
+  "cwd": "/home/ubuntu/taeuk/thesis-experiments/20261201-call-transfer-gpu3-v1/scripts",
+  "start_utc": "2026-12-01T11:47:38.147254+00:00",
+  "end_utc": "2026-12-01T11:47:43.529149+00:00",
+  "duration_ns": 5381908604,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

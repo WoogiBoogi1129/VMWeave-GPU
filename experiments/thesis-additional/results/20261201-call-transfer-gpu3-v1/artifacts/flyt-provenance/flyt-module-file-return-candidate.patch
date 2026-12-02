@@ -1,0 +1,11 @@
+--- a/cpu/cpu-client-driver.c
++++ b/cpu/cpu-client-driver.c
+@@ -424,7 +424,7 @@
+         LOGE(LOG_ERROR, "fname is NULL!");
+         return CUDA_ERROR_FILE_NOT_FOUND;
+     }
+-    if (cpu_utils_parameter_info(&kernel_infos, (char*)fname) != 0) {
++    if (!cpu_utils_parameter_info(&kernel_infos, (char*)fname)) {
+         LOGE(LOG_ERROR, "could not get kernel infos from %s", fname);
+         return CUDA_ERROR_FILE_NOT_FOUND;
+     }

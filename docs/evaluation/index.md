@@ -28,6 +28,11 @@ Rodinia 120셀, VGG11 서비스60셀/4,800요청, 메모리20셀, 간섭90셀, �
 
 ## 재현과 판정
 
+[2026-12-02 석사 실험 전체 결과와 내부 계측](thesis-complete-20261202.md)은 E1–E5에
+호출·배치·전송 A/B/C와 64 MiB 내부 구간 측정을 연결한다.
+A/B/C 440셀·기존 E4 실행기40셀, 내부 계측120셀을 완료했고 수정 B의 채택·제외 사유를 공개한다.
+Worker CUDA API 밖의 큰 비용을 관측했으며 SHM·IPC·대기의 개별 원인은 미확정으로 남긴다.
+
 [2026-10-30 내부 Kubernetes 전송·애플리케이션 처리량](../../experiments/nested-k8s-gpu/results/20261030-transfer-app-throughput/REPORT.md)은
 H2D/D2H의 복사 완료 지연·유효 대역폭과 Rodinia NW/SRAD의 처리량을 Guest/Pod 각 3회로 비교한다.
 기존 SGEMM 결과를 함께 정리하며, 전송 경로와 실제 알고리즘 처리 구간의 측정 경계를 명시한다.

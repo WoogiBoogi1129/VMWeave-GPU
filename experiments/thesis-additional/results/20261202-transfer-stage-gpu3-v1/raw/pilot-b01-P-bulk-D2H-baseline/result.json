@@ -1,0 +1,135 @@
+{
+  "group": "P-bulk",
+  "experiment": "C",
+  "kind": "D2H",
+  "size_or_K": 67108864,
+  "operations": 8,
+  "warm_seconds": 2,
+  "detailed_trace": false,
+  "valid": true,
+  "returncode": 0,
+  "copy_returncode": 0,
+  "run_id": "20261202T024846Z-pilot-b01-P-bulk-D2H-baseline-3b4e9e",
+  "events": [
+    {
+      "event": "TIMER",
+      "min_ns": 111,
+      "median_ns": 118,
+      "p95_ns": 120,
+      "iterations": 10000,
+      "sink": 10000
+    },
+    {
+      "event": "WARMUP_DONE",
+      "operations": 22,
+      "elapsed_ns": 2058961205
+    },
+    {
+      "event": "MEASURE_BEGIN",
+      "kind": "D2H",
+      "operations": 8
+    },
+    {
+      "event": "MEASURE_END"
+    },
+    {
+      "event": "PATH_STATE",
+      "memfd_mappings": 1,
+      "P_bulk_env": "1",
+      "P_batch_env": "0"
+    },
+    {
+      "event": "RESULT",
+      "group": "P-bulk",
+      "kind": "D2H",
+      "K": 0,
+      "bytes": 67108864,
+      "operations": 8,
+      "warmup_operations": 22,
+      "sum_complete_ns": 624406006,
+      "loop_elapsed_ns": 624410300,
+      "logical_launches": 0,
+      "measured_launches": 0,
+      "expected_hash": 0,
+      "final_sequence": 0,
+      "P_wire_calls_before": 121,
+      "P_wire_calls_after": 161,
+      "P_health_checks_before": 0,
+      "P_health_checks_after": 0,
+      "F_API_calls_delta": 0,
+      "correct": true,
+      "seed_label": 20261201
+    }
+  ],
+  "batch_counters": [],
+  "identity": {
+    "ip": "10.85.0.135",
+    "vm": "comm-1201-q-a",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "0fc48c70-817b-4dca-b1e1-c4fc7bc3892c",
+    "vm_uid": "b8daf811-02fa-4302-9bbc-30715f50859f",
+    "channel_uid": "1c25362b-f073-48cb-904c-da9491611c02",
+    "channel_status": {
+      "allocation": "1fb7a9d0f5302dcd5f03e45cb8fe211d",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "7455e30d77ef757ab246a8b1adefc219",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 8192,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "comm-1201-q-a-1c25362bf073-1fb7a9d0",
+      "sessions": [
+        "5522f70b310c746cee9ef65f4be6d868"
+      ],
+      "vmiUID": "0fc48c70-817b-4dca-b1e1-c4fc7bc3892c",
+      "workerPodUID": "abc83d31-c5a0-4691-adba-24cb8ae80aef"
+    },
+    "worker_uid": "abc83d31-c5a0-4691-adba-24cb8ae80aef",
+    "worker": "comm-1201-q-a-1c25362bf073-1fb7a9d0-worker",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+      "ubuntu@10.85.0.135"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts"
+    ],
+    "ready_ns": 1633043022659620,
+    "start_ns": 1633001512237327
+  },
+  "binary_sha256": "afa894c8f50f9a302f1655a8eb42d1df9371e3b7958f2802bea2703628e41452",
+  "profile_enabled": false,
+  "note": "Stage profiling is a separate condition; profile durations include instrumentation. Original C64 probe and runtime executable hashes are retained."
+}

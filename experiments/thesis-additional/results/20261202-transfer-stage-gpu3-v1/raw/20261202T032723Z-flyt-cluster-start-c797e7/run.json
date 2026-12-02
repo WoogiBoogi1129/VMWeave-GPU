@@ -1,0 +1,28 @@
+{
+  "run_id": "20261202T032723Z-flyt-cluster-start-c797e7",
+  "status": "finished",
+  "start_monotonic_ns": 1635379925333333,
+  "stage": "preparation",
+  "command": [
+    "kubectl",
+    "exec",
+    "-n",
+    "vmweave-test-a",
+    "comm-1201-f-backend",
+    "-c",
+    "server",
+    "--",
+    "sh",
+    "-ec",
+    "nohup env -u LD_PRELOAD CUDA_VISIBLE_DEVICES=GPU-1b4de6a0-88ae-4004-98b9-035906a2473f CUDA_MPS_PIPE_DIRECTORY=/run/flyt-mps CUDA_MPS_LOG_DIRECTORY=/tmp/flyt-mps-log LD_LIBRARY_PATH=/opt/flyt-test:/usr/local/cuda/lib64 RUST_LOG=debug /opt/flyt-test/flyt-cluster-manager > /tmp/cluster.log 2>&1 < /dev/null &"
+  ],
+  "cwd": "/home/ubuntu/taeuk/thesis-experiments/20261202-transfer-stage-gpu3-v1",
+  "start_utc": "2026-12-02T03:27:23.096394+00:00",
+  "end_utc": "2026-12-02T03:27:23.312315+00:00",
+  "duration_ns": 215939260,
+  "returncode": 0,
+  "error": null,
+  "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "gpu_use_authorized": true,
+  "retry_of": null
+}

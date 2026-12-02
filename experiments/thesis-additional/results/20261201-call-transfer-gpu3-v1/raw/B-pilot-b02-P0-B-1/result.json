@@ -1,0 +1,152 @@
+{
+  "protocol_file": "B-protocol.json",
+  "protocol_sha256": "c84c902d71d8eed384da29819f93e38051d13e1f8b2482e70807ea531c6d45fc",
+  "matched_measurement_arguments": true,
+  "group": "P0",
+  "experiment": "B",
+  "kind": "B",
+  "size_or_K": 1,
+  "operations": 5,
+  "warm_seconds": 2,
+  "detailed_trace": false,
+  "valid": true,
+  "returncode": 0,
+  "copy_returncode": 0,
+  "run_id": "20261201T111551Z-pilot-B-pilot-b02-P0-B-1-5704ed",
+  "events": [
+    {
+      "event": "TIMER",
+      "min_ns": 110,
+      "median_ns": 118,
+      "p95_ns": 120,
+      "iterations": 10000,
+      "sink": 10000
+    },
+    {
+      "event": "WARMUP_DONE",
+      "operations": 1490,
+      "elapsed_ns": 2000955785
+    },
+    {
+      "event": "WARMUP_STATE_CHECK",
+      "hash": 2112686391,
+      "sequence": 1490
+    },
+    {
+      "event": "MEASUREMENT_STATE_RESET",
+      "hash": 0,
+      "sequence": 0
+    },
+    {
+      "event": "MEASURE_BEGIN",
+      "kind": "B",
+      "operations": 5
+    },
+    {
+      "event": "MEASURE_END"
+    },
+    {
+      "event": "MEASURED_GPU_STATE",
+      "hash": 2920983279,
+      "sequence": 5
+    },
+    {
+      "event": "PATH_STATE",
+      "memfd_mappings": 0,
+      "P_bulk_env": "0",
+      "P_batch_env": "0"
+    },
+    {
+      "event": "RESULT",
+      "group": "P0",
+      "kind": "B",
+      "K": 1,
+      "bytes": 0,
+      "operations": 5,
+      "warmup_operations": 1490,
+      "sum_complete_ns": 6926753,
+      "loop_elapsed_ns": 6929125,
+      "logical_launches": 1495,
+      "measured_launches": 5,
+      "expected_hash": 2920983279,
+      "final_sequence": 5,
+      "P_wire_calls_before": 2994,
+      "P_wire_calls_after": 3004,
+      "P_health_checks_before": 0,
+      "P_health_checks_after": 0,
+      "F_API_calls_delta": 0,
+      "correct": true,
+      "seed_label": 20261201
+    }
+  ],
+  "batch_counters": [],
+  "identity": {
+    "ip": "10.85.0.40",
+    "vm": "comm-1201-q-a",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "fb3d3599-cf31-409d-b2c1-f0fa0d05659c",
+    "vm_uid": "b8daf811-02fa-4302-9bbc-30715f50859f",
+    "channel_uid": "1c25362b-f073-48cb-904c-da9491611c02",
+    "channel_status": {
+      "allocation": "8b6f6c61d5175159055fc27fb377bdbc",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "cec7fe13e635a0713850cc23a431f265",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 8192,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "comm-1201-q-a-1c25362bf073-8b6f6c61",
+      "sessions": [
+        "f1b31aca99694c48edc2bfe0fa50d69d"
+      ],
+      "vmiUID": "fb3d3599-cf31-409d-b2c1-f0fa0d05659c",
+      "workerPodUID": "90a4f251-507b-46cc-be5d-0226463ffa8c"
+    },
+    "worker_uid": "90a4f251-507b-46cc-be5d-0226463ffa8c",
+    "worker": "comm-1201-q-a-1c25362bf073-8b6f6c61-worker",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+      "ubuntu@10.85.0.40"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts"
+    ],
+    "ready_ns": 1577070390547852,
+    "start_ns": 1577031156351250
+  },
+  "binary_sha256": "c11092ff5657004939977693185c577e59053481a0704a03f70079166b91bbee",
+  "note": "P bulk direct optimization fixed OFF in all configurations; only bulk toggle differs. Timing excludes detailed tracing."
+}

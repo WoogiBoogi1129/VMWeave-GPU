@@ -1,0 +1,24 @@
+{
+  "apiVersion": "vmweave.io/v1alpha1",
+  "kind": "GPUProfile",
+  "metadata": {
+    "name": "comm-1201-q-b-8192",
+    "labels": {
+      "vmweave.io/experiment": "comm-20261201-gpu3-v1"
+    },
+    "namespace": "vmweave-test-a"
+  },
+  "spec": {
+    "approved": true,
+    "backend": "hami",
+    "nodeName": "gpu-4",
+    "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "cores": 50,
+    "memoryMiB": 8192,
+    "maxClients": 1,
+    "hamiNamespace": "kube-system",
+    "schedulerName": "hami-scheduler",
+    "runtimeClass": "nvidia",
+    "workerImage": "ghcr.io/woogiboogi1129/vmweave-worker@sha256:185724ed95388cf4fb874c7737dfade7b1bfbc07121941e197dd1ae0aa7dd556"
+  }
+}

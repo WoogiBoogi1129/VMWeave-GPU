@@ -1,0 +1,158 @@
+{
+  "protocol_file": "B-protocol.json",
+  "protocol_sha256": "56347fe353dcce2af5c9abdfcc646eea36948166b3a8e0dfba341d53209a27b5",
+  "matched_measurement_arguments": true,
+  "group": "P-batch",
+  "experiment": "B",
+  "kind": "B",
+  "size_or_K": 100,
+  "operations": 20,
+  "warm_seconds": 2,
+  "detailed_trace": false,
+  "valid": true,
+  "returncode": 0,
+  "copy_returncode": 0,
+  "run_id": "20261201T114114Z-main-B-main-b05-P-batch-B-100-c4c8e4",
+  "events": [
+    {
+      "event": "TIMER",
+      "min_ns": 110,
+      "median_ns": 117,
+      "p95_ns": 119,
+      "iterations": 10000,
+      "sink": 10000
+    },
+    {
+      "event": "WARMUP_DONE",
+      "operations": 663,
+      "elapsed_ns": 2001845965
+    },
+    {
+      "event": "WARMUP_STATE_CHECK",
+      "hash": 3578854846,
+      "sequence": 66300
+    },
+    {
+      "event": "MEASUREMENT_STATE_RESET",
+      "hash": 0,
+      "sequence": 0
+    },
+    {
+      "event": "MEASURE_BEGIN",
+      "kind": "B",
+      "operations": 20
+    },
+    {
+      "event": "MEASURE_END"
+    },
+    {
+      "event": "MEASURED_GPU_STATE",
+      "hash": 3877883272,
+      "sequence": 2000
+    },
+    {
+      "event": "PATH_STATE",
+      "memfd_mappings": 0,
+      "P_bulk_env": "0",
+      "P_batch_env": "1"
+    },
+    {
+      "event": "RESULT",
+      "group": "P-batch",
+      "kind": "B",
+      "K": 100,
+      "bytes": 0,
+      "operations": 20,
+      "warmup_operations": 663,
+      "sum_complete_ns": 64246974,
+      "loop_elapsed_ns": 64265494,
+      "logical_launches": 68300,
+      "measured_launches": 2000,
+      "expected_hash": 3877883272,
+      "final_sequence": 2000,
+      "P_wire_calls_before": 1418,
+      "P_wire_calls_after": 1461,
+      "P_health_checks_before": 0,
+      "P_health_checks_after": 0,
+      "F_API_calls_delta": 0,
+      "correct": true,
+      "seed_label": 20261201
+    }
+  ],
+  "batch_counters": [
+    [
+      "763",
+      "68300",
+      "0"
+    ]
+  ],
+  "identity": {
+    "ip": "10.85.0.156",
+    "vm": "comm-1201-q-a",
+    "namespace": "vmweave-test-a",
+    "vmi_uid": "b71defa5-f251-4353-b90b-1313924ef228",
+    "vm_uid": "b8daf811-02fa-4302-9bbc-30715f50859f",
+    "channel_uid": "1c25362b-f073-48cb-904c-da9491611c02",
+    "channel_status": {
+      "allocation": "567578b4470c5c6e132578145925e155",
+      "backend": "hami",
+      "claimName": "",
+      "claimUID": "",
+      "completion": null,
+      "compute": 50,
+      "everBound": true,
+      "generation": "9ee40ff36dee6086802599c5e9a9293e",
+      "gpuUUID": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+      "memoryMiB": 8192,
+      "nodeName": "gpu-4",
+      "phase": "Ready",
+      "profileGeneration": 1,
+      "reason": "MappingACK",
+      "reclamation": null,
+      "requestGeneration": 1,
+      "resourcePrefix": "comm-1201-q-a-1c25362bf073-567578b4",
+      "sessions": [
+        "10caa0b2e68705291903fd6215708163"
+      ],
+      "vmiUID": "b71defa5-f251-4353-b90b-1313924ef228",
+      "workerPodUID": "579b5c4a-929b-4a2f-9e11-9e9f2514be9d"
+    },
+    "worker_uid": "579b5c4a-929b-4a2f-9e11-9e9f2514be9d",
+    "worker": "comm-1201-q-a-1c25362bf073-567578b4-worker",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts",
+      "ubuntu@10.85.0.156"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-q-a",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/known-hosts"
+    ],
+    "ready_ns": 1578582462804876,
+    "start_ns": 1578542626053873
+  },
+  "binary_sha256": "c11092ff5657004939977693185c577e59053481a0704a03f70079166b91bbee",
+  "note": "P bulk direct optimization fixed OFF in all configurations; only bulk toggle differs. Timing excludes detailed tracing."
+}

@@ -4,6 +4,7 @@
 
 | 결과 묶음 | 내용 |
 |---|---|
+| [2026-12-02 석사 전체 결과·후속 계측](../../experiments/thesis-additional/REPORT.md) | E1–E5, 호출·배치·전송 A/B/C, 64 MiB Guest–Broker·Worker 계측. 원자료·수정 B 제외 기록·독립 검산·오프라인 재현 |
 | [2026-11-30~12-01 석사 추가 실험](../../experiments/thesis-additional/README.md) | E1–E5 전체 결과·국문 해석·독립 블록·실패/중단·재현 입력. VGG11 4,800건 정확성 통과; F-SHM/P0 성능 차이와 한계 포함 |
 | [2026-11-13 작은 CNN](../../experiments/cnn-model/README.md) | 두 Conv 블록·ReLU·MaxPool·Linear, MNIST80개 샘플, GPU80 step/1,040개 텐서·독립 검산; 기능 검사 |
 | [2026-11-13 Conv2d backward](../../experiments/cnn-training/README.md) | 입력/가중치 gradient·bias·SGD·누적, GPU216 step/1,302개 텐서 |

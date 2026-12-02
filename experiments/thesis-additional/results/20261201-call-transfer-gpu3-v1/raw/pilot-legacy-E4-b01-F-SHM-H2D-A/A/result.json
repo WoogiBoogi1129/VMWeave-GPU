@@ -1,0 +1,119 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-f-vm",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.156",
+    "sudo timeout -k 5 240 env -u LD_PRELOAD LD_LIBRARY_PATH=/tmp/flyt-test /tmp/flyt-test/interference-probe H2D 2 5"
+  ],
+  "identity": {
+    "namespace": "vmweave-test-a",
+    "vm": "comm-1201-f-vm",
+    "aid": "adeb88f6c4a845b6aec3c865a7aa2bf8",
+    "generation": "a863a6f201884003ac2b8d22f324b6ad",
+    "root": "/dev/shm/vmweave-call-transfer-20261201/comm-1201-f-vm-root",
+    "shm": "/dev/shm/vmweave-call-transfer-20261201/flyt-runtime/shm",
+    "vm_uid": "30a6c7bb-6210-4145-a057-4be6a07bc0e8",
+    "ip": "10.85.0.156",
+    "server_ip": "10.85.0.143",
+    "vmi_uid": "e4662a75-d223-4b5e-bfac-f455e45998e3",
+    "backend_uid": "fd830294-f28c-4fc5-b048-7f7d929643ff",
+    "ssh": [
+      "ssh",
+      "-o",
+      "HostKeyAlias=comm-1201-f-vm",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts",
+      "ubuntu@10.85.0.156"
+    ],
+    "scp": [
+      "scp",
+      "-o",
+      "HostKeyAlias=comm-1201-f-vm",
+      "-i",
+      "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=accept-new",
+      "-o",
+      "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts"
+    ],
+    "gpu_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+    "quota_mib": 8192,
+    "compute_units": 94,
+    "hami": false
+  },
+  "events": [
+    {
+      "event": "READY",
+      "kind": "H2D",
+      "warmup_iterations": 76,
+      "host_received_ns": 1568921998619490
+    },
+    {
+      "event": "START",
+      "kind": "H2D",
+      "host_received_ns": 1568922000743634
+    },
+    {
+      "event": "MEASURE_END",
+      "kind": "H2D",
+      "iterations": 185,
+      "elapsed_ns": 5000137002,
+      "host_received_ns": 1568927005226328
+    },
+    {
+      "event": "GPU_WINDOW",
+      "start_ns": 1796115587503623904,
+      "end_ns": 1796115592506152000,
+      "host_received_ns": 1568927059771209
+    },
+    {
+      "event": "RESULT",
+      "kind": "H2D",
+      "iterations": 185,
+      "elapsed_ns": 5000137002,
+      "bytes_per_transfer": 67108864,
+      "gemm_n": 4096,
+      "max_absolute_error": 0,
+      "correct": true,
+      "host_received_ns": 1568927075660529
+    }
+  ],
+  "host_start_send_ns": 1568921998889109,
+  "host_start_sent_ns": 1568921998933992,
+  "returncode": 0,
+  "result": {
+    "event": "RESULT",
+    "kind": "H2D",
+    "iterations": 185,
+    "elapsed_ns": 5000137002,
+    "bytes_per_transfer": 67108864,
+    "gemm_n": 4096,
+    "max_absolute_error": 0,
+    "correct": true,
+    "host_received_ns": 1568927075660529
+  },
+  "valid": true
+}

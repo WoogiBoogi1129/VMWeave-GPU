@@ -1,0 +1,170 @@
+{
+  "status": "frozen before main",
+  "created_utc": "2026-12-01T08:30:04.826765+00:00",
+  "pilot_blocks": 3,
+  "main_blocks_planned": 10,
+  "pilot_iterations": {
+    "A": 100,
+    "B": 5,
+    "C": 8
+  },
+  "warmup": "at least 2 seconds and 10 operations; all initialization outside timer",
+  "cell_timeout_s": 240,
+  "legacy_E4": "unchanged prior interference-probe; 2s warmup, pilot5s/main10s loop, two backends present only A transfers",
+  "F_manager_reset": "Before every client, restart idle per-VM manager. Original atomic SHM offset is monotonically increasing and never reused; this avoids signed offset overflow. Same binary and 60s default monitor. Outside timer, reconnect and warmup again.",
+  "P_bulk_direct": false,
+  "GPU_uuid": "GPU-1b4de6a0-88ae-4004-98b9-035906a2473f",
+  "hashes": {
+    "build/comm_probe.c": "4458ea062471ccbf286ddf83a28b9c45c2b2d70fe02dc48a4e699bde503ca247",
+    "build/guest/comm-probe": "afa894c8f50f9a302f1655a8eb42d1df9371e3b7958f2802bea2703628e41452",
+    "build/guest/sequence-v2.ptx": "6870e0d0305f39a1f9801c47363af1f4d7a2b855bf79fa42b3791d482cf7ba6d",
+    "build/guest/sequence-v2.cubin": "e3bb81badd68140c76df926348d43ff089299f4670235851d2dbfabf67bf1e1c",
+    "build/guest/interference-probe": "9f6dcc5c82246098aed64c2f72b49389f8731dd938f8f1d81495a93236cea073"
+  },
+  "A_backend_semantics": {
+    "API": "cudaGetDeviceCount",
+    "common_meaning": "Return count of GPUs visible to this virtual CUDA client; both1",
+    "F_handler": "RPC118 reaches backend on every call; GSCHED_RETAIN, return virtual count1/status0, GSCHED_RELEASE; no native CUDA count invocation",
+    "P_handler": "0x1001 reaches worker and invokes native cudaGetDeviceCount; verifies1",
+    "interpretation": "Virtualized GPU API roundtrip includes different backend handler work. Not equal native CUDA work or pure transport latency.",
+    "source_discovery": "Clarified during pilot source audit; API, executable and measurements unchanged; original pilot protocol hash retained in artifacts/pilot-protocol.json"
+  },
+  "pair_lifecycle": "Main boots/halts the two disjoint VM resources concurrently, always joins both before warming or measuring; compared groups remain sequential with fresh pairs. Pilot lifecycle sequential. No overlapping GPU measurements.",
+  "frozen_utc": "2026-12-01T09:14:16.364271+00:00",
+  "main_blocks": 10,
+  "main_orders": [
+    [
+      "F-SHM",
+      "P0",
+      "X"
+    ],
+    [
+      "X",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "P0",
+      "X",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "X",
+      "P0"
+    ],
+    [
+      "X",
+      "F-SHM",
+      "P0"
+    ],
+    [
+      "P0",
+      "F-SHM",
+      "X"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "X"
+    ],
+    [
+      "X",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "P0",
+      "X",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "X",
+      "P0"
+    ]
+  ],
+  "iterations": {
+    "A": {
+      "0": 1000
+    },
+    "B": {
+      "1": 20,
+      "10": 20,
+      "100": 20,
+      "1000": 20
+    },
+    "H2D": {
+      "4096": 32,
+      "65536": 32,
+      "1048576": 32,
+      "16777216": 32,
+      "67108864": 32
+    },
+    "D2H": {
+      "4096": 32,
+      "65536": 32,
+      "1048576": 32,
+      "16777216": 32,
+      "67108864": 32
+    }
+  },
+  "iteration_rationale": "Pilot three blocks passed; fixed identical counts per condition across groups. A1000 supports per-block p95; B20 completed sequences; C32 full payload copies. Independent replication is10, not within-block iterations. Counts bounded for240s per-cell timeout. No performance-based exclusions or count adaptation during main.",
+  "validity": [
+    "exit0 and exact count of positive u64 samples",
+    "all return statuses and device count1",
+    "order-sensitive rolling hash and last sequence match including warmup",
+    "full-byte comparison of C after timer; H2D reverse copy excluded",
+    "A exact per-call request counters",
+    "typed batching submitted count equals logical launches and terminal_error0",
+    "bulk mappings iff enabled and size>=1MiB; qualification traced descriptors direction/chunk count",
+    "FLYT manager offset0, valid ivshmem mapping, separate traced RPC439 requests (extra-chunk counter is zero for one-RPC copies)",
+    "no traced cells in main statistics"
+  ],
+  "timing": {
+    "A": "CLOCK_MONOTONIC before API to return; Guest+relay+backend API+reply",
+    "B": "first default-stream launch before call through final cudaDeviceSynchronize return; submit-end auxiliary",
+    "C": "cudaMemcpy then cudaDeviceSynchronize, pageable malloc buffers preallocated+initialized; payload/sum completion intervals",
+    "statistics": "block median and linear p95; paired ratios from matching block medians; mean and sample SD across10 blocks; error bars SD not CI"
+  },
+  "environment_limitations": [
+    "P HAMi quota8192MiB cores50 vs F MPS8192MiB94SM; no isolation of policy overhead",
+    "8vCPU16GiB each VM, unpinned CPU, actual placement snapshots per generation",
+    "F existing debug/runtime logs retained vs P metrics and detailed traces off",
+    "tmpfs-backed VM disks; initialization excluded",
+    "F manager restart between clients outside timing; runtime binary unchanged",
+    "P broker bulk capability enabled for all; guest bulk toggle only; direct bulk optimization fixedOFF"
+  ],
+  "failures": "Preserve every attempt. Preparation/path/correctness/timeout distinguished; independent cells continue. No silent retry replacement.",
+  "script_hashes": {
+    "scripts/audit_results.py": "e554707f7b2752898c8be60dd6a9ccd0328d1ee0778148859e55838d059fd083",
+    "scripts/analyze.py": "a03f1f2d6dcb1e7258a8ffbd5d8a76b3d5cb0806c3181676e69feb27801d0dd5",
+    "scripts/create_resources.py": "ce89b5a96d399f8a0589e89c777638e580135a0d7c82cdd8cd5bc31389af7830",
+    "scripts/qualification_p_v2.py": "994fc93322ff02db953fa39e5f62b752c0fdcd5ef6d392b167991345abc5461c",
+    "scripts/stage_generation.py": "33bfd3ee9fd86f3ea5052509459214924fedc435f46970e33239387fe8d5c580",
+    "scripts/finish_campaign.py": "8b44ad5d7078234968d5042580e6694874c2456bf0795f92203f11c787d89c42",
+    "scripts/queue_f_qualification.py": "36647770658c2c8ebd1ec2ec6014c1e86a3e4cf084331d40f3ad06bffc5bcb76",
+    "scripts/prepare_flyt_pair_stack.py": "1fe452fda1e7e510ebe05fccd8de9181f13adb4d9a3d70ce103d45e005d47917",
+    "scripts/analyze_paths.py": "29e3ef8f26459303dee5aaf58066ded01e8795e37f50475ec433923c9e86bff1",
+    "scripts/interference_runner.py": "53fd705dd3265f17b9a8145804694f91002ce113209ec574c9c6df48f6da035d",
+    "scripts/campaign_main.py": "09acd0a314c0cb3424dbb6b95280f4d5b554e04942b8e6cd61178ef9c98d4e93",
+    "scripts/queue_p2_qualification.py": "4e5f83cb291be69850b0a81446c065875bd742fbce24ea0657e777eeddcae3a7",
+    "scripts/qualification_f.py": "11fb0090533c17655450111282fe543a8306623d33f425c1013b5066a5ba7796",
+    "scripts/reset_f_client.py": "cf1b0cf4ed7e7ba10a5c9cb7e25ceab431282afbd1a8384df65619a13c70604b",
+    "scripts/qualification_f_v2.py": "0b5e10c6217ff0544ccc80e653291a4796d0941c0ceceeab4aeedb4dad166710",
+    "scripts/record.py": "4f1229aea8be585a4bab5af20e09f8bf7b16ba3a5cafad9fdc2d9e6f4d88989f",
+    "scripts/prepare_vm.py": "24c17c27f9d4fd686a710f0a0c1b4ed2660b2f20c7c7e3331c617116d0600791",
+    "scripts/start_flyt_pair.py": "9439e350b3b84734275a8c568d55eeeeb627be9e925c797fb25789c42d20cab7",
+    "scripts/freeze_and_main.py": "5e2ba452faf6d25597595f38b62831595f388b9e3384265e656b6cc9df67a556",
+    "scripts/queue_pilot.py": "dcb8278dd4cfe44a3134e5258652093d9019cb1e79dec333995ae2855506f963",
+    "scripts/prepare_flyt_pair_backend.py": "fbee6ea07a9092a25960049ad885cd257c4f32c3af2b80fff9ea33db4c01c5e3",
+    "scripts/write_report.py": "ae4a97eabd9228d78e63cca0a0b4f9aaea585d2b04d0c710c9bab15c6dfbef92",
+    "scripts/vm_lifecycle.py": "740473e9cb1c96d8a4afbf7b67d0fed0a155ece133998e92e8c2ed54785f6470",
+    "scripts/capture_generation.py": "1f3f086cccefcc86a3ac8e827075dfecbf37d573175cdd94e34723f5f5379441",
+    "scripts/measure_common.py": "56ec785ad01e24987a2e611fdf1192c4d368d2033cac32c7700c7e84f52c8942",
+    "scripts/bootstrap_p.py": "5a617d7388a245682a0447a57952c5c42c1d27a12c406cd017ae01cd7b2cd581",
+    "scripts/flyt_pair_lifecycle.py": "9afdb0d3e33a4595c2f0048b669da68eb946fc9f933bae8c2adaec11d9650a4b",
+    "scripts/campaign.py": "8428fc2af7eaa21d58df3363635d739cc11180c12fabca9367f173cfff37a2e3",
+    "scripts/qualification_p.py": "c482613eda029d2d9c15a8c6e2b1e1d8778a6c2e9d8d1c9632bec52e02a9010c"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "API": "cudaGetDeviceCount",
+  "common_meaning": "Return count of GPUs visible to this virtual CUDA client; both1",
+  "F_handler": "RPC118 reaches backend on every call; GSCHED_RETAIN, return virtual count1/status0, GSCHED_RELEASE; no native CUDA count invocation",
+  "P_handler": "0x1001 reaches worker and invokes native cudaGetDeviceCount; verifies1",
+  "interpretation": "Virtualized GPU API roundtrip includes different backend handler work. Not equal native CUDA work or pure transport latency.",
+  "source_discovery": "Clarified during pilot source audit; API, executable and measurements unchanged; original pilot protocol hash retained in artifacts/pilot-protocol.json"
+}

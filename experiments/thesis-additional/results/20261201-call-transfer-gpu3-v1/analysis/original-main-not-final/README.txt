@@ -1,0 +1,1 @@
+NOT FINAL: original B uses variable warmup-dependent sequence arguments. Its B rows are excluded. Final analysis/main is regenerated from explicit main-selection.json after corrected B completes. A/C rows remain eligible.

@@ -1,0 +1,37 @@
+here, pid=2051
+here, send_id=0
+here, htonl pid=50855936
+here2
+From Control Plane: 10.85.0.245,1,1,/dev/shm/ivshmem-0-ub11.dat#
+sup
+server ip from cmgr: 10.85.0.245
+rpc_id from cmgr: 1
+shm_enable from cmgr: 1
+be from cmgr: /dev/shm/ivshmem-0-ub11.dat
+unix mq id from lib: 0
+shm enabled? 1
+Sending ivshmem req, size: 4
+proc_be_off from cmgr: 0
+proc_be_sz from cmgr: 536870912
+check0
+len shm path: 27
+check
+clnt ivshmem ctx created. mmap VA: 0x7f764911e000
+clnttcp_create done.
+{"event":"FLYT_TRANSPORT","socktype":1,"connection_is_local":0,"global_shm_enabled":0,"ivshmem_context_enabled":1}
+{"event":"TIMER","min_ns":110,"median_ns":120,"p95_ns":120,"iterations":10000,"sink":10000}
+[rpc] cuModuleLoad(/tmp/flyt-test/sequence-v2.cubin) = 0, result 0x63c22f0118e0
+[rpc] cuModuleGetFunction(0x63c22f0118e0, comm_sequence) = 0, result 0x63c22f00f0b0
+{"event":"WARMUP_DONE","operations":380,"elapsed_ns":2000691691}
+{"event":"WARMUP_STATE_CHECK","hash":3601271036,"sequence":3800}
+{"event":"MEASUREMENT_STATE_RESET","hash":0,"sequence":0}
+{"event":"MEASURE_BEGIN","kind":"B","operations":20}
+{"event":"MEASURE_END"}
+{"event":"MEASURED_GPU_STATE","hash":2022450004,"sequence":200}
+{"event":"PATH_STATE","memfd_mappings":0,"P_bulk_env":"unset","P_batch_env":"unset"}
+{"event":"RESULT","group":"F-SHM","kind":"B","K":10,"bytes":0,"operations":20,"warmup_operations":380,"sum_complete_ns":129213456,"loop_elapsed_ns":129224324,"logical_launches":4000,"measured_launches":200,"expected_hash":2022450004,"final_sequence":200,"P_wire_calls_before":0,"P_wire_calls_after":0,"P_health_checks_before":0,"P_health_checks_after":0,"F_API_calls_delta":20,"correct":true,"seed_label":20261201}
+api-call-cnt: 413
+memcpy-api-calls: 4
+Non-memcpy-api-calls: 409
+ivshmem-memcpy-rpc-call-cnt: 0
+memcpy-sz: 32

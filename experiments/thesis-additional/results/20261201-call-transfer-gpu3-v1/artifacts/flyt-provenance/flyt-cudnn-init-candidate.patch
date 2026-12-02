@@ -1,0 +1,11 @@
+--- a/cpu/cpu-server.c
++++ b/cpu/cpu-server.c
+@@ -370,7 +370,7 @@
+         goto cleanup1;
+     }
+ 
+-    if (server_cudnn_init(restore) != 0) {
++    if (server_cudnn_init(!restore) != 0) {
+         LOGE(LOG_ERROR, "initializing server_nvml failed.");
+         goto cleanup0;
+     }

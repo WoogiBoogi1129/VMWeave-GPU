@@ -1,0 +1,16 @@
+{
+  "source_revision": "5279132f254041bc287889fc1245198d8dc451de",
+  "max_launches_per_packet": 128,
+  "flush_target_microseconds": 200,
+  "flush_triggers": [
+    "128 queued launches",
+    "timer deadline (scheduling target, not real-time guarantee)",
+    "subsequent non-batch request, including explicit GPU synchronization"
+  ],
+  "scope": "typed default-stream launches only; queue copies caller arguments",
+  "trace_warning": "strace can delay the submitting thread and change packet fragmentation through the timer; diagnostic packet counts are not treated as untraced performance packet counts. Main counters are recorded independently.",
+  "source_files": {
+    "artifacts/source-evidence/vmweave-guest_batch.inc": "d16433d1a907a9b1528211673032f393c220e02ca00c62984d6c7ac460350569",
+    "artifacts/source-evidence/vmweave-vmweave_async.h": "c9616bfc83d1430a2101ca77e860ff116f81b0930a4f7def278ced981b20a4ea"
+  }
+}

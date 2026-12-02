@@ -1,0 +1,10 @@
+{
+  "discovered_utc": "2026-12-01T10:18:30.947577+00:00",
+  "status": "old B performance cells excluded from requested matched-argument/output comparison",
+  "issue": "Time-based warmup has different iteration counts per group. Original comm-probe retained warmup sequence/hash into measurement, so measured sequence arguments and final output varied across groups despite each individually passing correctness.",
+  "affected": "all B in raw/qualification*, pilot-b*, main-b* with original comm-probe; A/C and legacy E4 unaffected",
+  "correction": "Separate comm-b-probe verifies warmup output, resets device two-word state and CPU sequence/hash to0, synchronizes outside timer, then measures sequences1..n*K identically across groups. Keep original comm-probe for A/C.",
+  "new_plan": "After current A/C campaign finishes, three fresh B-only pilot blocks and ten fresh paired B blocks. Two pair generations per block: F-SHM and P0/P-batch; P0/P-batch order reversed in alternating blocks. All six directed pair orders balanced5:5. Existing B raw records retained, never pooled.",
+  "source_before_sha256": "4458ea062471ccbf286ddf83a28b9c45c2b2d70fe02dc48a4e699bde503ca247",
+  "main_finalization": "Paused postprocessing service until corrected B and selection manifest are ready; current A/C measurement service continues."
+}

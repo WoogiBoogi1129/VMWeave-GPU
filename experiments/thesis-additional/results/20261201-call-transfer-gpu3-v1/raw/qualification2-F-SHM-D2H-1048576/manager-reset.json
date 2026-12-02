@@ -1,0 +1,23 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "HostKeyAlias=comm-1201-f-vm",
+    "-i",
+    "/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/guest-key",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/ubuntu/taeuk/thesis-experiments-private/20261201-call-transfer-gpu3-v1/flyt-known-hosts",
+    "ubuntu@10.85.0.151",
+    "sudo sh -c \"pids=\\$(pgrep -f '^/tmp/flyt-test/flyt-client-manager$' || true); test -z \\\"\\$pids\\\" || kill \\$pids; sleep 1; nohup env RUST_LOG=debug /tmp/flyt-test/flyt-client-manager > /tmp/flyt-test/manager.log 2>&1 < /dev/null &\""
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "reason": "Original atomic SHM offset only increments, never freed; reset idle manager before each client to use offset zero. No binary/config modification."
+}

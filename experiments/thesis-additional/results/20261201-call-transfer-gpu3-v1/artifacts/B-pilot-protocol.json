@@ -1,0 +1,152 @@
+{
+  "status": "corrected B pilot protocol; freeze after three passing blocks",
+  "created_utc": "2026-12-01T10:23:38.847459+00:00",
+  "scope": "B only; A/C retain original frozen protocol and executable",
+  "api": "same typed/default-stream comm_sequence kernel; final GPU synchronization included",
+  "reset": "verify warmup GPU hash/sequence, copy zero state to device and synchronize, reset CPU sequence/hash to0 outside timer; measured sequences1..n*K; same final expected output per K across all groups",
+  "warmup": "2 seconds and minimum10 repetitions; warmup counts can differ, but measured initial state/arguments/output cannot",
+  "pilot_blocks": 3,
+  "main_blocks": 10,
+  "pilot_repetitions": 5,
+  "main_repetitions": 20,
+  "K": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "timeout_s": 240,
+  "main_orders": [
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ],
+    [
+      "F-SHM",
+      "P0",
+      "P-batch"
+    ],
+    [
+      "P-batch",
+      "P0",
+      "F-SHM"
+    ]
+  ],
+  "lifecycle": "Two fresh pair generations per block: F-SHM and P. Adjacent P0/P-batch share the same Worker generation, use separate client processes, and switch only batch environment value. Pairwise order5:5. Two VM backends present in each family; B idle.",
+  "validity": [
+    "same binary hash in all three groups",
+    "all return statuses0",
+    "warmup and measured GPU state separately validated",
+    "measured final sequence=n*K, identical hash across groups",
+    "logical total=(warmup+n)*K; batch submitted total matches this",
+    "P0 measured wire requests=n*(K+1)",
+    "batch terminal_error0",
+    "raw u64 count n and positive duration",
+    "separate Python rolling hash recomputation"
+  ],
+  "hashes": {
+    "build/comm_b_probe.c": "0c1af51069b0c1ab81e1c30056a67e8a29d427bedcd7f2e0e8452fd69ad4273a",
+    "build/guest/comm-b-probe": "c11092ff5657004939977693185c577e59053481a0704a03f70079166b91bbee",
+    "build/guest/sequence-v2.ptx": "6870e0d0305f39a1f9801c47363af1f4d7a2b855bf79fa42b3791d482cf7ba6d",
+    "build/guest/sequence-v2.cubin": "e3bb81badd68140c76df926348d43ff089299f4670235851d2dbfabf67bf1e1c",
+    "scripts/campaign_b.py": "058c9636e55864e136b4621ada881f7888be82492b5c42081c4f4a585935be0f",
+    "scripts/measure_b.py": "c983d6b7821b263c93a3cb7208494e12a199ee911df3fb0da981d4d3dcb1470b"
+  },
+  "prior_exclusion": "analysis/B-protocol-deviation.json",
+  "actual_output_evidence": "MEASURED_GPU_STATE records actual GPU hash and sequence after timing, in addition to expected state and equality checks",
+  "precomputed_expected_outputs": [
+    {
+      "repetitions": 5,
+      "K": 1,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 5,
+      "expected_final_hash": 2920983279
+    },
+    {
+      "repetitions": 5,
+      "K": 10,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 50,
+      "expected_final_hash": 908419815
+    },
+    {
+      "repetitions": 5,
+      "K": 100,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 500,
+      "expected_final_hash": 193738922
+    },
+    {
+      "repetitions": 5,
+      "K": 1000,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 5000,
+      "expected_final_hash": 2498427444
+    },
+    {
+      "repetitions": 20,
+      "K": 1,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 20,
+      "expected_final_hash": 44549498
+    },
+    {
+      "repetitions": 20,
+      "K": 10,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 200,
+      "expected_final_hash": 2022450004
+    },
+    {
+      "repetitions": 20,
+      "K": 100,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 2000,
+      "expected_final_hash": 3877883272
+    },
+    {
+      "repetitions": 20,
+      "K": 1000,
+      "measured_first_sequence": 1,
+      "measured_last_sequence": 20000,
+      "expected_final_hash": 3656478800
+    }
+  ],
+  "separate_path_qualification": "B-pilot block0 additionally runs traced K10,n3 per group after timed cases; these records have qualification-B-reset prefix and are excluded from performance samples."
+}
