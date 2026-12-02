@@ -1,0 +1,118 @@
+--- a/cpu/cpu_rpc_prot.x
++++ b/cpu/cpu_rpc_prot.x
+@@ -610,5 +610,8 @@
+         int rpc_cublasgemmstridedbatchedex(ptr handle, int transa, int transb, int m,int n,int k,float alpha,ptr A, int Atype, int lda, ll strideA,ptr B,int Btype,int ldb, ll strideB,float beta,   ptr C,int Ctype,int ldc, ll strideC,int batchCount,int computeType,int algo) = 5329;
+         int rpc_cublasgemmex(ptr, int, int, int, int, int, float,ptr, int, int, ptr, int, int, float, ptr, int, int, int, int) = 5330;
+         int rpc_cublasgemmstridedbatched(ptr handle, int transa, int transb, int m,int n,int k,float alpha,ptr A, int lda, ll strideA,ptr B,int ldb, ll strideB,float beta,   ptr C,int ldc, ll strideC,int batchCount) = 5331;
++        int rpc_cudnnBatchNormalizationForwardInference(ptr handle, int mode,
++            float alpha, float beta, ptr xd, ptr x, ptr yd, ptr y, ptr pd,
++            ptr scale, ptr bias, ptr mean, ptr variance, double epsilon) = 5071;
+     } = 1;
+ } = 99;
+--- a/cpu/cpu-server-cudnn.c
++++ b/cpu/cpu-server-cudnn.c
+@@ -3,6 +3,7 @@
+ #include <stdlib.h>
+ #include <cudnn.h>
+ #include <stdbool.h>
++#include <math.h>
+ 
+ #include "cpu_rpc_prot.h"
+ #include "cpu-common.h"
+@@ -1489,3 +1490,62 @@
+     RECORD_RESULT(integer, *result);
+     return 1;
+ }
++
++static bool bn_shape(cudnnTensorDescriptor_t desc, int dims[4], size_t *bytes)
++{
++    cudnnDataType_t type;
++    int rank, strides[4];
++    if (!desc || cudnnGetTensorNdDescriptor(desc, 4, &type, &rank, dims, strides)
++        || rank != 4 || type != CUDNN_DATA_FLOAT) return false;
++    size_t count = 1;
++    for (int i = 3; i >= 0; --i) {
++        if (dims[i] <= 0 || strides[i] <= 0 ||
++            (dims[i] > 1 && (size_t)strides[i] != count) ||
++            (size_t)dims[i] > SIZE_MAX / count) return false;
++        count *= dims[i];
++    }
++    if (count > SIZE_MAX / sizeof(float)) return false;
++    *bytes = count * sizeof(float);
++    return true;
++}
++
++bool_t rpc_cudnnbatchnormalizationforwardinference_1_svc(ptr handle, int mode,
++    float alpha, float beta, ptr xd, ptr x, ptr yd, ptr y, ptr pd, ptr scale,
++    ptr bias, ptr mean, ptr variance, double epsilon, int *result,
++    struct svc_req *rqstp)
++{
++    GSCHED_RETAIN;
++    *result = CUDNN_STATUS_BAD_PARAM;
++    cricket_client *client = get_client(rqstp->rq_xprt->xp_fd);
++    cudnnHandle_t h = resource_mg_get_or_null(&rm_cudnn, (void *)handle);
++    cudnnTensorDescriptor_t dx = resource_mg_get_or_null(&rm_cudnn_tensors, (void *)xd);
++    cudnnTensorDescriptor_t dy = resource_mg_get_or_null(&rm_cudnn_tensors, (void *)yd);
++    cudnnTensorDescriptor_t dp = resource_mg_get_or_null(&rm_cudnn_tensors, (void *)pd);
++    if (!client || !h || !dx || !dy || !dp || !isfinite(epsilon) ||
++        epsilon < CUDNN_BN_MIN_EPSILON) goto done;
++    int xdim[4], ydim[4], pdim[4];
++    size_t nx, ny, np;
++    if (mode != CUDNN_BATCHNORM_SPATIAL || !bn_shape(dx, xdim, &nx) ||
++        !bn_shape(dy, ydim, &ny) || !bn_shape(dp, pdim, &np)) {
++        *result = CUDNN_STATUS_NOT_SUPPORTED;
++        goto done;
++    }
++    if (memcmp(xdim, ydim, sizeof(xdim)) || pdim[0] != 1 || pdim[1] != xdim[1] ||
++        pdim[2] != 1 || pdim[3] != 1) goto done;
++    void *input = resource_map_get_range(client->gpu_mem, (void *)x, nx);
++    void *output = resource_map_get_range(client->gpu_mem, (void *)y, ny);
++    ptr params[] = {scale, bias, mean, variance};
++    void *values[4];
++    for (int i = 0; i < 4; ++i) {
++        values[i] = resource_map_get_range(client->gpu_mem, (void *)params[i], np);
++        if (!values[i]) goto done;
++    }
++    if (!input || !output) goto done;
++    *result = cudnnBatchNormalizationForwardInference(h, mode, &alpha, &beta,
++        dx, input, dy, output, dp, values[0], values[1], values[2], values[3], epsilon);
++done:
++    if (getenv("FLYT_TRACE_BATCHNORM"))
++        fprintf(stderr, "FLYT_BN_RPC status=%d\n", *result);
++    GSCHED_RELEASE;
++    return 1;
++}
+--- a/cpu/resource-map.c
++++ b/cpu/resource-map.c
+@@ -73,6 +73,20 @@
+     resource_map_item *e = i ? &map->list[i] : NULL;
+     pthread_mutex_unlock(&map->mutex);
+     return e;
++}
++
++void *resource_map_get_range(resource_map *map, void *addr, uint64_t bytes) {
++    pthread_mutex_lock(&map->mutex);
++    uint64_t i = find_index(map, addr);
++    void *resolved = NULL;
++    if (i && map->list[i].extent && bytes) {
++        resource_map_item *entry = &map->list[i];
++        uint64_t offset = (uintptr_t)addr - entry->client_base;
++        if (bytes <= entry->extent - offset)
++            resolved = (char *)entry->mapped_addr + offset;
++    }
++    pthread_mutex_unlock(&map->mutex);
++    return resolved;
+ }
+ 
+ void *resource_map_get_addr(resource_map *map, void *addr) {
+--- a/cpu/resource-map.h
++++ b/cpu/resource-map.h
+@@ -35,6 +35,8 @@
+ 
+ resource_map_item* resource_map_get(resource_map *map, void *mapped_addr);
+ 
++void *resource_map_get_range(resource_map *map, void *addr, uint64_t bytes);
++
+ void *resource_map_get_addr(resource_map *map, void *addr);
+ 
+ void *resource_map_get_addr_default(resource_map *map, void *addr,

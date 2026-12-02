@@ -1,0 +1,48 @@
+--- a/cpu/cpu_rpc_prot.x
++++ b/cpu/cpu_rpc_prot.x
+@@ -610,5 +610,8 @@
+         int rpc_cublasgemmstridedbatchedex(ptr handle, int transa, int transb, int m,int n,int k,float alpha,ptr A, int Atype, int lda, ll strideA,ptr B,int Btype,int ldb, ll strideB,float beta,   ptr C,int Ctype,int ldc, ll strideC,int batchCount,int computeType,int algo) = 5329;
+         int rpc_cublasgemmex(ptr, int, int, int, int, int, float,ptr, int, int, ptr, int, int, float, ptr, int, int, int, int) = 5330;
+         int rpc_cublasgemmstridedbatched(ptr handle, int transa, int transb, int m,int n,int k,float alpha,ptr A, int lda, ll strideA,ptr B,int ldb, ll strideB,float beta,   ptr C,int ldc, ll strideC,int batchCount) = 5331;
++        int rpc_cudnnBatchNormalizationForwardInference(ptr handle, int mode,
++            float alpha, float beta, ptr xd, ptr x, ptr yd, ptr y, ptr pd,
++            ptr scale, ptr bias, ptr mean, ptr variance, double epsilon) = 5071;
+     } = 1;
+ } = 99;
+--- a/cpu/cpu-client-cudnn.c
++++ b/cpu/cpu-client-cudnn.c
+@@ -1428,7 +1428,33 @@
+ 
+ DEF_FN(cudnnStatus_t, cudnnDivisiveNormalizationForward, cudnnHandle_t, handle, cudnnLRNDescriptor_t, normDesc, cudnnDivNormMode_t, mode, const void *, alpha, const cudnnTensorDescriptor_t, xDesc, const void *, x, const void *, means, void *, temp, void *, temp2, const void *, beta, const cudnnTensorDescriptor_t, yDesc, void *, y)
+ DEF_FN(cudnnStatus_t, cudnnDeriveBNTensorDescriptor, cudnnTensorDescriptor_t, derivedBnDesc, const cudnnTensorDescriptor_t, xDesc, cudnnBatchNormMode_t, mode)
+-DEF_FN(cudnnStatus_t, cudnnBatchNormalizationForwardInference, cudnnHandle_t, handle, cudnnBatchNormMode_t, mode, const void *, alpha, const void *, beta, const cudnnTensorDescriptor_t, xDesc, const void *, x, const cudnnTensorDescriptor_t, yDesc, void *, y, const cudnnTensorDescriptor_t,  bnScaleBiasMeanVarDesc, const void *, bnScale, const void *, bnBias, const void *, estimatedMean, const void *, estimatedVariance, double, epsilon)
++/* E2 uses FP32 spatial inference. Descriptor and allocation translation is
++ * performed by the session server, which also confirms the scalar type. */
++cudnnStatus_t cudnnBatchNormalizationForwardInference(cudnnHandle_t handle,
++    cudnnBatchNormMode_t mode, const void *alpha, const void *beta,
++    const cudnnTensorDescriptor_t xd, const void *x,
++    const cudnnTensorDescriptor_t yd, void *y, const cudnnTensorDescriptor_t pd,
++    const void *scale, const void *bias, const void *mean, const void *variance,
++    double epsilon)
++{
++    if (!handle || !xd || !yd || !pd || !alpha || !beta || !x || !y ||
++        !scale || !bias || !mean || !variance) return CUDNN_STATUS_BAD_PARAM;
++    if (mode != CUDNN_BATCHNORM_SPATIAL) return CUDNN_STATUS_NOT_SUPPORTED;
++#ifdef WITH_API_CNT
++    api_call_cnt++;
++#endif
++    int result = CUDNN_STATUS_INTERNAL_ERROR;
++    enum clnt_stat status;
++    float a, b;
++    memcpy(&a, alpha, sizeof(a));
++    memcpy(&b, beta, sizeof(b));
++    FUNC_BEGIN
++    status = rpc_cudnnbatchnormalizationforwardinference_1(
++        (ptr)handle, mode, a, b, (ptr)xd, (ptr)x, (ptr)yd, (ptr)y, (ptr)pd,
++        (ptr)scale, (ptr)bias, (ptr)mean, (ptr)variance, epsilon, &result, clnt);
++    FUNC_END
++    return status == RPC_SUCCESS ? result : CUDNN_STATUS_INTERNAL_ERROR;
++}
+ DEF_FN(cudnnStatus_t, cudnnDeriveNormTensorDescriptor, cudnnTensorDescriptor_t, derivedNormScaleBiasDesc, cudnnTensorDescriptor_t, derivedNormMeanVarDesc, const cudnnTensorDescriptor_t, xDesc, cudnnNormMode_t, mode, int, groupCnt) 
+ DEF_FN(cudnnStatus_t, cudnnNormalizationForwardInference, cudnnHandle_t, handle, cudnnNormMode_t, mode, cudnnNormOps_t, normOps, cudnnNormAlgo_t, algo, const void *, alpha, const void *, beta, const cudnnTensorDescriptor_t, xDesc, const void *, x, const cudnnTensorDescriptor_t normScaleBiasDesc, const void *, normScale, const void *, normBias, const cudnnTensorDescriptor_t, normMeanVarDesc, const void *, estimatedMean, const void *, estimatedVariance, const cudnnTensorDescriptor_t, zDesc, const void *, z, cudnnActivationDescriptor_t, activationDesc, const cudnnTensorDescriptor_t, yDesc, void *, y, double, epsilon, int, groupCnt) 
+ DEF_FN(cudnnStatus_t, cudnnCreateSpatialTransformerDescriptor, cudnnSpatialTransformerDescriptor_t *, stDesc)

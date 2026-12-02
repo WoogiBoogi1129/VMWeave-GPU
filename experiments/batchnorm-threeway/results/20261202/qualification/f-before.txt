@@ -1,0 +1,40 @@
+1
+input and parameters ready; entering BatchNorm
+here, pid=1939
+here, send_id=0
+here, htonl pid=-1828257792
+here2
+From Control Plane: 10.85.0.222,1,1,/dev/shm/ivshmem-0-ub11.dat#
+sup
+server ip from cmgr: 10.85.0.222
+rpc_id from cmgr: 1
+shm_enable from cmgr: 1
+be from cmgr: /dev/shm/ivshmem-0-ub11.dat
+unix mq id from lib: 0
+shm enabled? 1
+Sending ivshmem req, size: 4
+proc_be_off from cmgr: 0
+proc_be_sz from cmgr: 536870912
+check0
+len shm path: 27
+check
+clnt ivshmem ctx created. mmap VA: 0x7fca22a9b000
+clnttcp_create done.
++08:36:08.075417 [1m[31mERROR[0m: [libwrap] /usr/local/cuda/lib64/libcudarto.so: undefined symbol: cudnnBatchNormalizationForwardInference	in [4mcpu-client-cudnn.c:1431[0m
+api-call-cnt: 153
+memcpy-api-calls: 6
+Non-memcpy-api-calls: 147
+ivshmem-memcpy-rpc-call-cnt: 0
+memcpy-sz: 3212296
+Traceback (most recent call last):
+  File "/home/ubuntu/bn-threeway/./batchnorm_inference.py", line 41, in <module>
+    y = bn(x)
+  File "/home/ubuntu/bn-threeway/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/bn-threeway/torch-venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/bn-threeway/torch-venv/lib/python3.10/site-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+  File "/home/ubuntu/bn-threeway/torch-venv/lib/python3.10/site-packages/torch/nn/functional.py", line 2846, in batch_norm
+    return torch.batch_norm(
+RuntimeError: cuDNN error: CUDNN_UNKNOWN_STATUS
