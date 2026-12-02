@@ -1,9 +1,11 @@
 # Broker-mode device/context state cache
 
-The feature is **off by default**. Set `VMWEAVE_STATE_CACHE=1` in the application
-process to opt in. This does not select the diagnostic
-`VMWEAVE_DIAG_STATE_CACHE` preload shim. No legacy network RPC transport is
-introduced: cache misses use the existing Unix-socket broker and SHM Worker path.
+The default application setting is `VMWEAVE_STATE_CACHE=auto`. On its eighth
+payload-free device or primary-context query, a broker client negotiates the
+existing single-device capability. Earlier queries take the ordinary wire path.
+A declined capability keeps the wire path for the rest of the connection.
+Set `VMWEAVE_STATE_CACHE=1` to negotiate on the first exchange, or `0` to
+forward every query. Direct SHM clients retain their existing behavior.
 
 ## Scope and semantics
 
@@ -77,7 +79,7 @@ VMWEAVE_TEST_GUEST_LIBRARY=/absolute/path/libvmweave_guest.so python3 tests/cont
 ```
 
 The last form adds actual CUDA symbol/function-pointer entry-path coverage, using
-a fake remote Worker and no GPU. Other cases cover default-off, old broker,
+a fake remote Worker and no GPU. Other cases cover automatic activation, explicit opt-out, old broker,
 old Worker, multiple devices, inactive-to-active state, setters, API errors,
 fork, concurrent queries/close, Worker/broker death, changed epoch, expired lease,
 invalid arguments, fresh flags, and malformed negotiation.
@@ -101,7 +103,7 @@ It performs one small/batch-1024/resident workload, 30 warmup steps and 200 meas
 steps, correctness checkpoints, an off/on/restored comparison and a targeted
 Worker-child kill followed by a fresh session. It does not run a workload sweep.
 
-First rollback: unset `VMWEAVE_STATE_CACHE` (or set it to 0) and start a new process.
+First rollback: set `VMWEAVE_STATE_CACHE=0` and start a new process.
 For full rollback, restore the pinned Guest library, broker source and Worker
 image together and create a new session. Do not try to revive a fenced client.
 BLAS setter elimination, asynchronous submission and broker replacement are not

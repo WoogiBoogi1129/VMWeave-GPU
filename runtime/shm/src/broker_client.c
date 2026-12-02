@@ -32,7 +32,11 @@
 #define BULK_THRESHOLD (1024u*1024u)
 static unsigned char *bulk;
 static int bulk_probed;
-static int fd=-1,failed,negotiated,cache_enabled;
+static int fd=-1,failed,cache_enabled;
+enum cache_policy { CACHE_UNREAD, CACHE_OBSERVE, CACHE_DECIDED };
+static enum cache_policy cache_policy;
+static unsigned state_queries;
+#define AUTO_STATE_QUERIES 8u
 static _Atomic pid_t owner;
 static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
 static unsigned char epoch[16],device[4],primary[8];
@@ -135,12 +139,21 @@ static int connected(void){
  if(setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&t,sizeof(t))||setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&t,sizeof(t)))return -1;
  return connect(fd,(struct sockaddr*)&addr,sizeof(addr));
 }
-static void negotiate(void){
- negotiated=1;
- const char *math=getenv("VMWEAVE_BLAS_MATH_CACHE");
- math_cache_enabled=math&&!strcmp(math,"1");
- const char *enabled=vmweave_getenv("VMWEAVE_STATE_CACHE");
- if(!enabled||strcmp(enabled,"1"))return;
+/* Caller holds the connection lock. Short sessions keep the ordinary wire path.
+ * Negotiate only once per connection, including an unsupported peer. */
+static void negotiate(uint32_t api, size_t bytes){
+ if(cache_policy==CACHE_UNREAD){
+  const char *math=getenv("VMWEAVE_BLAS_MATH_CACHE");
+  math_cache_enabled=math&&!strcmp(math,"1");
+  const char *mode=vmweave_getenv("VMWEAVE_STATE_CACHE");
+  if(!mode||!strcmp(mode,"auto"))cache_policy=CACHE_OBSERVE;
+  else if(strcmp(mode,"1")){cache_policy=CACHE_DECIDED;return;}
+ }
+ if(cache_policy==CACHE_OBSERVE){
+  if(bytes||(api!=GET_DEVICE&&api!=PRIMARY_STATE))return;
+  if(++state_queries<AUTO_STATE_QUERIES)return;
+ }
+ cache_policy=CACHE_DECIDED;
  unsigned char reply[24];size_t got;uint64_t start=now();
  int rc=request(VMWEAVE_BROKER_CACHE_OPEN,NULL,0,reply,sizeof(reply),&got);
  if(rc||got!=24)return; /* Legacy peer: no cache. Transport failure remains sticky. */
@@ -174,7 +187,7 @@ static int exchange_impl(uint32_t api,const void *in,size_t n,const void *payloa
  pthread_mutex_lock(&lock);int result=999;
  if(failed)goto done;
  if(fd<0&&connected()){fail();goto done;}
- if(!negotiated)negotiate();
+ if(cache_policy!=CACHE_DECIDED)negotiate(api,n);
  if(failed)goto done;
  if(cache_enabled&&!healthy())goto done;
  /* Never bypass session health or the inherited-process fence. A peer without

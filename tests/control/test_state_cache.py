@@ -97,6 +97,11 @@ def client_case(case, library):
         thread.start()
         os.environ['VMWEAVE_BROKER_SOCKET'] = path
         os.environ['VMWEAVE_STATE_CACHE'] = '0' if case in ('disabled','disabled_error') else '1'
+        if case == 'default_auto':
+            os.environ.pop('VMWEAVE_STATE_CACHE')
+            os.environ.pop('FLYT_STATE_CACHE', None)
+        if case == 'explicit_auto':
+            os.environ['VMWEAVE_STATE_CACHE'] = 'auto'
         lib = C.CDLL(library)
         exchange = lib.vmweave_broker_exchange
         exchange.argtypes = [C.c_uint32,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)]
@@ -108,6 +113,17 @@ def client_case(case, library):
             return rc, out.raw[:got.value]
         def stats():
             a = (C.c_uint64*6)();lib.vmweave_broker_cache_stats(a);return list(a)
+        if case in ('default_auto','explicit_auto'):
+            for _ in range(7):
+                assert query() == (0, bytes(4))
+            assert stats()[0] == 0 and worker.count(0x1002) == 7
+            assert query() == query() == (0, bytes(4))
+            assert stats()[0:2] == [1,1] and worker.count(0x1002) == 8
+            lib.vmweave_broker_close()
+            thread.join(2)
+            assert not thread.is_alive()
+            listener.close()
+            return
         assert query() == (0, b'\0'*4)
         assert query() == (0, b'\0'*4)
         enabled = case not in ('disabled','disabled_error','old_worker','old_broker','multi_gpu','malformed_capability')
@@ -234,7 +250,7 @@ class StateCacheTests(unittest.TestCase):
         result=subprocess.run([sys.executable,__file__,'--case',case,self.library],env=env,capture_output=True,text=True,timeout=10)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
-for case in ('disabled','disabled_error','old_worker','old_broker','multi_gpu','inactive','state_change','nonfatal_error','fatal_error','fork','worker_death','broker_death','lease','threads','bad_arguments','fresh_flags','epoch_change','close_race','malformed_capability'):
+for case in ('default_auto','explicit_auto','disabled','disabled_error','old_worker','old_broker','multi_gpu','inactive','state_change','nonfatal_error','fatal_error','fork','worker_death','broker_death','lease','threads','bad_arguments','fresh_flags','epoch_change','close_race','malformed_capability'):
     setattr(StateCacheTests,'test_'+case,lambda self,case=case:self.run_case(case))
 if os.environ.get('VMWEAVE_TEST_GUEST_LIBRARY'):
     StateCacheTests.test_paths=lambda self:self.run_case('paths')
